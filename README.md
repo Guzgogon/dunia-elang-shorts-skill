@@ -4,23 +4,23 @@ Skill untuk membuat video vertikal 9:16 bergaya cerita dunia blok 3D seperti Sho
 
 File utama: **[SKILL.md](SKILL.md)**
 
-## Studio Karakter (baru)
+## Studio Karakter 3D
 
-Buka **[index.html](index.html)** di browser untuk memakai builder karakter yang benar-benar berjalan:
+Buka **[index.html](index.html)** di browser untuk memakai studio karakter 3D yang benar-benar berjalan:
 
-- 8 arketipe: Hero, Ayah, Ibu, Sahabat, Rival, Anak, Petugas, Warga.
-- 8 gaya rambut, 7 ekspresi, 7 gaya pakaian, 5 aksesori.
-- Pratinjau idle (napas, goyang ringan, kedip).
-- Unduh PNG transparan, lembar referensi empat ekspresi, dan blueprint JSON.
-- Salin tautan preset untuk membagikan karakter yang sama ke orang lain atau Muse.
+- 8 arketipe: Hero, Ayah, Ibu, Sahabat, Rival, Anak, Petugas, Warga — satu model tubuh dan rig untuk semua.
+- Mesh 3D asli dari geometri blok, rambut gumpalan berlapis, 7 ekspresi, 7 gaya pakaian, 5 aksesori.
+- Rig dasar (torso, kepala, bahu, siku, kaki), animasi idle 3D, dan pose melambaikan.
+- Seret untuk memutar, cubit/roda untuk zoom.
+- Ekspor **GLB/GLTF**, PNG transparan 1080 × 1440, lembar multi-sudut 2000 × 1280, blueprint JSON, impor JSON, dan tautan preset.
 
 Cara pakai dengan Muse:
-1. Buat karakter di builder.
-2. Unduh PNG transparan dan lembar referensi.
-3. Lampirkan gambar itu ke Muse bersama prompt identitas dari builder.
+1. Buat karakter di studio 3D.
+2. Unduh GLB, PNG transparan, dan lembar multi-sudut.
+3. Lampirkan PNG/lembar multi-sudut ke Muse bersama prompt identitas dari studio.
 4. Pakai preset yang sama untuk setiap shot.
 
-Tanpa gambar referensi dari builder, kemiripan karakter hanya bergantung pada teks dan tidak dijamin.
+Builder 2D lama tetap tersedia di **[builder-2d.html](builder-2d.html)**. Tanpa referensi dari studio, kemiripan karakter hanya bergantung pada teks dan tidak dijamin.
 
 ## Yang dikunci skill ini
 
@@ -52,7 +52,7 @@ Ubah naskah saya berikut menjadi storyboard dan prompt video dengan skill ini.
 Pertahankan jalan cerita dan nama tokoh. Durasi 90 detik, 9:16, subtitle putih dengan kata kunci kuning.
 ```
 
-Builder membuat **gambar karakter 2D (vector/canvas)** sebagai referensi identitas. Ini bukan model 3D ber-rig, dan bukan jaminan hasil Muse akan identik. Untuk hasil terdekat, selalu lampirkan PNG/lembar referensi ke Muse — jangan hanya menempel prompt teks.
+Studio membuat **model karakter 3D asli (mesh, material, rig dasar, GLB)** sebagai referensi identitas, bukan jaminan hasil Muse akan identik. Untuk hasil terdekat, selalu lampirkan PNG/lembar multi-sudut ke Muse dan pakai GLB di pipeline 3D yang mendukung — jangan hanya menempel prompt teks. Rig dasar tidak otomatis menjadi animasi penuh di setiap aplikasi.
 
 ## Menilai hasil
 

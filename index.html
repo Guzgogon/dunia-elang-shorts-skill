@@ -4,8 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0f1220">
-  <title>Studio Karakter Dunia Blok</title>
+  <title>Studio Karakter 3D Dunia Blok</title>
   <link rel="stylesheet" href="styles.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.js",
+        "three/addons/geometries/RoundedBoxGeometry.js": "./vendor/RoundedBoxGeometry.js",
+        "three/addons/exporters/GLTFExporter.js": "./vendor/GLTFExporter.js"
+      }
+    }
+  </script>
 </head>
 <body>
   <header class="topbar">
@@ -13,32 +22,37 @@
       <span class="brand-mark" aria-hidden="true"></span>
       <div>
         <p class="eyebrow">DUNIA ELANG SHORTS SKILL</p>
-        <h1>Studio Karakter Dunia Blok</h1>
+        <h1>Studio Karakter 3D Dunia Blok</h1>
       </div>
     </div>
-    <span class="pill" id="statusPill">IDLE AKTIF</span>
+    <span class="pill" id="statusPill">3D IDLE</span>
   </header>
 
   <main class="studio">
-    <section class="stage-card" aria-label="Pratinjau karakter">
+    <section class="stage-card" aria-label="Pratinjau karakter 3D">
       <div class="stage-meta">
-        <span>Pratinjau 1080 × 1440</span>
+        <span>Model 3D + rig</span>
         <span id="presetLabel">Hero</span>
       </div>
-      <div class="canvas-shell">
-        <canvas id="stageCanvas" width="1080" height="1440" aria-label="Pratinjau karakter blok 3D"></canvas>
+      <div class="canvas-shell three-shell">
+        <div id="viewer" style="width:100%;height:100%"></div>
+        <span class="three-hint">Geser untuk memutar • cubit untuk zoom</span>
       </div>
       <div class="stage-actions">
-        <button class="btn ghost" id="idleBtn" type="button">Jeda gerak</button>
+        <button class="btn ghost" id="idleBtn" type="button">Jeda idle</button>
+        <button class="btn ghost" id="poseBtn" type="button">Pose melambaikan</button>
+        <button class="btn ghost" id="viewBtn" type="button">Putar 45°</button>
+      </div>
+      <div class="stage-actions">
+        <button class="btn ghost" id="resetBtn" type="button">Reset Hero</button>
         <button class="btn ghost" id="randomBtn" type="button">Acak</button>
-        <button class="btn ghost" id="resetBtn" type="button">Hero</button>
       </div>
     </section>
 
-    <section class="panel" aria-label="Kontrol karakter">
+    <section class="panel" aria-label="Kontrol karakter 3D">
       <div class="panel-head">
-        <h2>Rakit karakter</h2>
-        <p>Bentuk mengikuti model baku. Warna dan nama bebas.</p>
+        <h2>Rakit model 3D</h2>
+        <p>Mesh, tekstur, dan rig dibuat langsung. Nama dan warna bebas; bentuk tetap terkunci.</p>
       </div>
 
       <label class="field">
@@ -153,18 +167,22 @@
     </section>
   </main>
 
-  <section class="export-card" aria-label="Ekspor aset karakter">
+  <section class="export-card" aria-label="Ekspor model dan aset karakter">
     <div class="export-head">
       <div>
-        <p class="eyebrow">PAKET REFERENSI</p>
-        <h2>Unduh karakter, bukan cuma prompt</h2>
+        <p class="eyebrow">MODEL, BUKAN SEKADAR PROMPT</p>
+        <h2>Ekspor karakter yang sama ke setiap shot</h2>
       </div>
       <div class="export-actions">
-        <button class="btn" id="copyLink" type="button">Salin tautan preset</button>
-        <button class="btn primary" id="downloadPng" type="button">Unduh PNG transparan</button>
-        <button class="btn" id="downloadSheet" type="button">Unduh lembar referensi</button>
-        <button class="btn" id="downloadJson" type="button">Unduh blueprint JSON</button>
+        <button class="btn primary" id="downloadGlb" type="button">Unduh GLB 3D</button>
+        <label class="btn file-label">Impor blueprint<input class="hidden-file" id="importJson" type="file" accept=".json,application/json"></label>
       </div>
+    </div>
+    <div class="export-actions" style="margin-top:10px">
+      <button class="btn" id="downloadPng" type="button">Unduh PNG transparan</button>
+      <button class="btn" id="downloadSheet" type="button">Unduh lembar multi-sudut</button>
+      <button class="btn" id="downloadJson" type="button">Unduh blueprint JSON</button>
+      <button class="btn" id="copyLink" type="button">Salin tautan preset</button>
     </div>
     <div class="prompt-box">
       <div class="prompt-head">
@@ -173,13 +191,13 @@
       </div>
       <textarea id="promptOutput" readonly rows="5"></textarea>
     </div>
-    <p class="hint">Lampirkan PNG transparan atau lembar referensi ke Muse, lalu tempel prompt identitas di atas. Bentuk, rambut, wajah, dan pakaian berasal dari builder yang sama untuk semua shot.</p>
+    <p class="hint">GLB berisi mesh, material, tekstur pakaian/wajah, dan rig dasar. Gunakan GLB pada perangkat 3D yang mendukung; lembar multi-sudut untuk image-to-video Muse. Rig dasar tidak otomatis menjadi animasi penuh di setiap aplikasi.</p>
   </section>
 
   <footer>
-    <span>Model baku: kepala ≈ 1/4 tinggi • tangan blok tanpa jari • rambut 4–10 gumpalan</span>
+    <span><a href="builder-2d.html" style="color:#9aa2ba">Builder 2D lama</a> • Three.js lokal • Model asli dari geometri blok • Three.js (MIT)</span>
   </footer>
 
-  <script src="app.js" defer></script>
+  <script type="module" src="app-3d.js"></script>
 </body>
 </html>

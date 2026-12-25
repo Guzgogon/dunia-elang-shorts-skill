@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f1220">
+  <title>Builder 2D — Studio Karakter Dunia Blok</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div>
+        <p class="eyebrow">DUNIA ELANG SHORTS SKILL</p>
+        <h1>Studio Karakter Dunia Blok</h1>
+      </div>
+    </div>
+    <span class="pill" id="statusPill">IDLE AKTIF</span>
+  </header>
+
+  <main class="studio">
+    <section class="stage-card" aria-label="Pratinjau karakter">
+      <div class="stage-meta">
+        <span>Pratinjau 1080 × 1440</span>
+        <span id="presetLabel">Hero</span>
+      </div>
+      <div class="canvas-shell">
+        <canvas id="stageCanvas" width="1080" height="1440" aria-label="Pratinjau karakter blok 3D"></canvas>
+      </div>
+      <div class="stage-actions">
+        <button class="btn ghost" id="idleBtn" type="button">Jeda gerak</button>
+        <button class="btn ghost" id="randomBtn" type="button">Acak</button>
+        <button class="btn ghost" id="resetBtn" type="button">Hero</button>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Kontrol karakter">
+      <div class="panel-head">
+        <h2>Rakit karakter</h2>
+        <p>Bentuk mengikuti model baku. Warna dan nama bebas.</p>
+      </div>
+
+      <label class="field">
+        <span>Nama karakter</span>
+        <input id="nameInput" type="text" value="Arka" maxlength="24" autocomplete="off">
+      </label>
+
+      <div class="field">
+        <span>Arketipe</span>
+        <div class="chips" id="presetChips"></div>
+      </div>
+
+      <div class="grid-2">
+        <label class="field">
+          <span>Rambut</span>
+          <select id="hairStyle">
+            <option value="shaggy">Shaggy berlapis</option>
+            <option value="quiff">Quiff disapu</option>
+            <option value="long">Panjang</option>
+            <option value="bob">Bob</option>
+            <option value="short">Pendek</option>
+            <option value="spiky">Spiky</option>
+            <option value="bun">Sanggul</option>
+            <option value="bald">Botak</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Bentuk mata</span>
+          <select id="eyeStyle">
+            <option value="detailed">Mata besar</option>
+            <option value="bead">Mata titik</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="grid-2">
+        <label class="field color-field">
+          <span>Warna rambut</span>
+          <input id="hairColor" type="color" value="#c8c7c2">
+        </label>
+        <label class="field color-field">
+          <span>Warna kulit</span>
+          <input id="skin" type="color" value="#e6b48d">
+        </label>
+      </div>
+
+      <div class="grid-2">
+        <label class="field">
+          <span>Ekspresi</span>
+          <select id="expression">
+            <option value="neutral">Tenang</option>
+            <option value="smile">Senyum</option>
+            <option value="determined">Yakin</option>
+            <option value="sad">Sedih</option>
+            <option value="angry">Marah</option>
+            <option value="shocked">Syok</option>
+            <option value="crying">Menangis</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Aksesori</span>
+          <select id="accessory">
+            <option value="none">Tanpa aksesori</option>
+            <option value="cap">Topi petugas</option>
+            <option value="glasses">Kacamata</option>
+            <option value="headband">Ikat kepala</option>
+            <option value="mustache">Kumis</option>
+            <option value="earrings">Anting</option>
+          </select>
+        </label>
+      </div>
+
+      <label class="field">
+        <span>Gaya pakaian</span>
+        <select id="topStyle">
+          <option value="heroJacket">Jaket panel terbuka</option>
+          <option value="batik">Kemeja motif</option>
+          <option value="uniform">Seragam</option>
+          <option value="tee">Kaus</option>
+          <option value="hoodie">Hoodie</option>
+          <option value="blouse">Blus kerah</option>
+          <option value="dress">Gaun</option>
+        </select>
+      </label>
+
+      <div class="grid-2">
+        <label class="field color-field">
+          <span>Warna atasan</span>
+          <input id="topColor" type="color" value="#d9dad6">
+        </label>
+        <label class="field color-field">
+          <span>Warna aksen</span>
+          <input id="accentColor" type="color" value="#22252b">
+        </label>
+      </div>
+
+      <div class="grid-2">
+        <label class="field color-field">
+          <span>Warna bawahan</span>
+          <input id="bottomColor" type="color" value="#23262b">
+        </label>
+        <label class="field color-field">
+          <span>Warna sepatu</span>
+          <input id="shoeColor" type="color" value="#f4f4ee">
+        </label>
+      </div>
+
+      <label class="field range-field">
+        <span>Skala tinggi <output id="scaleOut">1.00</output></span>
+        <input id="scale" type="range" min="0.84" max="1.12" step="0.01" value="1">
+      </label>
+    </section>
+  </main>
+
+  <section class="export-card" aria-label="Ekspor aset karakter">
+    <div class="export-head">
+      <div>
+        <p class="eyebrow">PAKET REFERENSI</p>
+        <h2>Unduh karakter, bukan cuma prompt</h2>
+      </div>
+      <div class="export-actions">
+        <button class="btn" id="copyLink" type="button">Salin tautan preset</button>
+        <button class="btn primary" id="downloadPng" type="button">Unduh PNG transparan</button>
+        <button class="btn" id="downloadSheet" type="button">Unduh lembar referensi</button>
+        <button class="btn" id="downloadJson" type="button">Unduh blueprint JSON</button>
+      </div>
+    </div>
+    <div class="prompt-box">
+      <div class="prompt-head">
+        <span>Prompt identitas untuk Muse</span>
+        <button class="btn tiny" id="copyPrompt" type="button">Salin</button>
+      </div>
+      <textarea id="promptOutput" readonly rows="5"></textarea>
+    </div>
+    <p class="hint">Lampirkan PNG transparan atau lembar referensi ke Muse, lalu tempel prompt identitas di atas. Bentuk, rambut, wajah, dan pakaian berasal dari builder yang sama untuk semua shot.</p>
+  </section>
+
+  <footer>
+    <span>Model baku: kepala ≈ 1/4 tinggi • tangan blok tanpa jari • rambut 4–10 gumpalan</span>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
