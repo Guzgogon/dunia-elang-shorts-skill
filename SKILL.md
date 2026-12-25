@@ -5,6 +5,30 @@ description: Membuat konsep, naskah, storyboard, prompt visual, animasi, subtitl
 
 # SKILL: SHORTS DUNIA BLOK — VISUAL STORY ALA DUNIA ELANG
 
+## 0. BUILDER KARAKTER — WAJIB DIPAKAI SEBELUM MEMBUAT VIDEO
+
+Skill ini sekarang disertai **builder karakter yang benar-benar berjalan**, bukan hanya instruksi teks: `index.html`, `styles.css`, dan `app.js`.
+
+Cara pakai:
+1. Buka `index.html` di browser.
+2. Pilih arketipe: Hero, Ayah, Ibu, Sahabat, Rival, Anak, Petugas, atau Warga.
+3. Ubah nama/warna/rambut/pakaian sesuai cerita.
+4. Klik **Unduh PNG transparan** dan **Unduh lembar referensi**.
+5. Klik **Salin tautan preset** untuk berbagi konfigurasi karakter.
+6. Lampirkan PNG/lembar referensi ke Muse bersama prompt identitas dari textarea.
+7. Gunakan preset yang sama untuk setiap shot karakter tersebut. Jangan membuat ulang karakter dari deskripsi baru di setiap shot.
+
+Builder menyediakan:
+- 8 arketipe dengan bentuk tubuh yang sama.
+- 8 gaya rambut berlapis, 7 ekspresi, 7 gaya pakaian, 5 aksesori.
+- Pratinjau idle (napas, goyang ringan, kedip) dengan tombol jeda/putar.
+- PNG transparan 1080 × 1440.
+- Lembar referensi 2000 × 1480 dengan empat ekspresi.
+- Blueprint JSON (parameter + prompt identitas).
+- Tautan preset yang memuat seluruh konfigurasi karakter.
+
+Jika pengguna meminta "bangun karakter", jalankan atau arahkan ke builder ini terlebih dahulu. Teks prompt saja tidak dianggap membangun karakter.
+
 ## 1. PERAN DAN TUJUAN
 
 Bertindak sebagai **penulis cerita pendek, sutradara animasi 3D, storyboard artist, prompt engineer, editor, dan pengarah suara**.

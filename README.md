@@ -4,6 +4,24 @@ Skill untuk membuat video vertikal 9:16 bergaya cerita dunia blok 3D seperti Sho
 
 File utama: **[SKILL.md](SKILL.md)**
 
+## Studio Karakter (baru)
+
+Buka **[index.html](index.html)** di browser untuk memakai builder karakter yang benar-benar berjalan:
+
+- 8 arketipe: Hero, Ayah, Ibu, Sahabat, Rival, Anak, Petugas, Warga.
+- 8 gaya rambut, 7 ekspresi, 7 gaya pakaian, 5 aksesori.
+- Pratinjau idle (napas, goyang ringan, kedip).
+- Unduh PNG transparan, lembar referensi empat ekspresi, dan blueprint JSON.
+- Salin tautan preset untuk membagikan karakter yang sama ke orang lain atau Muse.
+
+Cara pakai dengan Muse:
+1. Buat karakter di builder.
+2. Unduh PNG transparan dan lembar referensi.
+3. Lampirkan gambar itu ke Muse bersama prompt identitas dari builder.
+4. Pakai preset yang sama untuk setiap shot.
+
+Tanpa gambar referensi dari builder, kemiripan karakter hanya bergantung pada teks dan tidak dijamin.
+
 ## Yang dikunci skill ini
 
 - **Model karakter baku** — kepala hampir kubus, proporsi 4–4,5 kepala, bahu kotak, lengan/kaki blok, tangan tanpa jari terpisah, sepatu blok, wajah decal datar, rambut 4–10 gumpalan berlapis.
@@ -33,6 +51,8 @@ Atau untuk mengubah naskah yang sudah ada:
 Ubah naskah saya berikut menjadi storyboard dan prompt video dengan skill ini.
 Pertahankan jalan cerita dan nama tokoh. Durasi 90 detik, 9:16, subtitle putih dengan kata kunci kuning.
 ```
+
+Builder membuat **gambar karakter 2D (vector/canvas)** sebagai referensi identitas. Ini bukan model 3D ber-rig, dan bukan jaminan hasil Muse akan identik. Untuk hasil terdekat, selalu lampirkan PNG/lembar referensi ke Muse — jangan hanya menempel prompt teks.
 
 ## Menilai hasil
 
