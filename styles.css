@@ -244,6 +244,7 @@ footer {
 }
 
 .three-shell { position: relative; }
+.env-field { margin-bottom: 12px; }
 .three-shell canvas { display: block; width: 100%; height: 100%; touch-action: none; }
 .three-hint {
   position: absolute;

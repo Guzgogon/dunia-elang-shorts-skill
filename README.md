@@ -11,6 +11,7 @@ Buka **[index.html](index.html)** di browser untuk memakai studio karakter 3D ya
 - 8 arketipe: Hero, Ayah, Ibu, Sahabat, Rival, Anak, Petugas, Warga — satu model tubuh dan rig untuk semua.
 - Mesh 3D asli dari geometri blok, rambut gumpalan berlapis, 7 ekspresi, 7 gaya pakaian, 5 aksesori.
 - Rig dasar (torso, kepala, bahu, siku, kaki), animasi idle 3D, dan pose melambaikan.
+- 15 latar 3D prosedural (sekolah, kelas, rumah, kota, taman, rumah sakit, pasar malam, pantai, gunung, salju, atap malam, hutan, gurun, lab) dengan pencahayaan siang/malam.
 - Seret untuk memutar, cubit/roda untuk zoom.
 - Ekspor **GLB/GLTF**, PNG transparan 1080 × 1440, lembar multi-sudut 2000 × 1280, blueprint JSON, impor JSON, dan tautan preset.
 

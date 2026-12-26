@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
+import { ENVIRONMENTS, buildEnvironment } from './environments.js';
 
 const viewer = document.getElementById('viewer');
 
@@ -66,6 +67,8 @@ let faceCanvas = null;
 let blinkState = false;
 let isPlaying = true;
 let currentPose = 'idle';
+let environmentKey = 'studio';
+let environmentGroup = null;
 
 /* ---------- RENDERER ---------- */
 
@@ -778,6 +781,49 @@ function disposeCurrent() {
   rig = null;
 }
 
+/* ---------- ENVIRONMENT ---------- */
+
+const BASE_LIGHT = { hemi: 1.85, key: 2.5, fill: 0.9, rim: 0.85 };
+
+function disposeEnvironment() {
+  if (!environmentGroup) return;
+  scene.remove(environmentGroup);
+  environmentGroup.traverse((node) => {
+    if (node.geometry) node.geometry.dispose();
+    if (node.material) {
+      const mats = Array.isArray(node.material) ? node.material : [node.material];
+      mats.forEach((m) => m.dispose());
+    }
+  });
+  environmentGroup = null;
+}
+
+function setEnvironment(envKey) {
+  environmentKey = envKey;
+  disposeEnvironment();
+  const built = buildEnvironment(envKey);
+  let group = built.group;
+  if (built.extra) {
+    if (!group) group = new THREE.Group();
+    group.add(built.extra);
+  }
+  if (group && group.children.length) {
+    environmentGroup = group;
+    scene.add(environmentGroup);
+  }
+  scene.background = built.sky ? new THREE.Color(built.sky) : null;
+  const night = !!built.night;
+  hemi.intensity = night ? 1.05 : BASE_LIGHT.hemi;
+  key.intensity = night ? 1.55 : BASE_LIGHT.key;
+  fill.intensity = night ? 0.65 : BASE_LIGHT.fill;
+  rim.intensity = night ? 1.1 : BASE_LIGHT.rim;
+  const solo = envKey === 'studio';
+  platform.visible = solo;
+  contact.visible = solo;
+  const select = document.getElementById('environment');
+  if (select) select.value = envKey;
+}
+
 function rebuild() {
   disposeCurrent();
   const built = createAvatar(state);
@@ -926,8 +972,12 @@ function renderAt(width, height, viewYaw) {
   const prevYaw = yaw;
   const prevAspect = camera.aspect;
   const prevPR = renderer.getPixelRatio();
+  const prevBg = scene.background;
+  const envWasVisible = environmentGroup ? environmentGroup.visible : false;
   platform.visible = false;
   contact.visible = false;
+  if (environmentGroup) environmentGroup.visible = false;
+  scene.background = null;
   yaw = viewYaw;
   renderer.setPixelRatio(1);
   renderer.setSize(width, height, false);
@@ -942,8 +992,11 @@ function renderAt(width, height, viewYaw) {
   out.height = height;
   out.getContext('2d').drawImage(renderer.domElement, 0, 0);
 
-  platform.visible = true;
-  contact.visible = true;
+  if (environmentGroup) environmentGroup.visible = envWasVisible;
+  scene.background = prevBg;
+  const solo = environmentKey === 'studio';
+  platform.visible = solo;
+  contact.visible = solo;
   yaw = prevYaw;
   camera.aspect = prevAspect;
   renderer.setPixelRatio(prevPR);
@@ -1031,6 +1084,7 @@ function exportJson() {
     schema: 'dunia-elang-character/2.0',
     name: state.name,
     preset: state.preset,
+    environment: environmentKey,
     options: {
       hairStyle: state.hairStyle, eyeStyle: state.eyeStyle, hairColor: state.hairColor,
       skin: state.skin, expression: state.expression, accessory: state.accessory,
@@ -1061,6 +1115,9 @@ function importJson(file) {
       delete merged.schema;
       delete merged.options;
       merged.scale = Math.max(0.84, Math.min(1.12, Number(merged.scale) || 1));
+      if (data.environment && ENVIRONMENTS.some((env) => env.key === data.environment)) {
+        setEnvironment(data.environment);
+      }
       applyState(merged);
     } catch (err) {
       alert('Blueprint tidak valid.');
@@ -1077,7 +1134,7 @@ function encodeState() {
     hairColor: state.hairColor, skin: state.skin, expression: state.expression,
     accessory: state.accessory, topStyle: state.topStyle, topColor: state.topColor,
     accentColor: state.accentColor, bottomColor: state.bottomColor,
-    shoeColor: state.shoeColor, scale: state.scale
+    shoeColor: state.shoeColor, scale: state.scale, environment: environmentKey
   };
   const bytes = new TextEncoder().encode(JSON.stringify(payload));
   let binary = '';
@@ -1093,6 +1150,9 @@ function loadSharedState() {
     const decoded = JSON.parse(new TextDecoder().decode(bytes));
     state = { ...DEFAULTS, ...decoded, preset: 'custom' };
     state.scale = Math.max(0.84, Math.min(1.12, Number(state.scale) || 1));
+    if (decoded.environment && ENVIRONMENTS.some((env) => env.key === decoded.environment)) {
+      environmentKey = decoded.environment;
+    }
     return true;
   } catch (err) {
     return false;
@@ -1183,6 +1243,8 @@ function randomize() {
     accessory: pick(['none', 'none', 'glasses', 'headband', 'earrings']),
     scale: 0.9 + Math.random() * 0.18
   });
+  const env = pick(ENVIRONMENTS);
+  setEnvironment(env.key);
 }
 
 function init() {
@@ -1208,6 +1270,19 @@ function init() {
       state.preset = 'custom';
       readControls();
     });
+  });
+
+  const envSelect = document.getElementById('environment');
+  ENVIRONMENTS.forEach((env) => {
+    const option = document.createElement('option');
+    option.value = env.key;
+    option.textContent = env.label;
+    envSelect.appendChild(option);
+  });
+  envSelect.value = environmentKey;
+  envSelect.addEventListener('change', () => {
+    environmentKey = envSelect.value;
+    setEnvironment(envSelect.value);
   });
 
   document.getElementById('idleBtn').addEventListener('click', () => {
@@ -1267,6 +1342,7 @@ function init() {
   });
 
   applyState(state);
+  setEnvironment(environmentKey);
   setPlaying(true);
   requestAnimationFrame(animate);
 }

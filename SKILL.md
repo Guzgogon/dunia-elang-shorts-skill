@@ -24,6 +24,7 @@ Studio 3D menyediakan:
 - Mesh 3D asli dari geometri blok (kepala hampir kubus, tangan blok, sepatu blok), material semi-matte, pencahayaan dan bayangan.
 - Rig dasar: torso, kepala, bahu L/R, siku L/R, kaki L/R.
 - Animasi idle 3D (napas, goyang, kedip) dan pose melambaikan.
+- 15 latar 3D prosedural: studio polos, halaman sekolah, ruang kelas, ruang keluarga, jalan kota, taman kota, rumah sakit, pasar malam, pantai, pegunungan, kota salju, atap malam, hutan, gurun, dan lab futuristik.
 - Ekspor GLB/GLTF, PNG transparan 1080 × 1440, lembar multi-sudut 2000 × 1280, blueprint JSON, impor JSON, dan tautan preset.
 - Prompt identitas yang dibangun dari konfigurasi model.
 
