@@ -1,0 +1,82 @@
+name: Extract Raka bundle
+
+on: push
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    if: github.ref_name == 'raka-extract'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: raka-extract
+
+      - name: Download ZIP from Google Drive
+        run: |
+          python3 -m pip install --quiet gdown
+          gdown --fuzzy "https://drive.google.com/file/d/1l20A_ZaBtrPVYEOCLIpVABVIHBWcO4G-/view" -O raka-3d.zip
+          ls -l raka-3d.zip
+
+      - name: Unpack and collect text files
+        run: |
+          rm -rf unpacked extracted
+          mkdir -p extracted
+          unzip -o raka-3d.zip -d unpacked
+          {
+            echo "# File manifest"
+            echo
+            echo "size_bytes  path"
+            find unpacked -type f -printf '%s\t%p\n' | sort -k2
+          } > extracted/MANIFEST.txt
+          find unpacked -type f \( -iname '*.md' -o -iname '*.txt' -o -iname '*.js' -o -iname '*.mjs' \
+            -o -iname '*.ts' -o -iname '*.json' -o -iname '*.py' -o -iname '*.sh' -o -iname '*.html' \
+            -o -iname '*.css' -o -iname '*.yml' -o -iname '*.yaml' \) -print0 \
+            | xargs -0 -I{} cp --parents "{}" extracted
+          ls -la extracted
+
+      - name: Summarize images and GLB
+        run: |
+          python3 - <<'PY'
+          import json, os, struct
+
+          lines = []
+          for root, _, files in os.walk('unpacked'):
+              for name in files:
+                  path = os.path.join(root, name)
+                  low = name.lower()
+                  if low.endswith('.png'):
+                      with open(path, 'rb') as fh:
+                          head = fh.read(33)
+                      w, h = struct.unpack('>II', head[16:24])
+                      lines.append(f'PNG {w}x{h}  {path}')
+                  if low.endswith('.glb'):
+                      with open(path, 'rb') as fh:
+                          data = fh.read()
+                      try:
+                          magic, ver, length = struct.unpack('<4sII', data[:12])
+                          clen, ctype = struct.unpack('<II', data[12:20])
+                          doc = json.loads(data[20:20 + clen].decode('utf-8'))
+                          lines.append(f'GLB {magic.decode()} v{ver} {length} bytes  {path}')
+                          lines.append('  nodes: ' + ', '.join(n.get('name', '?') for n in doc.get('nodes', [])[:100]))
+                          lines.append('  meshes: ' + ', '.join(m.get('name', '?') for m in doc.get('meshes', [])[:60]))
+                          lines.append('  materials: ' + ', '.join(m.get('name', '?') for m in doc.get('materials', [])[:60]))
+                          lines.append('  images: ' + ', '.join(i.get('name', i.get('mimeType', '?')) for i in doc.get('images', [])[:30]))
+                          lines.append(f"  animations: {len(doc.get('animations', []))}")
+                      except Exception as exc:
+                          lines.append(f'GLB parse error {exc}  {path}')
+          with open('extracted/ASSETS.txt', 'w') as fh:
+              fh.write('\n'.join(lines) + '\n')
+          print('\n'.join(lines))
+          PY
+
+      - name: Commit extracted text
+        run: |
+          rm -f raka-3d.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add extracted
+          git commit -m "Extract Raka 3D bundle: manifest, text files, asset summary" || echo "nothing to commit"
+          git push origin HEAD:raka-extract
