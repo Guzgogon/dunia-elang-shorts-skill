@@ -1,0 +1,15 @@
+# File manifest
+
+size_bytes  path
+1420	unpacked/raka-3d/README.md
+3219	unpacked/raka-3d/SKILL.md
+4659200	unpacked/raka-3d/assets/Raka.glb
+2203353	unpacked/raka-3d/assets/cutout.png
+4172193	unpacked/raka-3d/assets/full.png
+3753288	unpacked/raka-3d/assets/portrait.png
+7568	unpacked/raka-3d/scripts/avatar.mjs
+7081	unpacked/raka-3d/scripts/export-glb.mjs
+1276	unpacked/raka-3d/scripts/face.mjs
+5121	unpacked/raka-3d/scripts/render.mjs
+1081	unpacked/raka-3d/vendor/THREE-LICENSE.txt
+1272972	unpacked/raka-3d/vendor/three.mjs
