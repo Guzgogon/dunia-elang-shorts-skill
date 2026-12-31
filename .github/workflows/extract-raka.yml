@@ -17,7 +17,7 @@ jobs:
       - name: Download ZIP from Google Drive
         run: |
           python3 -m pip install --quiet gdown
-          gdown --fuzzy "https://drive.google.com/file/d/1l20A_ZaBtrPVYEOCLIpVABVIHBWcO4G-/view" -O raka-3d.zip
+          gdown "1l20A_ZaBtrPVYEOCLIpVABVIHBWcO4G-" -O raka-3d.zip
           ls -l raka-3d.zip
 
       - name: Unpack and collect text files
