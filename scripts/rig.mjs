@@ -112,6 +112,7 @@ function drawText(buf,W,H,txt,x,y,s,hex){
  }
 }
 function composeSheet(name,profile,outFiles,rawViews,dir){
+ const rgb=(h)=>{h=h.replace('#','');return[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]};
  const SW=2000,SH=1400,buf=new Uint8Array(SW*SH*3),dec=rgb('#101425');
  for(let i=0;i<SW*SH;i++){buf[i*3]=dec[0];buf[i*3+1]=dec[1];buf[i*3+2]=dec[2]}
  const rect=(x,y,w,h,hex,a=1)=>{const c=rgb(hex);for(let yy=y;yy<y+h;yy++)for(let xx=x;xx<x+w;xx++){if(xx<0||yy<0||xx>=SW||yy>=SH)continue;const o=(yy*SW+xx)*3;buf[o]=buf[o]*(1-a)+c[0]*a;buf[o+1]=buf[o+1]*(1-a)+c[1]*a;buf[o+2]=buf[o+2]*(1-a)+c[2]*a}};
