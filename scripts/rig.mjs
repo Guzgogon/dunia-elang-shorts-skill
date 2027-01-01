@@ -109,7 +109,7 @@ function renderAssets(name,pj,fb,dir,profile){
   const color=new Uint8Array(W*H*3),zbuf=new Float32Array(W*H),matBuf=new Uint8Array(W*H).fill(255),meshBuf=new Uint8Array(W*H).fill(255);
   const eye=view.eye,tgt=view.target;
   let fw=[tgt[0]-eye[0],tgt[1]-eye[1],tgt[2]-eye[2]];let fl=Math.hypot(...fw);fw=fw.map(v=>v/fl);
-   right=[-fw[2],0,fw[0]];const rl=Math.hypot(...right);right=right.map(v=>v/rl);
+  let right=[-fw[2],0,fw[0]];const rl=Math.hypot(...right);right=right.map(v=>v/rl);
   const up2=[right[1]*fw[2]-right[2]*fw[1],right[2]*fw[0]-right[0]*fw[2],right[0]*fw[1]-right[1]*fw[0]];
   const aspect=W/H,tanY=Math.tan(view.fov*Math.PI/360),tanX=tanY*aspect;
   let pMinX=1e9,pMaxX=-1e9,pMinY=1e9,pMaxY=-1e9,trisDrawn=0;
