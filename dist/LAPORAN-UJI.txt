@@ -4,108 +4,108 @@ Total klip: 6 karakter x 7 animasi = 42. Total gambar: 6 karakter x 3 = 18.
 
 Raka
   tinggi 1.700 m, origin y -0.0000, rentang x -0.494..0.494, ujung depan z -0.264
-  tulang 20/20, mesh 15/15, vertex 70142, segitiga 129488
-  tekstur 1 PNG tertanam, material 15
-  forearm .L 145°: 7290 vertex, regangan 5.0e-16, NaN 0
-  shin .L 145°: 7290 vertex, regangan 1.7e-16, NaN 0
-  forearm .R 145°: 7290 vertex, regangan 5.0e-16, NaN 0
-  shin .R 145°: 7290 vertex, regangan 1.7e-16, NaN 0
+  tulang 20/20, mesh 15/15, vertex 72086, segitiga 132560
+  tekstur 1 PNG tertanam, material 17
+  forearm .L 145°: 9720 vertex, regangan 5.0e-16, NaN 0
+  shin .L 145°: 9720 vertex, regangan 1.7e-16, NaN 0
+  forearm .R 145°: 9720 vertex, regangan 5.0e-16, NaN 0
+  shin .R 145°: 9720 vertex, regangan 1.7e-16, NaN 0
   animasi 7: idle 2.40s/8ch, walk 1.00s/15ch, wave 1.60s/8ch, talk 2.00s/9ch, run 0.80s/16ch, jump 1.20s/14ch, sit 2.00s/17ch
   uji 63 pose (9 frame x 7 klip): loop selisih 6.4e-8, regangan 7.9e-8, simpangan sendi 1.7e-8 m, NaN 0
-  tembus saat klip (kapsul): siku 79.5 mm/1442 titik, lutut 73.1 mm/592 titik
-  tembus tekukan statis 145°: siku 81.0 mm/302 titik, lutut 80.4 mm/92 titik
+  tembus saat klip (kapsul): siku 83.2 mm/20561 titik, lutut 83.8 mm/568 titik
+  tembus tekukan statis 145°: siku 81.7 mm/282 titik, lutut 79.7 mm/82 titik
   batas uji: 9 frame per klip, interpolasi LINEAR/slerp; deteksi tembus memakai kapsul radius siku 83 mm/lutut 85 mm dan tidak mencakup kontak tangan-badan, pakaian, atau lantai
   gambar referensi (dirender dari GLB final):
-  full.png 1600x2400, 391 KB | cakupan 42.2% | bbox 176,157..1423,2322 | mesh 15/15 | material 15/15 | proyeksi model cocok (1 px)
-  portrait.png 1600x2000, 348 KB | cakupan 57.6% | bbox 0,293..1599,1999 | mesh 5/15 | material 13/15 | proyeksi model cocok (0 px) | variansi tekstur wajah 1849.5
-  cutout.png 1600x2400, 348 KB | cakupan 42.2% | bbox 176,157..1423,2322 | mesh 15/15 | material 15/15 | proyeksi model cocok (1 px) | tepi transparan 6623 px
+  full.png 1600x2400, 380 KB | cakupan 42.9% | bbox 175,157..1424,2322 | mesh 15/15 | material 17/17 | proyeksi model cocok (1 px)
+  portrait.png 1600x2000, 346 KB | cakupan 58.1% | bbox 0,293..1599,1999 | mesh 5/15 | material 13/17 | proyeksi model cocok (0 px) | variansi tekstur wajah 1849.5
+  cutout.png 1600x2400, 335 KB | cakupan 42.9% | bbox 175,157..1424,2322 | mesh 15/15 | material 17/17 | proyeksi model cocok (1 px) | tepi transparan 6124 px
 
 Dimas
   tinggi 1.700 m, origin y -0.0000, rentang x -0.552..0.552, ujung depan z -0.217
-  tulang 20/20, mesh 15/15, vertex 31219, segitiga 54768
-  tekstur 1 PNG tertanam, material 9
-  forearm .L 145°: 7290 vertex, regangan 3.3e-16, NaN 0
-  shin .L 145°: 7290 vertex, regangan 1.1e-16, NaN 0
-  forearm .R 145°: 7290 vertex, regangan 3.3e-16, NaN 0
-  shin .R 145°: 7290 vertex, regangan 1.1e-16, NaN 0
+  tulang 20/20, mesh 15/15, vertex 33163, segitiga 57840
+  tekstur 1 PNG tertanam, material 11
+  forearm .L 145°: 9720 vertex, regangan 3.3e-16, NaN 0
+  shin .L 145°: 9720 vertex, regangan 1.1e-16, NaN 0
+  forearm .R 145°: 9720 vertex, regangan 3.3e-16, NaN 0
+  shin .R 145°: 9720 vertex, regangan 1.1e-16, NaN 0
   animasi 7: idle 2.40s/8ch, walk 1.00s/15ch, wave 1.60s/8ch, talk 2.00s/9ch, run 0.80s/16ch, jump 1.20s/14ch, sit 2.00s/17ch
   uji 63 pose (9 frame x 7 klip): loop selisih 6.4e-8, regangan 7.9e-8, simpangan sendi 1.9e-8 m, NaN 0
-  tembus saat klip (kapsul): siku 88.8 mm/1442 titik, lutut 81.6 mm/592 titik
-  tembus tekukan statis 145°: siku 90.4 mm/302 titik, lutut 89.8 mm/92 titik
+  tembus saat klip (kapsul): siku 92.9 mm/20561 titik, lutut 93.6 mm/568 titik
+  tembus tekukan statis 145°: siku 91.2 mm/282 titik, lutut 89.0 mm/82 titik
   batas uji: 9 frame per klip, interpolasi LINEAR/slerp; deteksi tembus memakai kapsul radius siku 93 mm/lutut 95 mm dan tidak mencakup kontak tangan-badan, pakaian, atau lantai
   gambar referensi (dirender dari GLB final):
-  full.png 1600x2400, 292 KB | cakupan 47.7% | bbox 101,130..1498,2327 | mesh 15/15 | material 9/9 | proyeksi model cocok (1 px)
-  portrait.png 1600x2000, 214 KB | cakupan 62.5% | bbox 0,258..1599,1999 | mesh 5/15 | material 7/9 | proyeksi model cocok (0 px) | variansi tekstur wajah 714.0
-  cutout.png 1600x2400, 255 KB | cakupan 47.7% | bbox 101,130..1498,2327 | mesh 15/15 | material 9/9 | proyeksi model cocok (1 px) | tepi transparan 5406 px
+  full.png 1600x2400, 276 KB | cakupan 48.7% | bbox 100,130..1499,2327 | mesh 15/15 | material 11/11 | proyeksi model cocok (1 px)
+  portrait.png 1600x2000, 212 KB | cakupan 62.9% | bbox 0,258..1599,1999 | mesh 5/15 | material 7/11 | proyeksi model cocok (0 px) | variansi tekstur wajah 714.0
+  cutout.png 1600x2400, 239 KB | cakupan 48.7% | bbox 100,130..1499,2327 | mesh 15/15 | material 11/11 | proyeksi model cocok (1 px) | tepi transparan 4920 px
 
 Bayu
-  tinggi 1.700 m, origin y -0.0000, rentang x -0.554..0.554, ujung depan z -0.207
-  tulang 20/20, mesh 15/15, vertex 25088, segitiga 44160
-  tekstur 1 PNG tertanam, material 9
-  forearm .L 145°: 7290 vertex, regangan 2.8e-16, NaN 0
-  shin .L 145°: 7290 vertex, regangan 1.1e-16, NaN 0
-  forearm .R 145°: 7290 vertex, regangan 2.8e-16, NaN 0
-  shin .R 145°: 7290 vertex, regangan 1.1e-16, NaN 0
+  tinggi 1.700 m, origin y -0.0000, rentang x -0.555..0.555, ujung depan z -0.207
+  tulang 20/20, mesh 15/15, vertex 27032, segitiga 47232
+  tekstur 1 PNG tertanam, material 11
+  forearm .L 145°: 9720 vertex, regangan 2.5e-16, NaN 0
+  shin .L 145°: 9720 vertex, regangan 1.1e-16, NaN 0
+  forearm .R 145°: 9720 vertex, regangan 2.5e-16, NaN 0
+  shin .R 145°: 9720 vertex, regangan 1.1e-16, NaN 0
   animasi 7: idle 2.40s/8ch, walk 1.00s/15ch, wave 1.60s/8ch, talk 2.00s/9ch, run 0.80s/16ch, jump 1.20s/14ch, sit 2.00s/17ch
   uji 63 pose (9 frame x 7 klip): loop selisih 6.4e-8, regangan 7.9e-8, simpangan sendi 1.9e-8 m, NaN 0
-  tembus saat klip (kapsul): siku 89.3 mm/1442 titik, lutut 82.0 mm/592 titik
-  tembus tekukan statis 145°: siku 90.9 mm/302 titik, lutut 90.3 mm/92 titik
+  tembus saat klip (kapsul): siku 93.4 mm/20561 titik, lutut 94.1 mm/568 titik
+  tembus tekukan statis 145°: siku 91.7 mm/282 titik, lutut 89.4 mm/82 titik
   batas uji: 9 frame per klip, interpolasi LINEAR/slerp; deteksi tembus memakai kapsul radius siku 94 mm/lutut 96 mm dan tidak mencakup kontak tangan-badan, pakaian, atau lantai
   gambar referensi (dirender dari GLB final):
-  full.png 1600x2400, 312 KB | cakupan 48.7% | bbox 98,129..1501,2327 | mesh 15/15 | material 9/9 | proyeksi model cocok (2 px)
-  portrait.png 1600x2000, 224 KB | cakupan 65.7% | bbox 0,256..1599,1999 | mesh 5/15 | material 7/9 | proyeksi model cocok (0 px) | variansi tekstur wajah 774.7
-  cutout.png 1600x2400, 276 KB | cakupan 48.7% | bbox 98,129..1501,2327 | mesh 15/15 | material 9/9 | proyeksi model cocok (2 px) | tepi transparan 5474 px
+  full.png 1600x2400, 294 KB | cakupan 49.7% | bbox 97,129..1502,2327 | mesh 15/15 | material 11/11 | proyeksi model cocok (2 px)
+  portrait.png 1600x2000, 223 KB | cakupan 66.1% | bbox 0,256..1599,1999 | mesh 5/15 | material 7/11 | proyeksi model cocok (0 px) | variansi tekstur wajah 774.7
+  cutout.png 1600x2400, 259 KB | cakupan 49.7% | bbox 97,129..1502,2327 | mesh 15/15 | material 11/11 | proyeksi model cocok (2 px) | tepi transparan 5169 px
 
 Nara
   tinggi 1.700 m, origin y -0.0000, rentang x -0.549..0.549, ujung depan z -0.214
-  tulang 20/20, mesh 15/15, vertex 25999, segitiga 45648
-  tekstur 1 PNG tertanam, material 8
-  forearm .L 145°: 7290 vertex, regangan 4.4e-16, NaN 0
-  shin .L 145°: 7290 vertex, regangan 1.7e-16, NaN 0
-  forearm .R 145°: 7290 vertex, regangan 4.4e-16, NaN 0
-  shin .R 145°: 7290 vertex, regangan 1.7e-16, NaN 0
+  tulang 20/20, mesh 15/15, vertex 27943, segitiga 48720
+  tekstur 1 PNG tertanam, material 10
+  forearm .L 145°: 9720 vertex, regangan 3.9e-16, NaN 0
+  shin .L 145°: 9720 vertex, regangan 1.7e-16, NaN 0
+  forearm .R 145°: 9720 vertex, regangan 3.9e-16, NaN 0
+  shin .R 145°: 9720 vertex, regangan 1.7e-16, NaN 0
   animasi 7: idle 2.40s/8ch, walk 1.00s/15ch, wave 1.60s/8ch, talk 2.00s/9ch, run 0.80s/16ch, jump 1.20s/14ch, sit 2.00s/17ch
   uji 63 pose (9 frame x 7 klip): loop selisih 6.4e-8, regangan 7.9e-8, simpangan sendi 1.8e-8 m, NaN 0
-  tembus saat klip (kapsul): siku 88.4 mm/1442 titik, lutut 81.2 mm/592 titik
-  tembus tekukan statis 145°: siku 90.0 mm/302 titik, lutut 89.4 mm/92 titik
+  tembus saat klip (kapsul): siku 92.5 mm/20561 titik, lutut 93.2 mm/568 titik
+  tembus tekukan statis 145°: siku 90.8 mm/282 titik, lutut 88.6 mm/82 titik
   batas uji: 9 frame per klip, interpolasi LINEAR/slerp; deteksi tembus memakai kapsul radius siku 93 mm/lutut 95 mm dan tidak mencakup kontak tangan-badan, pakaian, atau lantai
   gambar referensi (dirender dari GLB final):
-  full.png 1600x2400, 310 KB | cakupan 47.7% | bbox 104,166..1495,2327 | mesh 15/15 | material 8/8 | proyeksi model cocok (1 px)
-  portrait.png 1600x2000, 243 KB | cakupan 63.4% | bbox 0,307..1599,1999 | mesh 5/15 | material 6/8 | proyeksi model cocok (0 px) | variansi tekstur wajah 1584.7
-  cutout.png 1600x2400, 272 KB | cakupan 47.7% | bbox 104,166..1495,2327 | mesh 15/15 | material 8/8 | proyeksi model cocok (1 px) | tepi transparan 6860 px
+  full.png 1600x2400, 293 KB | cakupan 48.7% | bbox 103,166..1496,2327 | mesh 15/15 | material 10/10 | proyeksi model cocok (1 px)
+  portrait.png 1600x2000, 241 KB | cakupan 63.8% | bbox 0,307..1599,1999 | mesh 5/15 | material 6/10 | proyeksi model cocok (0 px) | variansi tekstur wajah 1584.7
+  cutout.png 1600x2400, 254 KB | cakupan 48.7% | bbox 103,166..1496,2327 | mesh 15/15 | material 10/10 | proyeksi model cocok (1 px) | tepi transparan 6193 px
 
 Sari
   tinggi 1.700 m, origin y -0.0000, rentang x -0.523..0.523, ujung depan z -0.188
-  tulang 20/20, mesh 15/15, vertex 26544, segitiga 46848
-  tekstur 1 PNG tertanam, material 9
-  forearm .L 145°: 7290 vertex, regangan 3.3e-16, NaN 0
-  shin .L 145°: 7290 vertex, regangan 1.4e-16, NaN 0
-  forearm .R 145°: 7290 vertex, regangan 3.3e-16, NaN 0
-  shin .R 145°: 7290 vertex, regangan 1.4e-16, NaN 0
+  tulang 20/20, mesh 15/15, vertex 28488, segitiga 49920
+  tekstur 1 PNG tertanam, material 11
+  forearm .L 145°: 9720 vertex, regangan 3.3e-16, NaN 0
+  shin .L 145°: 9720 vertex, regangan 1.1e-16, NaN 0
+  forearm .R 145°: 9720 vertex, regangan 3.3e-16, NaN 0
+  shin .R 145°: 9720 vertex, regangan 1.1e-16, NaN 0
   animasi 7: idle 2.40s/8ch, walk 1.00s/15ch, wave 1.60s/8ch, talk 2.00s/9ch, run 0.80s/16ch, jump 1.20s/14ch, sit 2.00s/17ch
   uji 63 pose (9 frame x 7 klip): loop selisih 6.4e-8, regangan 7.9e-8, simpangan sendi 1.8e-8 m, NaN 0
-  tembus saat klip (kapsul): siku 84.2 mm/1442 titik, lutut 77.3 mm/592 titik
-  tembus tekukan statis 145°: siku 85.7 mm/302 titik, lutut 85.1 mm/92 titik
+  tembus saat klip (kapsul): siku 88.0 mm/20561 titik, lutut 88.7 mm/568 titik
+  tembus tekukan statis 145°: siku 86.5 mm/282 titik, lutut 84.3 mm/82 titik
   batas uji: 9 frame per klip, interpolasi LINEAR/slerp; deteksi tembus memakai kapsul radius siku 88 mm/lutut 90 mm dan tidak mencakup kontak tangan-badan, pakaian, atau lantai
   gambar referensi (dirender dari GLB final):
-  full.png 1600x2400, 340 KB | cakupan 42.9% | bbox 139,176..1460,2324 | mesh 15/15 | material 9/9 | proyeksi model cocok (2 px)
-  portrait.png 1600x2000, 253 KB | cakupan 52.7% | bbox 0,319..1599,1999 | mesh 5/15 | material 6/9 | proyeksi model cocok (1 px) | variansi tekstur wajah 531.0
-  cutout.png 1600x2400, 296 KB | cakupan 42.9% | bbox 139,176..1460,2324 | mesh 15/15 | material 9/9 | proyeksi model cocok (2 px) | tepi transparan 5608 px
+  full.png 1600x2400, 325 KB | cakupan 43.8% | bbox 138,176..1461,2324 | mesh 15/15 | material 11/11 | proyeksi model cocok (2 px)
+  portrait.png 1600x2000, 251 KB | cakupan 53.2% | bbox 0,319..1599,1999 | mesh 5/15 | material 6/11 | proyeksi model cocok (1 px) | variansi tekstur wajah 531.0
+  cutout.png 1600x2400, 282 KB | cakupan 43.8% | bbox 138,176..1461,2324 | mesh 15/15 | material 11/11 | proyeksi model cocok (2 px) | tepi transparan 5180 px
 
 Mira
   tinggi 1.700 m, origin y -0.0000, rentang x -0.551..0.551, ujung depan z -0.224
-  tulang 20/20, mesh 15/15, vertex 25694, segitiga 45408
-  tekstur 1 PNG tertanam, material 8
-  forearm .L 145°: 7290 vertex, regangan 3.1e-16, NaN 0
-  shin .L 145°: 7290 vertex, regangan 1.1e-16, NaN 0
-  forearm .R 145°: 7290 vertex, regangan 3.1e-16, NaN 0
-  shin .R 145°: 7290 vertex, regangan 1.1e-16, NaN 0
+  tulang 20/20, mesh 15/15, vertex 27638, segitiga 48480
+  tekstur 1 PNG tertanam, material 10
+  forearm .L 145°: 9720 vertex, regangan 3.1e-16, NaN 0
+  shin .L 145°: 9720 vertex, regangan 1.7e-16, NaN 0
+  forearm .R 145°: 9720 vertex, regangan 3.1e-16, NaN 0
+  shin .R 145°: 9720 vertex, regangan 1.7e-16, NaN 0
   animasi 7: idle 2.40s/8ch, walk 1.00s/15ch, wave 1.60s/8ch, talk 2.00s/9ch, run 0.80s/16ch, jump 1.20s/14ch, sit 2.00s/17ch
   uji 63 pose (9 frame x 7 klip): loop selisih 6.4e-8, regangan 7.9e-8, simpangan sendi 1.9e-8 m, NaN 0
-  tembus saat klip (kapsul): siku 88.7 mm/1442 titik, lutut 81.5 mm/592 titik
-  tembus tekukan statis 145°: siku 90.3 mm/302 titik, lutut 89.7 mm/92 titik
+  tembus saat klip (kapsul): siku 92.8 mm/20561 titik, lutut 93.5 mm/568 titik
+  tembus tekukan statis 145°: siku 91.2 mm/282 titik, lutut 88.9 mm/82 titik
   batas uji: 9 frame per klip, interpolasi LINEAR/slerp; deteksi tembus memakai kapsul radius siku 93 mm/lutut 95 mm dan tidak mencakup kontak tangan-badan, pakaian, atau lantai
   gambar referensi (dirender dari GLB final):
-  full.png 1600x2400, 332 KB | cakupan 48.1% | bbox 102,157..1497,2327 | mesh 15/15 | material 8/8 | proyeksi model cocok (1 px)
-  portrait.png 1600x2000, 247 KB | cakupan 64.9% | bbox 0,297..1599,1999 | mesh 5/15 | material 7/8 | proyeksi model cocok (1 px) | variansi tekstur wajah 1381.6
-  cutout.png 1600x2400, 297 KB | cakupan 48.1% | bbox 102,157..1497,2327 | mesh 15/15 | material 8/8 | proyeksi model cocok (1 px) | tepi transparan 6829 px
+  full.png 1600x2400, 320 KB | cakupan 49.1% | bbox 101,157..1498,2327 | mesh 15/15 | material 10/10 | proyeksi model cocok (1 px)
+  portrait.png 1600x2000, 247 KB | cakupan 65.3% | bbox 0,297..1599,1999 | mesh 5/15 | material 7/10 | proyeksi model cocok (1 px) | variansi tekstur wajah 1381.6
+  cutout.png 1600x2400, 284 KB | cakupan 49.1% | bbox 101,157..1498,2327 | mesh 15/15 | material 10/10 | proyeksi model cocok (1 px) | tepi transparan 6219 px
