@@ -333,16 +333,16 @@ function build([name,coat,sleeve,hair,skin,pants],i){
   d.nodes.push({name:label,translation:[x,y,z],rotation:rot.toArray(),children:[]});
   if(parent)d.nodes[bones[parent]].children.push(j);
  }
- bone('root',null,0,0,0);bone('hips','root',0,.90,0);bone('spine','hips',0,.10,0);bone('chest','spine',0,.16,0);bone('neck','chest',0,.22,0);bone('head','neck',0,.05,0);
+ bone('root',null,0,0,0);bone('hips','root',0,.58,0);bone('spine','hips',0,.04,0);bone('chest','spine',0,.22,0);bone('neck','chest',0,.22,0);bone('head','neck',0,.05,0);
  const sides=[['.L',-1],['.R',1]];
  for(const [s,k] of sides){
-  bone('shoulder'+s,'chest',.09*k,.19,0);
-  bone('upper_arm'+s,'shoulder'+s,.135*k,0,0,k*.35);
-  bone('forearm'+s,'upper_arm'+s,0,-.29,0);
-  bone('hand'+s,'forearm'+s,0,-.25,0);
+  bone('shoulder'+s,'chest',.10*k,.19,0);
+  bone('upper_arm'+s,'shoulder'+s,.23*k,0,0,k*.08);
+  bone('forearm'+s,'upper_arm'+s,0,-.24,0);
+  bone('hand'+s,'forearm'+s,0,-.19,0);
   bone('thigh'+s,'hips',.105*k,0,0);
-  bone('shin'+s,'thigh'+s,0,-.40,0);
-  bone('foot'+s,'shin'+s,0,-.40,0);
+  bone('shin'+s,'thigh'+s,0,-.25,0);
+  bone('foot'+s,'shin'+s,0,-.23,0);
  }
  assert.equal(joints.length,20);
  const bounds=new T.Box3(),samples=[];
@@ -400,15 +400,15 @@ function build([name,coat,sleeve,hair,skin,pants],i){
   if(i===3||i===4)shirt(white,k*.062,.12,-.14,.08,.2,.016,.012,-k*.51);
   if(i===5)shirt(black,k*.134,.08,-.13,.165,.038,.018,.008,k*.2);
   const limb=(l,...a)=>block(l+s,l+s,...a);
-  limb('upper_arm',sleeve,0,-.145,0,.176,.29,.158,.044);
-  limb('forearm',sleeve,0,-.125,0,.164,.25,.146,.034);
-  limb('forearm',coat,0,-.22,0,.167,.05,.153,.018);
-  limb('hand',skin,0,-.07,0,.158,.14,.145,.029);
-  limb('thigh',pants,0,-.20,0,.213,.40,.161,.039);
-  limb('shin',pants,0,-.20,0,.202,.40,.153,.032);
+  limb('upper_arm',sleeve,0,-.12,0,.21,.24,.21,.05);
+  limb('forearm',sleeve,0,-.095,0,.205,.19,.205,.042);
+  limb('forearm',coat,0,-.175,0,.208,.042,.208,.022);
+  limb('hand',skin,0,-.06,0,.195,.12,.195,.035);
+  limb('thigh',pants,0,-.125,0,.223,.25,.235,.045);
+  limb('shin',pants,0,-.115,0,.22,.23,.23,.04);
   block('shoe'+s,'foot'+s,white,0,-.04,-.032,.221,.12,.272,.032);
   block('shoe'+s,'foot'+s,black,0,-.085,-.032,.221,.03,.272,.012);
-  if(!i)for(const y of [-.105,-.14])limb('upper_arm',y===-.105?coat:gold,0,y,0,.179,.019,.162,.006);
+  if(!i)for(const y of [-.075,-.11])limb('upper_arm',y===-.075?coat:gold,0,y,0,.213,.019,.214,.006);
  }
  if(!i){shirt(black,0,.185,-.166,.29,.034,.037);oval('torso','chest',gold,-.126,.02,-.136,.05,.05,.01);shirt(gold,0,-.25,0,.461,.022,.256)}
  if(i===4)for(let t=0;t<4;t++)oval('torso','chest',gold,0,.04-t*.075,-.14,.015,.015,.009);
@@ -515,7 +515,7 @@ function build([name,coat,sleeve,hair,skin,pants],i){
    ['forearm.L','rotation',p=>{const u=p/(2*PI);return [keys(u,[[0,0],[.12,.35],[.30,.55],[.50,.7],[.68,.5],[.83,.3],[.96,0],[1,0]]),0,0]}],
    ['forearm.R','rotation',p=>{const u=p/(2*PI);return [keys(u,[[0,0],[.12,.35],[.30,.55],[.50,.7],[.68,.5],[.83,.3],[.96,0],[1,0]]),0,0]}]]},
   {name:'sit',T:2.0,channels:[
-   ['root','translation',p=>[0,-0.40*scale,0]],
+   ['root','translation',p=>[0,-0.25*scale,0]],
    ['spine','rotation',p=>[1.2*deg*sin(p),0,0]],
    ['chest','rotation',p=>[1.5*deg*sin(p),0,0]],
    ['neck','rotation',p=>[0.8*deg*sin(p+1),0,0]],
