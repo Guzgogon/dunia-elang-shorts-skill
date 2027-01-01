@@ -16,8 +16,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Generate GLB + PNG
-        run: node scripts/rig.mjs
+      - name: Generate GLB + PNG + latar + cerita
+        run: node scripts/latar.mjs && node scripts/rig.mjs
       - name: Show report
         run: cat dist/LAPORAN-UJI.txt
       - name: Store outputs

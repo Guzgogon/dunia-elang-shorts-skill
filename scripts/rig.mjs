@@ -174,6 +174,94 @@ function composeSheet(name,profile,outFiles,rawViews,dir){
  fs.writeFileSync(`${dir}/sheet.png`,png);
  return `  sheet.png 2000x1400, ${(png.length/1024).toFixed(0)} KB | depan ${frontDrawn} px, belakang ${backDrawn} px, potret ${portraitDrawn} px | palet ${swDrawn.length}/5 | tulang 20/20 | animasi 4/4 | cocok dengan model`;
 }
+function composeCerita(name,outFiles,dir){
+ const hexRgb=(h)=>{h=h.replace('#','');return[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]};
+ const SW=1600,SH=2400,buf=new Uint8Array(SW*SH*3),bgc=hexRgb('#101425');
+ for(let i=0;i<SW*SH;i++){buf[i*3]=bgc[0];buf[i*3+1]=bgc[1];buf[i*3+2]=bgc[2]}
+ const rect=(x,y,w,h,hex,a=1)=>{const c=hexRgb(hex);for(let yy=Math.max(0,y);yy<Math.min(SH,y+h);yy++)for(let xx=Math.max(0,x);xx<Math.min(SW,x+w);xx++){const o=(yy*SW+xx)*3;buf[o]=buf[o]*(1-a)+c[0]*a;buf[o+1]=buf[o+1]*(1-a)+c[1]*a;buf[o+2]=buf[o+2]*(1-a)+c[2]*a}};
+ const cutDec=decodePng(outFiles.cutout);
+ const cut={w:cutDec.w,h:cutDec.h,data:cutDec.data};
+ let bx0=cut.w,by0=cut.h,bx1=-1,by1=-1;
+ for(let y=0;y<cut.h;y++)for(let x=0;x<cut.w;x++)if(cut.data[(y*cut.w+x)*4+3]>24){if(x<bx0)bx0=x;if(x>bx1)bx1=x;if(y<by0)by0=y;if(y>by1)by1=y}
+ const fullBox={x0:bx0,y0:by0,x1:bx1,y1:by1};
+ const headBox={x0:Math.round(bx0+(bx1-bx0)*.16),x1:Math.round(bx1-(bx1-bx0)*.16),y0:by0,y1:Math.round(by0+(by1-by0)*.5)};
+ const latarDir=fs.existsSync('dist/assets/latar')?'dist/assets/latar':'enam-karakter-3d/assets/latar';
+ const bgs=['lorong-sekolah','jalan-kota-siang','ruang-keluarga','kamar-rumah-sakit','pasar-malam','atap-kota-malam'];
+ const camLabels=['WIDE','MEDIUM','CLOSE UP','MEDIUM','LOW ANGLE','TRACKING'];
+ function sample3(bg,x,y){
+  x=Math.max(0,Math.min(bg.w-1,x));y=Math.max(0,Math.min(bg.h-1,y));
+  const xa=Math.floor(x),ya=Math.floor(y),xb=Math.min(bg.w-1,xa+1),yb=Math.min(bg.h-1,ya+1),ax=x-xa,ay=y-ya;
+  const o=(yy,xx)=>(yy*bg.w+xx)*bg.bpp;
+  for(let ch=0;ch<3;ch++){
+   const v00=bg.data[o(ya,xa)+ch],v10=bg.data[o(ya,xb)+ch],v01=bg.data[o(yb,xa)+ch],v11=bg.data[o(yb,xb)+ch];
+   bg._tmp=bg._tmp||[0,0,0];bg._tmp[ch]=(v00*(1-ax)+v10*ax)*(1-ay)+(v01*(1-ax)+v11*ax)*ay;
+  }
+  return bg._tmp;
+ }
+ function drawCover(px,py,pw,ph,bg){
+  const sc=Math.max(pw/bg.w,ph/bg.h),sw=pw/sc,sh=ph/sc,sx0=(bg.w-sw)/2,sy0=(bg.h-sh)*.46;
+  for(let y=0;y<ph;y++)for(let x=0;x<pw;x++){
+   const sx=sx0+(x+.5)/sc,sy=sy0+(y+.5)/sc;
+   const xa=Math.max(0,Math.min(bg.w-1,Math.floor(sx))),ya=Math.max(0,Math.min(bg.h-1,Math.floor(sy))),o=(ya*bg.w+xa)*bg.bpp;
+   const d=((py+y)*SW+(px+x))*3;buf[d]=bg.data[o];buf[d+1]=bg.data[o+1];buf[d+2]=bg.data[o+2];
+  }
+ }
+ function drawCutout(src,dx,dy,dw,dh,flip){
+  let drawn=0;
+  const dx0=Math.max(0,Math.floor(dx)),dx1=Math.min(SW-1,Math.ceil(dx+dw)),dy0=Math.max(0,Math.floor(dy)),dy1=Math.min(SH-1,Math.ceil(dy+dh));
+  for(let y=dy0;y<=dy1;y++)for(let x=dx0;x<=dx1;x++){
+   let u=(x+.5-dx)/dw;if(u<0||u>1)continue;if(flip)u=1-u;const v=(y+.5-dy)/dh;if(v<0||v>1)continue;
+   const sx=src.x0+u*(src.x1-src.x0),sy=src.y0+v*(src.y1-src.y0);
+   const xa=Math.floor(sx),ya=Math.floor(sy);if(xa<0||ya<0||xa>=cut.w-1||ya>=cut.h-1)continue;
+   const ax=sx-xa,ay=sy-ya,o=(yy,xx)=>(yy*cut.w+xx)*4;
+   const a00=cut.data[o(ya,xa)+3],a10=cut.data[o(ya,xa+1)+3],a01=cut.data[o(ya+1,xa)+3],a11=cut.data[o(ya+1,xa+1)+3];
+   const a=(a00*(1-ax)+a10*ax)*(1-ay)+(a01*(1-ax)+a11*ax)*ay;if(a<8)continue;
+   let rr=0,gg=0,bb=0,ws=0;
+   for(let ch=0;ch<3;ch++){
+    const v00=cut.data[o(ya,xa)+ch],v10=cut.data[o(ya,xa+1)+ch],v01=cut.data[o(ya+1,xa)+ch],v11=cut.data[o(ya+1,xa+1)+ch];
+    const val=(v00*a00*(1-ax)+v10*a10*ax)*(1-ay)+(v01*a01*(1-ax)+v11*a11*ax)*ay;
+    if(ch===0){rr=val;ws=a00*(1-ax)*(1-ay)+a10*ax*(1-ay)+a01*(1-ax)*ay+a11*ax*ay}else if(ch===1)gg=val;else bb=val;
+   }
+   const norm=ws||1,alpha=a/255,d=((y)*SW+x)*3;
+   buf[d]=buf[d]*(1-alpha)+Math.min(255,rr/norm)*alpha;buf[d+1]=buf[d+1]*(1-alpha)+Math.min(255,gg/norm)*alpha;buf[d+2]=buf[d+2]*(1-alpha)+Math.min(255,bb/norm)*alpha;drawn++;
+  }
+  return drawn;
+ }
+ function placeChar(src,rx,ry,rw,rh,flip,align='bottom'){
+  const sw=src.x1-src.x0,sh=src.y1-src.y0,sc=Math.min(rw/sw,rh/sh);
+  const dw=sw*sc,dh=sh*sc,dx=rx+(rw-dw)/2,dy=align==='bottom'?ry+rh-dh:ry+(rh-dh)/2;
+  return drawCutout(src,dx,dy,dw,dh,flip);
+ }
+ rect(0,0,SW,8,'#ffd447');
+ drawText(buf,SW,SH,name.toUpperCase(),48,44,7,'#f4f2ea');
+ drawText(buf,SW,SH,'LEMBAR CERITA 6 PANEL',50,106,2,'#8fe6ff');
+ drawText(buf,SW,SH,'URUTAN ADEGAN 1-6',1240,56,2,'#9fb0d0');
+ drawText(buf,SW,SH,'ARAH KAMERA',1240,86,2,'#ffd447');
+ const pw=754,ph=712,gx=20,gy=18,x0=36,y0=150;
+ const drawn=[];
+ for(let n=0;n<6;n++){
+  const px=x0+(n%2)*(pw+gx),py=y0+Math.floor(n/2)*(ph+gy);
+  const bgPath=`${latarDir}/${bgs[n]}.png`;assert(fs.existsSync(bgPath),`latar ${bgs[n]} tidak ada`);
+  const bg=decodePng(fs.readFileSync(bgPath));assert.equal(bg.w,1600);assert.equal(bg.h,2400);
+  drawCover(px,py,pw,ph,bg);
+  let cnt=0;
+  if(n===0)cnt=placeChar(fullBox,px+120,py+90,pw-240,ph-130,false);
+  else if(n===1)cnt=placeChar(fullBox,px+40,py+60,pw-80,ph-90,false);
+  else if(n===2)cnt=placeChar(headBox,px+90,py+64,pw-180,ph-110,false,'center');
+  else if(n===3)cnt=placeChar(fullBox,px+50,py+70,pw-100,ph-100,true);
+  else if(n===4)cnt=placeChar(fullBox,px+110,py+30,pw-220,ph-40,false);
+  else cnt=placeChar(fullBox,px+150,py+110,pw-300,ph-150,false);
+  assert(cnt>2500,`${name} cerita panel ${n+1} karakter ${cnt}`);
+  rect(px,py,pw,4,'#55688f');rect(px,py+ph-4,pw,4,'#55688f');rect(px,py,4,ph,'#55688f');rect(px+pw-4,py,4,ph,'#55688f');
+  rect(px+12,py+12,58,46,'#ffd447');drawText(buf,SW,SH,String(n+1),px+30,py+20,4,'#141a2d');
+  rect(px+78,py+12,236,46,'#0d1220aa');drawText(buf,SW,SH,'KAMERA '+camLabels[n],px+90,py+25,2,'#f4f2ea');
+  drawn.push(cnt);
+ }
+ const png=encodePng(SW,SH,buf,null),chk=decodePng(png);
+ assert.equal(chk.w,1600);assert.equal(chk.h,2400);assert.equal(chk.bpp,3);
+ fs.writeFileSync(`${dir}/cerita.png`,png);
+ return `  cerita.png 1600x2400, ${(png.length/1024).toFixed(0)} KB | 6 panel latar+karakter (${drawn.reduce((a,b)=>a+b,0)} px karakter), bingkai+nomor+arah kamera, tanpa dialog | cocok dengan model dan latar`;
+}
 function renderAssets(name,pj,fb,dir,profile){
  const getA2=idx=>{const a=pj.accessors[idx],bv=pj.bufferViews[a.bufferView],C=({5126:Float32Array,5123:Uint16Array,5125:Uint32Array,5121:Uint8Array})[a.componentType],nc=({SCALAR:1,VEC2:2,VEC3:3,VEC4:4,MAT4:16})[a.type],st=fb.byteOffset+(bv.byteOffset||0)+(a.byteOffset||0);return new C(fb.buffer.slice(st,st+a.count*nc*C.BYTES_PER_ELEMENT))};
  const mats=(pj.materials||[]).map(m=>{
@@ -354,6 +442,7 @@ function renderAssets(name,pj,fb,dir,profile){
   fs.writeFileSync(`${dir}/${fn}.png`,file);
  }
  lines.push(composeSheet(name,profile,outFiles,rawViews,dir));
+ lines.push(composeCerita(name,outFiles,dir));
  return lines;
 }
 
