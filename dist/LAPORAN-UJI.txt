@@ -19,6 +19,7 @@ Raka
   full.png 1600x2400, 384 KB | cakupan 45.3% | bbox 159,157..1440,2323 | mesh 15/15 | material 18/18 | proyeksi model cocok (2 px)
   portrait.png 1600x2000, 385 KB | cakupan 62.7% | bbox 0,293..1599,1999 | mesh 5/15 | material 14/18 | proyeksi model cocok (0 px) | variansi tekstur wajah 3575.1
   cutout.png 1600x2400, 342 KB | cakupan 45.3% | bbox 159,157..1440,2323 | mesh 15/15 | material 18/18 | proyeksi model cocok (2 px) | tepi transparan 5522 px
+  sheet.png 2000x1400, 202 KB | depan 177716 px, belakang 173342 px, potret 176720 px | palet 5/5 | tulang 20/20 | animasi 4/4 | cocok dengan model
 
 Dimas
   tinggi 1.700 m, origin y -0.0000, rentang x -0.507..0.507, ujung depan z -0.270
@@ -37,6 +38,7 @@ Dimas
   full.png 1600x2400, 295 KB | cakupan 45.3% | bbox 159,157..1440,2323 | mesh 15/15 | material 12/12 | proyeksi model cocok (2 px)
   portrait.png 1600x2000, 270 KB | cakupan 62.9% | bbox 0,293..1599,1999 | mesh 5/15 | material 7/12 | proyeksi model cocok (0 px) | variansi tekstur wajah 1485.8
   cutout.png 1600x2400, 252 KB | cakupan 45.3% | bbox 159,157..1440,2323 | mesh 15/15 | material 12/12 | proyeksi model cocok (2 px) | tepi transparan 5498 px
+  sheet.png 2000x1400, 158 KB | depan 177696 px, belakang 173664 px, potret 176720 px | palet 5/5 | tulang 20/20 | animasi 4/4 | cocok dengan model
 
 Bayu
   tinggi 1.700 m, origin y -0.0000, rentang x -0.507..0.507, ujung depan z -0.270
@@ -55,6 +57,7 @@ Bayu
   full.png 1600x2400, 371 KB | cakupan 45.2% | bbox 159,157..1440,2323 | mesh 15/15 | material 12/12 | proyeksi model cocok (2 px)
   portrait.png 1600x2000, 416 KB | cakupan 62.7% | bbox 0,293..1599,1999 | mesh 5/15 | material 7/12 | proyeksi model cocok (0 px) | variansi tekstur wajah 1799.2
   cutout.png 1600x2400, 329 KB | cakupan 45.2% | bbox 159,157..1440,2323 | mesh 15/15 | material 12/12 | proyeksi model cocok (2 px) | tepi transparan 5480 px
+  sheet.png 2000x1400, 204 KB | depan 177530 px, belakang 173170 px, potret 176720 px | palet 5/5 | tulang 20/20 | animasi 4/4 | cocok dengan model
 
 Nara
   tinggi 1.700 m, origin y -0.0000, rentang x -0.586..0.586, ujung depan z -0.228
@@ -73,6 +76,7 @@ Nara
   full.png 1600x2400, 289 KB | cakupan 55.8% | bbox 56,139..1543,2330 | mesh 15/15 | material 13/13 | proyeksi model cocok (1 px)
   portrait.png 1600x2000, 250 KB | cakupan 73.4% | bbox 0,271..1599,1999 | mesh 7/15 | material 6/13 | proyeksi model cocok (0 px) | variansi tekstur wajah 3364.3
   cutout.png 1600x2400, 260 KB | cakupan 55.8% | bbox 56,139..1543,2330 | mesh 15/15 | material 13/13 | proyeksi model cocok (1 px) | tepi transparan 5370 px
+  sheet.png 2000x1400, 140 KB | depan 162760 px, belakang 161066 px, potret 176720 px | palet 5/5 | tulang 20/20 | animasi 4/4 | cocok dengan model
 
 Sari
   tinggi 1.700 m, origin y -0.0000, rentang x -0.554..0.554, ujung depan z -0.199
@@ -91,6 +95,7 @@ Sari
   full.png 1600x2400, 330 KB | cakupan 50.7% | bbox 97,177..1502,2327 | mesh 13/15 | material 13/14 | proyeksi model cocok (1 px)
   portrait.png 1600x2000, 297 KB | cakupan 60.8% | bbox 0,320..1599,1999 | mesh 5/15 | material 7/14 | proyeksi model cocok (1 px) | variansi tekstur wajah 1114.8
   cutout.png 1600x2400, 295 KB | cakupan 50.7% | bbox 97,177..1502,2327 | mesh 13/15 | material 13/14 | proyeksi model cocok (1 px) | tepi transparan 4318 px
+  sheet.png 2000x1400, 175 KB | depan 165554 px, belakang 164968 px, potret 176720 px | palet 5/5 | tulang 20/20 | animasi 4/4 | cocok dengan model
 
 Mira
   tinggi 1.700 m, origin y -0.0000, rentang x -0.586..0.586, ujung depan z -0.237
@@ -109,3 +114,4 @@ Mira
   full.png 1600x2400, 321 KB | cakupan 55.3% | bbox 56,139..1543,2330 | mesh 15/15 | material 13/13 | proyeksi model cocok (1 px)
   portrait.png 1600x2000, 258 KB | cakupan 70.9% | bbox 0,271..1599,1999 | mesh 7/15 | material 7/13 | proyeksi model cocok (0 px) | variansi tekstur wajah 2179.0
   cutout.png 1600x2400, 292 KB | cakupan 55.3% | bbox 56,139..1543,2330 | mesh 15/15 | material 13/13 | proyeksi model cocok (1 px) | tepi transparan 4942 px
+  sheet.png 2000x1400, 166 KB | depan 161159 px, belakang 159769 px, potret 176720 px | palet 5/5 | tulang 20/20 | animasi 4/4 | cocok dengan model
