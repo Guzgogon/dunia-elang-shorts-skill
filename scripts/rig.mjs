@@ -382,11 +382,11 @@ function build([name,coat,sleeve,hair,skin,pants],i){
  assert(headFound,name+' head mesh missing');
  const H=.13;
  const lock=(...a)=>oval('hair','head',hair,...a);
- if(i===1){lock(0,H+.11,0,.34,.13,.33);for(let t=0;t<16;t++)lock(.145*Math.cos(t*2.4),H+.125+.03*Math.sin(t*3.1),.12*Math.sin(t*2.4),.082,.085,.082)}
+ if(i===1){lock(0,H+.125,0,.17,.075,.165);for(let t=0;t<16;t++)lock(.132*Math.cos(t*2.4),H+.13+.02*Math.sin(t*3.1),.125*Math.sin(t*2.4),.06,.062,.06)}
  if(i===2){block('hair','head',hair,0,H+.16,0,.365,.072,.35,.03);block('hair','head',hair,0,H+.105,.02,.35,.09,.33,.03);for(const k of [-1,1])block('hair','head',hair,k*.176,H+.06,.02,.05,.15,.20,.02)}
- if(i===3){lock(0,H+.09,.03,.345,.17,.33);for(const k of [-1,1])block('hair','head',hair,k*.166,H-.005,.02,.075,.22,.19,.03);block('hair','head',hair,0,H+.135,-.145,.31,.075,.075,.025);for(const k of [-1,1])block('hair','head',hair,k*.115,H+.08,-.15,.105,.13,.06,.02)}
- if(i===4){lock(0,H+.09,0,.325,.15,.315);lock(0,H+.105,.125,.085,.085,.085);for(const k of [-1,1])lock(k*.16,H+.02,.02,.045,.10,.06)}
- if(i===5){lock(0,H+.095,0,.34,.155,.325);lock(0,H+.13,.225,.09,.10,.09);lock(0,H-.02,.265,.085,.15,.075);lock(0,H-.17,.28,.07,.14,.06);lock(0,H-.29,.28,.05,.10,.045)}
+ if(i===3){lock(0,H+.115,.03,.175,.095,.17);for(const k of [-1,1])block('hair','head',hair,k*.166,H-.005,.02,.075,.22,.19,.03);block('hair','head',hair,0,H+.135,-.145,.31,.075,.075,.025);for(const k of [-1,1])block('hair','head',hair,k*.115,H+.08,-.15,.105,.13,.06,.02)}
+ if(i===4){lock(0,H+.12,0,.168,.085,.16);lock(0,H+.12,.135,.075,.075,.075);for(const k of [-1,1])lock(k*.16,H+.02,.02,.045,.10,.06)}
+ if(i===5){lock(0,H+.12,0,.175,.085,.168);lock(0,H+.13,.225,.075,.085,.075);lock(0,H-.02,.265,.07,.14,.065);lock(0,H-.17,.28,.06,.13,.055);lock(0,H-.29,.28,.045,.09,.042)}
  const white=0xfff5dd,gold=0xffbc49,black=0x191c28;
  const shirt=(c,...a)=>block('torso','chest',c,...a);
  shirt(coat,0,-.02,0,.46,.48,.255,.046);
