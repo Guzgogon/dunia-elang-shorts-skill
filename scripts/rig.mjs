@@ -429,7 +429,7 @@ function build([name,coat,sleeve,hair,skin,pants],i){
  for(const node of src.nodes){
   if(node.mesh==null||!(node.name==='Head'||node.name.startsWith('Head ')))continue;
   const q=src.meshes[node.mesh].primitives[0],isFace=q.attributes.TEXCOORD_0!=null;
-  if(false&&i&&!isFace)continue;
+  if(i>=3&&!isFace)continue;
   const g=new T.BufferGeometry();
   for(const [key,idx] of Object.entries(q.attributes))g.setAttribute(({POSITION:'position',NORMAL:'normal',TEXCOORD_0:'uv'})[key],new T.BufferAttribute(read(idx),key==='TEXCOORD_0'?2:3));
   g.setIndex(new T.BufferAttribute(read(q.indices),1));
@@ -442,12 +442,18 @@ function build([name,coat,sleeve,hair,skin,pants],i){
  const lock=(...a)=>oval('hair','head',hair,...a);
  if(false&&i===1){lock(0,H+.125,0,.17,.075,.165);for(let t=0;t<16;t++)lock(.132*Math.cos(t*2.4),H+.13+.02*Math.sin(t*3.1),.125*Math.sin(t*2.4),.06,.062,.06)}
  if(false&&i===2){block('hair','head',hair,0,H+.16,0,.365,.072,.35,.03);block('hair','head',hair,0,H+.105,.02,.35,.09,.33,.03);for(const k of [-1,1])block('hair','head',hair,k*.176,H+.06,.02,.05,.15,.20,.02)}
- if(false&&i===3){lock(0,H+.115,.03,.175,.095,.17);for(const k of [-1,1])block('hair','head',hair,k*.166,H-.005,.02,.075,.22,.19,.03);block('hair','head',hair,0,H+.135,-.145,.31,.075,.075,.025);for(const k of [-1,1])block('hair','head',hair,k*.115,H+.08,-.15,.105,.13,.06,.02)}
- if(false&&i===4){lock(0,H+.12,0,.168,.085,.16);lock(0,H+.205,.055,.078,.078,.078);for(const k of [-1,1])lock(k*.16,H+.02,.02,.045,.10,.06)}
- if(false&&i===5){lock(0,H+.12,0,.175,.085,.168);lock(.075,H+.1,.17,.085,.095,.085);lock(.155,H+.02,-.01,.075,.12,.07);lock(.175,H-.11,-.13,.065,.14,.06);lock(.17,H-.24,-.14,.055,.13,.05);lock(.15,H-.36,-.14,.042,.085,.04)}
+ if(i===3){lock(0,H+.06,.03,.17,.095,.17);for(const k of [-1,1])block('hair','head',hair,k*.166,H-.04,.02,.075,.24,.20,.03);block('hair','head',hair,0,H+.10,-.145,.31,.075,.075,.025);for(const k of [-1,1])block('hair','head',hair,k*.115,H+.045,-.15,.105,.13,.06,.02)}
+ if(i===4){lock(0,H+.065,0,.168,.085,.16);lock(0,H+.16,.055,.078,.078,.078);for(const k of [-1,1])lock(k*.16,H-.02,.02,.045,.10,.06)}
+ if(i===5){lock(0,H+.065,0,.175,.085,.168);lock(.075,H+.05,.17,.085,.095,.085);lock(.155,H-.05,-.01,.075,.12,.07);lock(.175,H-.18,-.13,.065,.14,.06);lock(.17,H-.31,-.14,.055,.13,.05);lock(.15,H-.43,-.14,.042,.085,.04)}
  const white=0xfff5dd,gold=0xffbc49,black=0x191c28;
  const shirt=(c,...a)=>block('torso','chest',c,...a);
  shirt(coat,0,-.02,0,.46,.48,.255,.046);
+ if(i>=3){
+  const sk=i===5?0x22304f:i===4?0x4b2f7a:0x2b2733;
+  shirt(sk,0,-.215,0,.462,.075,.265,.03);
+  if(i===4){shirt(sk,0,-.43,0,.50,.44,.30,.045);shirt(tint(sk,1.35),0,-.64,0,.50,.03,.30,.012)}
+  else {shirt(sk,0,-.32,0,.49,.22,.29,.04);shirt(tint(sk,1.35),0,-.415,0,.49,.03,.29,.012)}
+ }
  block('torso','chest',skin,0,.255,0,.19,.14,.17,.03);
  for(const k of [-1,1])shirt(tint(coat,.72),k*.145,.19,0,.185,.1,.24,.03);
  shirt(i===1?0x963821:white,0,-.02,-.128,.014,.44,.012);
