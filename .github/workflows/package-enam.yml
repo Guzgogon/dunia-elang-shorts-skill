@@ -1,0 +1,38 @@
+name: Package enam-karakter-3d
+
+on: push
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    if: github.ref_name == 'package-enam'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: package-enam
+      - name: Assemble package folder
+        run: |
+          rm -rf pkg enam-karakter-3d.zip
+          mkdir -p pkg/enam-karakter-3d/assets pkg/enam-karakter-3d/scripts pkg/enam-karakter-3d/vendor
+          cp -r dist/assets/* pkg/enam-karakter-3d/assets/
+          cp dist/LAPORAN-UJI.txt pkg/enam-karakter-3d/LAPORAN-UJI.txt
+          cp pack-src/SKILL.md pack-src/README.md pkg/enam-karakter-3d/
+          cp scripts/rig.mjs pkg/enam-karakter-3d/scripts/rig.mjs
+          cp vendor/three.core.min.js vendor/LICENSE-three.txt pkg/enam-karakter-3d/vendor/
+          cd pkg
+          zip -r -9 ../enam-karakter-3d.zip enam-karakter-3d
+      - name: Verify archive
+        run: |
+          unzip -t enam-karakter-3d.zip
+          unzip -Z1 enam-karakter-3d.zip | sort > ARSIP-ISI.txt
+          node pack-src/verify.mjs
+      - name: Store zip
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add enam-karakter-3d.zip ARSIP-ISI.txt
+          git commit -m "Package enam-karakter-3d.zip" || echo "nothing to commit"
+          git push origin HEAD:package-enam
