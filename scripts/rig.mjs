@@ -438,6 +438,7 @@ function build([name,coat,sleeve,hair,skin,pants],i){
  const deg=Math.PI/180,PI=Math.PI,sin=Math.sin,cos=Math.cos;
  const restQ=j=>new T.Quaternion(...d.nodes[j].rotation);
  const eulerQ=(rx,ry,rz)=>new T.Quaternion().setFromEuler(new T.Euler(rx,ry,rz,'XYZ'));
+ const keys=(u,k)=>{if(u<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++){if(u<=k[i][0]){const a=k[i-1],b=k[i],s=(u-a[0])/(b[0]-a[0]),sm=s*s*(3-2*s);return a[1]+(b[1]-a[1])*sm}}return k[k.length-1][1]};
  const clips=[
   {name:'idle',T:2.4,channels:[
    ['spine','rotation',p=>[1.4*deg*sin(p),0,0.5*deg*sin(p)]],
@@ -482,7 +483,57 @@ function build([name,coat,sleeve,hair,skin,pants],i){
    ['forearm.L','rotation',p=>[1.15+0.28*sin(p),0,0]],
    ['forearm.R','rotation',p=>[1.15+0.28*sin(p+PI),0,0]],
    ['hand.L','rotation',p=>[0.1*sin(2*p),0,0.12*sin(p)]],
-   ['hand.R','rotation',p=>[0.1*sin(2*p+1),0,0.12*sin(p+PI)]]]}
+   ['hand.R','rotation',p=>[0.1*sin(2*p+1),0,0.12*sin(p+PI)]]]},
+  {name:'run',T:0.8,channels:[
+   ['hips','rotation',p=>[0,-4*deg*sin(p),2*deg*sin(p)]],
+   ['hips','translation',p=>[0,-0.02*(0.5-0.5*cos(2*p)),0]],
+   ['spine','rotation',p=>[-10*deg,0,2*deg*sin(p)]],
+   ['chest','rotation',p=>[-6*deg,5*deg*sin(p),0]],
+   ['neck','rotation',p=>[6*deg,0,0]],
+   ['head','rotation',p=>[2*deg,-3*deg*sin(p),1*deg*sin(2*p)]],
+   ['thigh.L','rotation',p=>[42*deg*sin(p),0,0]],
+   ['thigh.R','rotation',p=>[-42*deg*sin(p),0,0]],
+   ['shin.L','rotation',p=>[-48*deg*(0.5+0.5*sin(p-1.0)),0,0]],
+   ['shin.R','rotation',p=>[-48*deg*(0.5+0.5*sin(p+PI-1.0)),0,0]],
+   ['foot.L','rotation',p=>[-0.3*42*deg*sin(p),0,0]],
+   ['foot.R','rotation',p=>[0.3*42*deg*sin(p),0,0]],
+   ['upper_arm.L','rotation',p=>[-34*deg*sin(p),0,0]],
+   ['upper_arm.R','rotation',p=>[34*deg*sin(p),0,0]],
+   ['forearm.L','rotation',p=>[65*deg+20*deg*sin(p+0.5),0,0]],
+   ['forearm.R','rotation',p=>[65*deg+20*deg*sin(p+PI+0.5),0,0]]]},
+  {name:'jump',T:1.2,channels:[
+   ['root','translation',p=>{const u=p/(2*PI);return [0,keys(u,[[0,0],[.12,-.12*scale],[.28,0],[.36,.08*scale],[.50,.34*scale],[.62,.28*scale],[.74,0],[.83,-.09*scale],[.96,0],[1,0]]),0]}],
+   ['spine','rotation',p=>{const u=p/(2*PI);return [-8*deg*keys(u,[[0,0],[.12,1],[.28,0],[.74,0],[.83,1],[.96,0],[1,0]]),0,0]}],
+   ['chest','rotation',p=>{const u=p/(2*PI);return [-4*deg*keys(u,[[0,0],[.12,1],[.28,0],[.74,0],[.83,1],[.96,0],[1,0]]),0,0]}],
+   ['neck','rotation',p=>{const u=p/(2*PI);return [4*deg*keys(u,[[0,0],[.12,1],[.28,0],[.74,0],[.83,1],[.96,0],[1,0]]),0,0]}],
+   ['thigh.L','rotation',p=>{const u=p/(2*PI);return [35*deg*keys(u,[[0,0],[.12,1],[.28,0],[.74,0],[.83,1],[.96,0],[1,0]])+25*deg*keys(u,[[0,0],[.28,0],[.45,1],[.62,.8],[.74,0],[1,0]]),0,0]}],
+   ['thigh.R','rotation',p=>{const u=p/(2*PI);return [35*deg*keys(u,[[0,0],[.12,1],[.28,0],[.74,0],[.83,1],[.96,0],[1,0]])+25*deg*keys(u,[[0,0],[.28,0],[.45,1],[.62,.8],[.74,0],[1,0]]),0,0]}],
+   ['shin.L','rotation',p=>{const u=p/(2*PI);return [-70*deg*keys(u,[[0,0],[.12,1],[.28,0],[.74,0],[.83,1],[.96,0],[1,0]])-45*deg*keys(u,[[0,0],[.28,0],[.45,1],[.62,.8],[.74,0],[1,0]]),0,0]}],
+   ['shin.R','rotation',p=>{const u=p/(2*PI);return [-70*deg*keys(u,[[0,0],[.12,1],[.28,0],[.74,0],[.83,1],[.96,0],[1,0]])-45*deg*keys(u,[[0,0],[.28,0],[.45,1],[.62,.8],[.74,0],[1,0]]),0,0]}],
+   ['foot.L','rotation',p=>{const u=p/(2*PI);return [35*deg*keys(u,[[0,0],[.12,1],[.28,0],[.74,0],[.83,1],[.96,0],[1,0]])+20*deg*keys(u,[[0,0],[.28,0],[.45,1],[.62,.8],[.74,0],[1,0]]),0,0]}],
+   ['foot.R','rotation',p=>{const u=p/(2*PI);return [35*deg*keys(u,[[0,0],[.12,1],[.28,0],[.74,0],[.83,1],[.96,0],[1,0]])+20*deg*keys(u,[[0,0],[.28,0],[.45,1],[.62,.8],[.74,0],[1,0]]),0,0]}],
+   ['upper_arm.L','rotation',p=>{const u=p/(2*PI);return [keys(u,[[0,0],[.12,-.5],[.30,1.25],[.50,1.5],[.68,.9],[.83,.25],[.96,0],[1,0]]),0,0]}],
+   ['upper_arm.R','rotation',p=>{const u=p/(2*PI);return [keys(u,[[0,0],[.12,-.5],[.30,1.25],[.50,1.5],[.68,.9],[.83,.25],[.96,0],[1,0]]),0,0]}],
+   ['forearm.L','rotation',p=>{const u=p/(2*PI);return [keys(u,[[0,0],[.12,.35],[.30,.55],[.50,.7],[.68,.5],[.83,.3],[.96,0],[1,0]]),0,0]}],
+   ['forearm.R','rotation',p=>{const u=p/(2*PI);return [keys(u,[[0,0],[.12,.35],[.30,.55],[.50,.7],[.68,.5],[.83,.3],[.96,0],[1,0]]),0,0]}]]},
+  {name:'sit',T:2.0,channels:[
+   ['root','translation',p=>[0,-0.40*scale,0]],
+   ['spine','rotation',p=>[1.2*deg*sin(p),0,0]],
+   ['chest','rotation',p=>[1.5*deg*sin(p),0,0]],
+   ['neck','rotation',p=>[0.8*deg*sin(p+1),0,0]],
+   ['head','rotation',p=>[0.6*deg*sin(2*p),1*deg*sin(p),0]],
+   ['thigh.L','rotation',p=>[90*deg,0,0]],
+   ['thigh.R','rotation',p=>[90*deg,0,0]],
+   ['shin.L','rotation',p=>[-90*deg,0,0]],
+   ['shin.R','rotation',p=>[-90*deg,0,0]],
+   ['foot.L','rotation',p=>[0,0,0]],
+   ['foot.R','rotation',p=>[0,0,0]],
+   ['upper_arm.L','rotation',p=>[-15*deg,0,0.26]],
+   ['upper_arm.R','rotation',p=>[-15*deg,0,-0.26]],
+   ['forearm.L','rotation',p=>[94*deg+1.5*deg*sin(p),0,0]],
+   ['forearm.R','rotation',p=>[94*deg+1.5*deg*sin(p),0,0]],
+   ['hand.L','rotation',p=>[0,0,0]],
+   ['hand.R','rotation',p=>[0,0,0]]]}
  ];
  d.animations=[];
  for(const clip of clips){
@@ -537,8 +588,8 @@ function build([name,coat,sleeve,hair,skin,pants],i){
  const fb=out.subarray(20+out.readUInt32LE(12)+8);
  const getA=idx=>{const a=pj.accessors[idx],bv=pj.bufferViews[a.bufferView],C=({5126:Float32Array,5123:Uint16Array,5125:Uint32Array,5121:Uint8Array})[a.componentType],nc=({SCALAR:1,VEC2:2,VEC3:3,VEC4:4,MAT4:16})[a.type],st=fb.byteOffset+(bv.byteOffset||0)+(a.byteOffset||0);return new C(fb.buffer.slice(st,st+a.count*nc*C.BYTES_PER_ELEMENT))};
  const animNames=(pj.animations||[]).map(a=>a.name);
- for(const nm of ['idle','walk','wave','talk'])assert(animNames.includes(nm),`${name} missing animation ${nm}`);
- assert.equal(animNames.length,4,`${name} animation count ${animNames.length}`);
+ for(const nm of ['idle','walk','wave','talk','run','jump','sit'])assert(animNames.includes(nm),`${name} missing animation ${nm}`);
+ assert.equal(animNames.length,7,`${name} animation count ${animNames.length}`);
  const Nn=pj.nodes.length,par=new Array(Nn).fill(-1);
  pj.nodes.forEach((n,ix)=>(n.children||[]).forEach(c=>par[c]=ix));
  const baseT=pj.nodes.map(n=>new V(...(n.translation||[0,0,0]))),baseQ=pj.nodes.map(n=>new T.Quaternion(...(n.rotation||[0,0,0,1]))),baseS=pj.nodes.map(n=>new V(...(n.scale||[1,1,1])));
@@ -625,9 +676,9 @@ function build([name,coat,sleeve,hair,skin,pants],i){
   }
  }
  const imgLines=renderAssets(name,pj,fb,dir,[name,coat,sleeve,hair,skin,pants]);
- reports.push(`${name}\n  tinggi ${(hi[1]-lo[1]).toFixed(3)} m, origin y ${lo[1].toFixed(4)}, rentang x ${lo[0].toFixed(3)}..${hi[0].toFixed(3)}, ujung depan z ${lo[2].toFixed(3)}\n  tulang ${reqBones.length}/20, mesh ${reqMeshes.length}/15, vertex ${verts}, segitiga ${Math.round(tris)}\n  tekstur 1 PNG tertanam, material ${pj.materials.length}\n  ${bend.join('\n  ')}\n  animasi 4: ${clipInfo.join(', ')}\n  uji ${animFrames} pose/klip-set (9 frame x 4 klip): loop selisih ${loopErr.toExponential(1)}, regangan ${stretch.toExponential(1)}, simpangan sendi ${drift.toExponential(1)} m, NaN ${animNan}\n  tembus saat klip (kapsul): siku ${(penArm[1]*1000).toFixed(1)} mm/${penArm[0]} titik, lutut ${(penLeg[1]*1000).toFixed(1)} mm/${penLeg[0]} titik\n  tembus tekukan statis 145°: siku ${(ext.arm[1]*1000).toFixed(1)} mm/${ext.arm[0]} titik, lutut ${(ext.leg[1]*1000).toFixed(1)} mm/${ext.leg[0]} titik\n  batas uji: 9 frame per klip, interpolasi LINEAR/slerp; deteksi tembus memakai kapsul radius siku ${(radArm*1000).toFixed(0)} mm/lutut ${(radLeg*1000).toFixed(0)} mm dan tidak mencakup kontak tangan-badan, pakaian, atau lantai\n  gambar referensi (dirender dari GLB final):\n${imgLines.join('\n')}`);
+ reports.push(`${name}\n  tinggi ${(hi[1]-lo[1]).toFixed(3)} m, origin y ${lo[1].toFixed(4)}, rentang x ${lo[0].toFixed(3)}..${hi[0].toFixed(3)}, ujung depan z ${lo[2].toFixed(3)}\n  tulang ${reqBones.length}/20, mesh ${reqMeshes.length}/15, vertex ${verts}, segitiga ${Math.round(tris)}\n  tekstur 1 PNG tertanam, material ${pj.materials.length}\n  ${bend.join('\n  ')}\n  animasi ${pj.animations.length}: ${clipInfo.join(', ')}\n  uji ${animFrames} pose (9 frame x ${pj.animations.length} klip): loop selisih ${loopErr.toExponential(1)}, regangan ${stretch.toExponential(1)}, simpangan sendi ${drift.toExponential(1)} m, NaN ${animNan}\n  tembus saat klip (kapsul): siku ${(penArm[1]*1000).toFixed(1)} mm/${penArm[0]} titik, lutut ${(penLeg[1]*1000).toFixed(1)} mm/${penLeg[0]} titik\n  tembus tekukan statis 145°: siku ${(ext.arm[1]*1000).toFixed(1)} mm/${ext.arm[0]} titik, lutut ${(ext.leg[1]*1000).toFixed(1)} mm/${ext.leg[0]} titik\n  batas uji: 9 frame per klip, interpolasi LINEAR/slerp; deteksi tembus memakai kapsul radius siku ${(radArm*1000).toFixed(0)} mm/lutut ${(radLeg*1000).toFixed(0)} mm dan tidak mencakup kontak tangan-badan, pakaian, atau lantai\n  gambar referensi (dirender dari GLB final):\n${imgLines.join('\n')}`);
  console.log(name,'OK',hi[1].toFixed(3));
 }
 profiles.forEach(build);
 fs.mkdirSync('dist/assets',{recursive:true});
-fs.writeFileSync('dist/LAPORAN-UJI.txt','LAPORAN UJI — ENAM KARAKTER 3D / 24 KLIP / 18 GAMBAR\n\nTotal klip: 6 karakter x 4 animasi = 24. Total gambar: 6 karakter x 3 = 18.\n\n'+reports.join('\n\n')+'\n');
+fs.writeFileSync('dist/LAPORAN-UJI.txt','LAPORAN UJI — ENAM KARAKTER 3D / 42 KLIP / 18 GAMBAR\n\nTotal klip: 6 karakter x 7 animasi = 42. Total gambar: 6 karakter x 3 = 18.\n\n'+reports.join('\n\n')+'\n');
