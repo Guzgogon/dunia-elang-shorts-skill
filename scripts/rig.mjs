@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-import {inflateRawSync,deflateSync} from 'node:zlib';
+import {inflateRawSync,inflateSync,deflateSync} from 'node:zlib';
 import assert from 'node:assert/strict';
 import * as T from '../vendor/three.core.min.js';
 
@@ -25,6 +25,239 @@ const profiles=[
 ];
 const word=(x,be=false)=>{const b=Buffer.alloc(4);b[be?'writeUInt32BE':'writeUInt32LE'](x>>>0);return b};
 function chunk(name,data){let b=Buffer.concat([Buffer.from(name),data]),c=-1;for(const x of b){c^=x;for(let j=0;j<8;j++)c=(c>>>1)^((c&1)?0xedb88320:0)}return Buffer.concat([word(data.length,true),b,word(~c,true)])}
+function decodePng(buf){
+ assert.equal(buf.readUInt32BE(0),0x89504e47,'PNG signature');
+ let p=8,w=0,h=0,ct=0,bd=8;const idat=[];
+ while(p<buf.length){
+  const len=buf.readUInt32BE(p),type=buf.toString('ascii',p+4,p+8),data=buf.subarray(p+8,p+8+len);
+  if(type==='IHDR'){w=data.readUInt32BE(0);h=data.readUInt32BE(4);bd=data[8];ct=data[9]}
+  else if(type==='IDAT')idat.push(data);
+  else if(type==='IEND')break;
+  p+=12+len;
+ }
+ assert.equal(bd,8,'PNG bit depth');
+ const bpp=ct===6?4:ct===2?3:ct===0?1:0;assert(bpp,w*0+ct);
+ const raw=inflateSync(Buffer.concat(idat)),stride=w*bpp,out=new Uint8Array(stride*h);
+ let prev=new Uint8Array(stride);
+ for(let y=0;y<h;y++){
+  const f=raw[y*(stride+1)],line=raw.subarray(y*(stride+1)+1,(y+1)*(stride+1)),cur=out.subarray(y*stride,(y+1)*stride);
+  for(let x=0;x<stride;x++){
+   const a=x>=bpp?cur[x-bpp]:0,b=prev[x],c=x>=bpp?prev[x-bpp]:0,v=line[x];
+   let pr=0;
+   if(f===1)pr=a;else if(f===2)pr=b;else if(f===3)pr=(a+b)>>1;else if(f===4){const pp=a+b-c,pa=Math.abs(pp-a),pb=Math.abs(pp-b),pc=Math.abs(pp-c);pr=pa<=pb&&pa<=pc?a:pb<=pc?b:c}
+   cur[x]=(v+pr)&255;
+  }
+  prev=cur;
+ }
+ return {w,h,bpp,data:out};
+}
+function encodePng(w,h,rgb,alpha){
+ const bpp=alpha?4:3,stride=w*bpp,buf=Buffer.alloc(stride*h);
+ if(alpha){for(let i=0;i<w*h;i++){buf[i*4]=rgb[i*3];buf[i*4+1]=rgb[i*3+1];buf[i*4+2]=rgb[i*3+2];buf[i*4+3]=alpha[i]}}
+ else buf.set(rgb);
+ const raw=Buffer.alloc((stride+1)*h);
+ for(let y=0;y<h;y++){raw[y*(stride+1)]=0;buf.copy(raw,y*(stride+1)+1,y*stride,(y+1)*stride)}
+ return Buffer.concat([Buffer.from('89504e470d0a1a0a','hex'),chunk('IHDR',Buffer.concat([word(w,true),word(h,true),Buffer.from([8,alpha?6:2,0,0,0])])),chunk('IDAT',deflateSync(raw,{level:6})),chunk('IEND',Buffer.alloc(0))]);
+}
+const LGT1=(()=>{const v=[-0.42,0.74,-0.52],l=Math.hypot(...v);return v.map(x=>x/l)})();
+const LGT2=(()=>{const v=[0.65,0.18,-0.55],l=Math.hypot(...v);return v.map(x=>x/l)})();
+function makeBg(kind,w,h){
+ const out=new Uint8Array(w*h*3);
+ for(let y=0;y<h;y++){const gy=y/(h-1);
+  for(let x=0;x<w;x++){
+   const gx=x/(w-1);let r,g,b;
+   if(kind==='portrait'){
+    r=246-8*gy;g=241-7*gy;b=235-5*gy;
+    const dx=gx-.5,dy=gy-.45,d=Math.max(0,1-Math.hypot(dx*1.15,dy*1.15)/.66),glow=d*d*26;
+    r+=glow;g+=glow;b+=glow;
+   }else{
+    r=237-15*gy;g=241-13*gy;b=248-11*gy;
+    const dx=gx-.5,dy=gy-.42,d=Math.max(0,1-Math.hypot(dx*1.05,dy*1.2)/.72),glow=d*d*24;
+    r+=glow;g+=glow;b+=glow;
+    const ex=(gx-.5)/.27,ey=(gy-.945)/.028,e=ex*ex+ey*ey;
+    if(e<1){const s=(1-e)*.16;r*=1-s;g*=1-s;b*=1-s}
+   }
+   const o=(y*w+x)*3;out[o]=r<0?0:r>255?255:r;out[o+1]=g<0?0:g>255?255:g;out[o+2]=b<0?0:b>255?255:b;
+  }
+ }
+ return out;
+}
+function renderAssets(name,pj,fb,dir,profile){
+ const getA2=idx=>{const a=pj.accessors[idx],bv=pj.bufferViews[a.bufferView],C=({5126:Float32Array,5123:Uint16Array,5125:Uint32Array,5121:Uint8Array})[a.componentType],nc=({SCALAR:1,VEC2:2,VEC3:3,VEC4:4,MAT4:16})[a.type],st=fb.byteOffset+(bv.byteOffset||0)+(a.byteOffset||0);return new C(fb.buffer.slice(st,st+a.count*nc*C.BYTES_PER_ELEMENT))};
+ const mats=(pj.materials||[]).map(m=>{
+  const pbr=m.pbrMetallicRoughness||{};
+  if(pbr.baseColorTexture!=null){
+   const img=pj.images[pj.textures[pbr.baseColorTexture.index].source],v=pj.bufferViews[img.bufferView],png=decodePng(fb.subarray(v.byteOffset||0,(v.byteOffset||0)+v.byteLength));
+   return {tex:png};
+  }
+  const c=pbr.baseColorFactor||[1,1,1,1];
+  return {col:[Math.pow(c[0],1/2.2)*255,Math.pow(c[1],1/2.2)*255,Math.pow(c[2],1/2.2)*255]};
+ });
+ const prims=[];let totalTris=0;
+ pj.meshes.forEach((mesh,mi)=>mesh.primitives.forEach(pr=>{
+  const pos=getA2(pr.attributes.POSITION),nor=getA2(pr.attributes.NORMAL),idx=getA2(pr.indices),uv=pr.attributes.TEXCOORD_0!=null?getA2(pr.attributes.TEXCOORD_0):null;
+  const ix=new Uint32Array(idx.length);for(let k=0;k<idx.length;k++)ix[k]=idx[k];
+  totalTris+=ix.length/3;prims.push({mesh:mi,mat:pr.material,pos,nor,uv,idx:ix});
+ }));
+ const viewDefs=[
+  {key:'full',kind:'full',w:1600,h:2400,eye:[0,0.93,-4.35],target:[0,0.87,0],fov:25},
+  {key:'portrait',kind:'portrait',w:1600,h:2000,eye:[0,1.47,-1.95],target:[0,1.40,0],fov:25}
+ ];
+ const outFiles={},stats={};
+ for(const view of viewDefs){
+  const SS=2,W=view.w*SS,H=view.h*SS;
+  const color=new Uint8Array(W*H*3),zbuf=new Float32Array(W*H),matBuf=new Uint8Array(W*H).fill(255),meshBuf=new Uint8Array(W*H).fill(255);
+  const eye=view.eye,tgt=view.target;
+  let fw=[tgt[0]-eye[0],tgt[1]-eye[1],tgt[2]-eye[2]];let fl=Math.hypot(...fw);fw=fw.map(v=>v/fl);
+   right=[-fw[2],0,fw[0]];const rl=Math.hypot(...right);right=right.map(v=>v/rl);
+  const up2=[right[1]*fw[2]-right[2]*fw[1],right[2]*fw[0]-right[0]*fw[2],right[0]*fw[1]-right[1]*fw[0]];
+  const aspect=W/H,tanY=Math.tan(view.fov*Math.PI/360),tanX=tanY*aspect;
+  let pMinX=1e9,pMaxX=-1e9,pMinY=1e9,pMaxY=-1e9,trisDrawn=0;
+  for(const pr of prims){
+   const pos=pr.pos,idx=pr.idx,n=pos.length/3;
+   const sx=new Float32Array(n),sy=new Float32Array(n),sz=new Float32Array(n);
+   for(let i=0;i<n;i++){
+    const dx=pos[i*3]-eye[0],dy=pos[i*3+1]-eye[1],dz=pos[i*3+2]-eye[2];
+    const xc=dx*right[0]+dy*right[1]+dz*right[2],yc=dx*up2[0]+dy*up2[1]+dz*up2[2],zc=dx*fw[0]+dy*fw[1]+dz*fw[2];
+    if(zc<=0.05){sz[i]=0;continue}
+    sz[i]=zc;const px=(xc/(zc*tanX)*.5+.5)*W,py=(.5-yc/(zc*tanY)*.5)*H;
+    sx[i]=px;sy[i]=py;
+    if(px<pMinX)pMinX=px;if(px>pMaxX)pMaxX=px;if(py<pMinY)pMinY=py;if(py>pMaxY)pMaxY=py;
+   }
+   const material=mats[pr.mat],tex=material.tex,tv=material.tex;
+   const nrm=pr.nor,uv=pr.uv,matId=pr.mat,meshId=pr.mesh;
+   const colR=tv?255:material.col[0],colG=tv?255:material.col[1],colB=tv?255:material.col[2];
+   for(let t=0;t<idx.length;t+=3){
+    const a=idx[t],b=idx[t+1],c=idx[t+2];
+    if(sz[a]<=0.05||sz[b]<=0.05||sz[c]<=0.05)continue;
+    const x0=sx[a],y0=sy[a],x1=sx[b],y1=sy[b],x2=sx[c],y2=sy[c];
+    const area=(x1-x0)*(y2-y0)-(x2-x0)*(y1-y0);
+    if(Math.abs(area)<1e-6)continue;
+    let minX=Math.floor(Math.min(x0,x1,x2)),maxX=Math.ceil(Math.max(x0,x1,x2)),minY=Math.floor(Math.min(y0,y1,y2)),maxY=Math.ceil(Math.max(y0,y1,y2));
+    if(maxX<0||maxY<0||minX>=W||minY>=H)continue;
+    minX=Math.max(0,minX);maxX=Math.min(W-1,maxX);minY=Math.max(0,minY);maxY=Math.min(H-1,maxY);
+    trisDrawn++;
+    const iz0=1/sz[a],iz1=1/sz[b],iz2=1/sz[c],iarea=1/area;
+    const c0=x1*y2-x2*y1,d0x=y1-y2,d0y=x2-x1;
+    const c1=x2*y0-x0*y2,d1x=y2-y0,d1y=x0-x2;
+    const c2=x0*y1-x1*y0,d2x=y0-y1,d2y=x1-x0;
+    const nx0=nrm[a*3],ny0=nrm[a*3+1],nz0=nrm[a*3+2],nx1=nrm[b*3],ny1=nrm[b*3+1],nz1=nrm[b*3+2],nx2=nrm[c*3],ny2=nrm[c*3+1],nz2=nrm[c*3+2];
+    let u0=0,v0=0,u1=0,v1=0,u2=0,v2=0;
+    if(tv){u0=uv[a*2];v0=uv[a*2+1];u1=uv[b*2];v1=uv[b*2+1];u2=uv[c*2];v2=uv[c*2+1]}
+    for(let py=minY;py<=maxY;py++){
+     const fpy=py+.5;
+     let e0=c0+(minX+.5)*d0x+fpy*d0y,e1=c1+(minX+.5)*d1x+fpy*d1y,e2=c2+(minX+.5)*d2x+fpy*d2y;
+     let off=py*W+minX;
+     for(let px=minX;px<=maxX;px++,off++,e0+=d0x,e1+=d1x,e2+=d2x){
+      if(area>0){if(e0<0||e1<0||e2<0)continue}else{if(e0>0||e1>0||e2>0)continue}
+      const l0=e0*iarea,l1=e1*iarea,l2=e2*iarea,invz=l0*iz0+l1*iz1+l2*iz2;
+      if(invz<=zbuf[off])continue;
+      let nx=l0*nx0+l1*nx1+l2*nx2,ny=l0*ny0+l1*ny1+l2*ny2,nz=l0*nz0+l1*nz1+l2*nz2;
+      const nl=Math.hypot(nx,ny,nz)||1;nx/=nl;ny/=nl;nz/=nl;
+      let facing=nx*(-fw[0])+ny*(-fw[1])+nz*(-fw[2]);
+      if(facing<0){nx=-nx;ny=-ny;nz=-nz;facing=-facing}
+      const d1=Math.max(0,nx*LGT1[0]+ny*LGT1[1]+nz*LGT1[2]);
+      const d2=Math.max(0,nx*LGT2[0]+ny*LGT2[1]+nz*LGT2[2]);
+      let f=.60+.42*d1+.12*d2+Math.pow(1-facing,2)*.10;if(f>1.22)f=1.22;
+      let cr=colR,cg=colG,cb=colB;
+      if(tv){
+       let uu=l0*u0+l1*u1+l2*u2,vv=l0*v0+l1*v1+l2*v2;
+       uu-=Math.floor(uu);vv-=Math.floor(vv);
+       const fx=uu*tv.w-.5,fy2=vv*tv.h-.5,ix=Math.floor(fx),iy=Math.floor(fy2),ax=fx-ix,ay=fy2-iy;
+       const xa=((ix%tv.w)+tv.w)%tv.w,xb=(xa+1)%tv.w,ya=((iy%tv.h)+tv.h)%tv.h,yb=(ya+1)%tv.h,bpp=tv.bpp,td=tv.data,Wt=tv.w;
+       const oa=(ya*Wt+xa)*bpp,ob=(ya*Wt+xb)*bpp,oc=(yb*Wt+xa)*bpp,od=(yb*Wt+xb)*bpp;
+       for(let ch=0;ch<3;ch++){
+        const top=td[oa+ch]*(1-ax)+td[ob+ch]*ax,bot=td[oc+ch]*(1-ax)+td[od+ch]*ax;
+        const val=top*(1-ay)+bot*ay;
+        if(ch===0)cr=val;else if(ch===1)cg=val;else cb=val;
+       }
+      }
+      cr*=f;cg*=f;cb*=f;
+      const o3=off*3;color[o3]=cr>255?255:cr;color[o3+1]=cg>255?255:cg;color[o3+2]=cb>255?255:cb;
+      zbuf[off]=invz;matBuf[off]=matId;meshBuf[off]=meshId;
+     }
+    }
+   }
+  }
+  assert.equal(prims.reduce((s,p)=>s+p.idx.length/3,0),totalTris);
+  // Downsample 2x2 -> final RGBA
+  const w=view.w,h=view.h,rgbOut=new Uint8Array(w*h*3),alphaOut=new Uint8Array(w*h);
+  const matPx=new Float64Array(mats.length),meshPx=new Float64Array(pj.meshes.length);
+  let minX=w,maxX=-1,minY=h,maxY=-1,cov=0,faceN=0,faceSum=0,faceSq=0,edgeA=0;
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+   let r=0,g=0,b=0,cnt=0;
+   for(let dy=0;dy<SS;dy++)for(let dx=0;dx<SS;dx++){
+    const off=((y*SS+dy)*W+(x*SS+dx));
+    if(matBuf[off]===255)continue;
+    cnt++;r+=color[off*3];g+=color[off*3+1];b+=color[off*3+2];
+    matPx[matBuf[off]]+=1;meshPx[meshBuf[off]]+=1;
+    if(mats[matBuf[off]].tex){const L=.2126*color[off*3]+.7152*color[off*3+1]+.0722*color[off*3+2];faceN++;faceSum+=L;faceSq+=L*L}
+   }
+   if(!cnt)continue;
+   const o=y*w+x;
+   rgbOut[o*3]=Math.round(r/cnt);rgbOut[o*3+1]=Math.round(g/cnt);rgbOut[o*3+2]=Math.round(b/cnt);
+   const av=Math.round(cnt*255/(SS*SS));alphaOut[o]=av;if(av>0&&av<255)edgeA++;
+   cov++;if(x<minX)minX=x;if(x>maxX)maxX=x;if(y<minY)minY=y;if(y>maxY)maxY=y;
+  }
+  for(let k=0;k<matPx.length;k++)matPx[k]/=SS*SS;
+  for(let k=0;k<meshPx.length;k++)meshPx[k]/=SS*SS;
+  const faceVar=faceN?Math.max(0,faceSq/faceN-(faceSum/faceN)**2):0;
+  const st={w,h,cov,bbox:[minX,minY,maxX,maxY],matPx,meshPx,edgeA,faceVar,trisDrawn,totalTris,proj:[pMinX/SS,pMinY/SS,pMaxX/SS,pMaxY/SS]};
+  stats[view.key]=st;
+  if(view.key==='full'){
+   const cut=encodePng(w,h,rgbOut,alphaOut);
+   outFiles.cutout=cut;
+   const bg=makeBg('full',w,h),comp=new Uint8Array(w*h*3);
+   for(let i=0;i<w*h;i++){const a=alphaOut[i]/255;comp[i*3]=Math.round(rgbOut[i*3]*a+bg[i*3]*(1-a));comp[i*3+1]=Math.round(rgbOut[i*3+1]*a+bg[i*3+1]*(1-a));comp[i*3+2]=Math.round(rgbOut[i*3+2]*a+bg[i*3+2]*(1-a))}
+   outFiles.full=encodePng(w,h,comp,null);
+  }else{
+   const bg=makeBg('portrait',w,h),comp=new Uint8Array(w*h*3);
+   for(let i=0;i<w*h;i++){const a=alphaOut[i]/255;comp[i*3]=Math.round(rgbOut[i*3]*a+bg[i*3]*(1-a));comp[i*3+1]=Math.round(rgbOut[i*3+1]*a+bg[i*3+1]*(1-a));comp[i*3+2]=Math.round(rgbOut[i*3+2]*a+bg[i*3+2]*(1-a))}
+   outFiles.portrait=encodePng(w,h,comp,null);
+  }
+ }
+ // ---- Periksa kesesuaian gambar dengan model ----
+ const lines=[];
+ const meshName=pj.meshes.map(m=>m.name);
+ const need=['full','portrait','cutout'];
+ for(const fn of need){
+  const file=outFiles[fn];assert(file&&file.length>1000,`${name} ${fn} empty`);
+  const dec=decodePng(file);assert.equal(dec.w,fn==='portrait'?1600:1600);assert.equal(dec.h,fn==='portrait'?2000:2400);
+  assert.equal(dec.bpp,fn==='cutout'?4:3);
+  const key=fn==='portrait'?'portrait':'full',st=stats[key],w=st.w,h=st.h;
+  const covPct=st.cov/(w*h)*100;
+  if(fn!=='portrait')assert(covPct>6&&covPct<65,`${name} ${fn} coverage ${covPct}`);
+  else assert(covPct>12,`${name} ${fn} coverage ${covPct}`);
+  const [bx0,by0,bx1,by1]=st.bbox;
+  assert(bx1>bx0&&by1>by0,`${name} ${fn} bbox`);
+  const proj=st.proj,px0=Math.max(0,Math.floor(proj[0])),py0=Math.max(0,Math.floor(proj[1])),px1=Math.min(w-1,Math.ceil(proj[2])),py1=Math.min(h-1,Math.ceil(proj[3]));
+  assert(Math.abs(bx0-px0)<=5&&Math.abs(by0-py0)<=5&&Math.abs(bx1-px1)<=5&&Math.abs(by1-py1)<=5,`${name} ${fn} bbox mismatch model projection ${[bx0,by0,bx1,by1]} vs ${[px0,py0,px1,py1]}`);
+  if(fn!=='portrait'){
+   assert(by0>h*.015&&by1<h*.985,`${name} ${fn} margin`);
+   assert((by1-by0)/h>.68&&(by1-by0)/h<.96,`${name} ${fn} height fill`);
+   assert(Math.abs((bx0+bx1)/2-w/2)<w*.04,`${name} ${fn} centered`);
+   const missing=meshName.filter((_,mi)=>st.meshPx[mi]<1);
+   assert.equal(missing.length,0,`${name} ${fn} missing meshes ${missing}`);
+  }else{
+   assert(by0>h*.01,`${name} portrait top margin`);
+   assert((by1-by0)/h>.8,`${name} portrait fill`);
+   for(const nm of ['head','hair','torso']){const mi=meshName.indexOf(nm);assert(st.meshPx[mi]>50,`${name} portrait missing ${nm}`)}
+   assert(st.faceVar>1.0,`${name} portrait texture variance ${st.faceVar}`);
+  }
+  if(fn==='cutout'){
+   assert(st.edgeA>100,`${name} cutout no soft edges`);
+   assert(dec.data[(0)*4+3]===0&&dec.data[(w-1)*4+3]===0&&dec.data[((h-1)*w+w-1)*4+3]===0,`${name} cutout corner alpha`);
+   const opaque=st.cov/(w*h);
+   assert(opaque>.06&&opaque<.65,`${name} cutout alpha coverage`);
+  }
+  const usedMats=st.matPx.filter(v=>v>=1).length;
+  assert(usedMats>=6,`${name} ${fn} materials ${usedMats}`);
+  if(st.totalTris!==totalTris)assert.fail('tri count');
+  lines.push(`  ${fn}.png ${w}x${h}, ${(file.length/1024).toFixed(0)} KB | cakupan ${covPct.toFixed(1)}% | bbox ${bx0},${by0}..${bx1},${by1} | mesh ${st.meshPx.filter(v=>v>=1).length}/${meshName.length} | material ${usedMats}/${mats.length} | proyeksi model cocok (${Math.max(Math.abs(bx0-px0),Math.abs(by0-py0),Math.abs(bx1-px1),Math.abs(by1-py1))} px)${fn==='portrait'?` | variansi tekstur wajah ${st.faceVar.toFixed(1)}`:''}${fn==='cutout'?` | tepi transparan ${st.edgeA} px`:''}`);
+  fs.writeFileSync(`${dir}/${fn}.png`,file);
+ }
+ return lines;
+}
 
 /* Face atlas: 1024 x 512 cylindrical map, front centre at u=.5, v=.5. */
 function faceTexture(i,skin){
@@ -391,9 +624,10 @@ function build([name,coat,sleeve,hair,skin,pants],i){
    if(v.distanceTo(p1)<excl)continue;const d=segDist(v,p0,p1);if(d<rad){ext[key][0]++;ext[key][1]=Math.max(ext[key][1],rad-d)}
   }
  }
- reports.push(`${name}\n  tinggi ${(hi[1]-lo[1]).toFixed(3)} m, origin y ${lo[1].toFixed(4)}, rentang x ${lo[0].toFixed(3)}..${hi[0].toFixed(3)}, ujung depan z ${lo[2].toFixed(3)}\n  tulang ${reqBones.length}/20, mesh ${reqMeshes.length}/15, vertex ${verts}, segitiga ${Math.round(tris)}\n  tekstur 1 PNG tertanam, material ${pj.materials.length}\n  ${bend.join('\n  ')}\n  animasi 4: ${clipInfo.join(', ')}\n  uji ${animFrames} pose/klip-set (9 frame x 4 klip): loop selisih ${loopErr.toExponential(1)}, regangan ${stretch.toExponential(1)}, simpangan sendi ${drift.toExponential(1)} m, NaN ${animNan}\n  tembus saat klip (kapsul): siku ${(penArm[1]*1000).toFixed(1)} mm/${penArm[0]} titik, lutut ${(penLeg[1]*1000).toFixed(1)} mm/${penLeg[0]} titik\n  tembus tekukan statis 145°: siku ${(ext.arm[1]*1000).toFixed(1)} mm/${ext.arm[0]} titik, lutut ${(ext.leg[1]*1000).toFixed(1)} mm/${ext.leg[0]} titik\n  batas uji: 9 frame per klip, interpolasi LINEAR/slerp; deteksi tembus memakai kapsul radius siku ${(radArm*1000).toFixed(0)} mm/lutut ${(radLeg*1000).toFixed(0)} mm dan tidak mencakup kontak tangan-badan, pakaian, atau lantai`);
+ const imgLines=renderAssets(name,pj,fb,dir,[name,coat,sleeve,hair,skin,pants]);
+ reports.push(`${name}\n  tinggi ${(hi[1]-lo[1]).toFixed(3)} m, origin y ${lo[1].toFixed(4)}, rentang x ${lo[0].toFixed(3)}..${hi[0].toFixed(3)}, ujung depan z ${lo[2].toFixed(3)}\n  tulang ${reqBones.length}/20, mesh ${reqMeshes.length}/15, vertex ${verts}, segitiga ${Math.round(tris)}\n  tekstur 1 PNG tertanam, material ${pj.materials.length}\n  ${bend.join('\n  ')}\n  animasi 4: ${clipInfo.join(', ')}\n  uji ${animFrames} pose/klip-set (9 frame x 4 klip): loop selisih ${loopErr.toExponential(1)}, regangan ${stretch.toExponential(1)}, simpangan sendi ${drift.toExponential(1)} m, NaN ${animNan}\n  tembus saat klip (kapsul): siku ${(penArm[1]*1000).toFixed(1)} mm/${penArm[0]} titik, lutut ${(penLeg[1]*1000).toFixed(1)} mm/${penLeg[0]} titik\n  tembus tekukan statis 145°: siku ${(ext.arm[1]*1000).toFixed(1)} mm/${ext.arm[0]} titik, lutut ${(ext.leg[1]*1000).toFixed(1)} mm/${ext.leg[0]} titik\n  batas uji: 9 frame per klip, interpolasi LINEAR/slerp; deteksi tembus memakai kapsul radius siku ${(radArm*1000).toFixed(0)} mm/lutut ${(radLeg*1000).toFixed(0)} mm dan tidak mencakup kontak tangan-badan, pakaian, atau lantai\n  gambar referensi (dirender dari GLB final):\n${imgLines.join('\n')}`);
  console.log(name,'OK',hi[1].toFixed(3));
 }
 profiles.forEach(build);
 fs.mkdirSync('dist/assets',{recursive:true});
-fs.writeFileSync('dist/LAPORAN-UJI.txt','LAPORAN UJI — ENAM KARAKTER 3D / 24 KLIP ANIMASI\n\nTotal klip: 6 karakter x 4 animasi = 24.\n\n'+reports.join('\n\n')+'\n');
+fs.writeFileSync('dist/LAPORAN-UJI.txt','LAPORAN UJI — ENAM KARAKTER 3D / 24 KLIP / 18 GAMBAR\n\nTotal klip: 6 karakter x 4 animasi = 24. Total gambar: 6 karakter x 3 = 18.\n\n'+reports.join('\n\n')+'\n');
