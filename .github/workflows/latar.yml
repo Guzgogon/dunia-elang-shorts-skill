@@ -1,0 +1,40 @@
+name: Latar adegan (6 gambar)
+
+on: push
+
+permissions:
+  contents: write
+
+jobs:
+  latar:
+    if: github.ref_name == 'latar-enam'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: latar-enam
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Render latar
+        run: node scripts/latar.mjs
+      - name: Verify images
+        run: |
+          node -e "
+          const fs=require('fs');
+          const names=['lorong-sekolah','jalan-kota-siang','ruang-keluarga','kamar-rumah-sakit','pasar-malam','atap-kota-malam'];
+          for(const n of names){
+            const b=fs.readFileSync('dist/assets/latar/'+n+'.png');
+            if(b.readUInt32BE(0)!==0x89504e47) throw Error(n+' bukan PNG');
+            const w=b.readUInt32BE(16), h=b.readUInt32BE(20);
+            if(w!==1600||h!==2400) throw Error(n+' ukuran '+w+'x'+h);
+            console.log(n, w+'x'+h, b.length+' bytes');
+          }
+          "
+      - name: Store images
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dist/assets/latar
+          git commit -m "Render enam latar adegan 1600x2400" || echo "nothing to commit"
+          git push origin HEAD:latar-enam
