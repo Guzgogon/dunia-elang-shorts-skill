@@ -373,6 +373,8 @@ function faceTexture2(i,skin){
  return Buffer.concat([Buffer.from('89504e470d0a1a0a','hex'),chunk('IHDR',Buffer.concat([word(W,true),word(H,true),Buffer.from([8,2,0,0,0])])),chunk('IDAT',deflateSync(p)),chunk('IEND',Buffer.alloc(0))]);
 }
 
+const tint=(c,f)=>{const r=(c>>16)&255,g=(c>>8)&255,b=c&255;return (Math.min(255,Math.round(r*f))<<16)|(Math.min(255,Math.round(g*f))<<8)|Math.min(255,Math.round(b*f))};
+
 const V=T.Vector3,M=T.Matrix4;
 const reports=[];
 function build([name,coat,sleeve,hair,skin,pants],i){
