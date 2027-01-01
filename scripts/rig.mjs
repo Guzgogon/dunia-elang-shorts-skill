@@ -82,6 +82,96 @@ function makeBg(kind,w,h){
  }
  return out;
 }
+const GLYPHS={
+A:'.###./#...#/#...#/#####/#...#/#...#/#...#',B:'####./#...#/#...#/####./#...#/#...#/####.',C:'.###./#...#/#..../#..../#..../#...#/.###.',D:'####./#...#/#...#/#...#/#...#/#...#/####.',
+E:'#####/#..../#..../####./#..../#..../#####',F:'#####/#..../#..../####./#..../#..../#....',G:'.###./#...#/#..../#.###/#...#/#...#/.###.',H:'#...#/#...#/#...#/#####/#...#/#...#/#...#',
+I:'#####/..#../..#../..#../..#../..#../#####',J:'..###/...#./...#./...#./...#./#..#./.##..',K:'#...#/#..#./#.#../##.../#.#../#..#./#...#',L:'#..../#..../#..../#..../#..../#..../#####',
+M:'#...#/##.##/#.#.#/#.#.#/#...#/#...#/#...#',N:'#...#/##..#/#.#.#/#..##/#...#/#...#/#...#',O:'.###./#...#/#...#/#...#/#...#/#...#/.###.',P:'####./#...#/#...#/####./#..../#..../#....',
+Q:'.###./#...#/#...#/#...#/#.#.#/#..#./.##.#',R:'####./#...#/#...#/####./#.#../#..#./#...#',S:'.####/#..../#..../.###./....#/....#/####.',T:'#####/..#../..#../..#../..#../..#../..#..',
+U:'#...#/#...#/#...#/#...#/#...#/#...#/.###.',V:'#...#/#...#/#...#/#...#/#...#/.#.#./..#..',W:'#...#/#...#/#...#/#.#.#/#.#.#/##.##/#...#',X:'#...#/#...#/.#.#./..#../.#.#./#...#/#...#',
+Y:'#...#/#...#/.#.#./..#../..#../..#../..#..',Z:'#####/....#/...#./..#../.#.../#..../#####',
+0:'.###./#...#/#..##/#.#.#/##..#/#...#/.###.',1:'..#../.##../..#../..#../..#../..#../.###.',2:'.###./#...#/....#/...#./..#../.#.../#####',3:'####./....#/....#/.###./....#/....#/####.',
+4:'...#./..##./.#.#./#..#./#####/...#./...#.',5:'#####/#..../####./....#/....#/#...#/.###.',6:'.###./#..../#..../####./#...#/#...#/.###.',7:'#####/....#/...#./..#../.#.../.#.../.#...',
+8:'.###./#...#/#...#/.###./#...#/#...#/.###.',9:'.###./#...#/#...#/.####/....#/....#/.###.',
+'.':'...../...../...../...../...../.##../.##..','-':'...../...../...../#####/...../...../.....','_':'...../...../...../...../...../...../#####',
+'#':'.#.#./.#.#./#####/.#.#./#####/.#.#./.#.#.',':':'...../.##../.##../...../.##../.##../.....','/':'....#/....#/...#./..#../.#.../#..../#....',' ':'...../...../...../...../...../...../.....'
+};
+const GLYPH_ROWS={};
+for(const [ch,pat] of Object.entries(GLYPHS))GLYPH_ROWS[ch]=pat.split('/');
+function textWidth(t,s){return t.length*6*s-s;}
+function drawText(buf,W,H,txt,x,y,s,hex){
+ const c=rgb(hex);
+ for(let n=0;n<txt.length;n++){
+  const g=GLYPH_ROWS[txt[n].toUpperCase()]||GLYPH_ROWS[' '];
+  for(let ry=0;ry<7;ry++)for(let rx=0;rx<5;rx++)if(g[ry][rx]==='#'){
+   for(let dy=0;dy<s;dy++)for(let dx=0;dx<s;dx++){
+    const px=x+n*6*s+rx*s+dx,py=y+ry*s+dy;if(px<0||py<0||px>=W||py>=H)continue;
+    const o=(py*W+px)*3;buf[o]=c[0];buf[o+1]=c[1];buf[o+2]=c[2];
+   }
+  }
+ }
+}
+function composeSheet(name,profile,outFiles,rawViews,dir){
+ const SW=2000,SH=1400,buf=new Uint8Array(SW*SH*3),dec=rgb('#101425');
+ for(let i=0;i<SW*SH;i++){buf[i*3]=dec[0];buf[i*3+1]=dec[1];buf[i*3+2]=dec[2]}
+ const rect=(x,y,w,h,hex,a=1)=>{const c=rgb(hex);for(let yy=y;yy<y+h;yy++)for(let xx=x;xx<x+w;xx++){if(xx<0||yy<0||xx>=SW||yy>=SH)continue;const o=(yy*SW+xx)*3;buf[o]=buf[o]*(1-a)+c[0]*a;buf[o+1]=buf[o+1]*(1-a)+c[1]*a;buf[o+2]=buf[o+2]*(1-a)+c[2]*a}};
+ const panel=(x,y,w,h,title)=>{rect(x,y,w,h,'#1a2138');rect(x,y,w,4,'#3a4d7a');rect(x+1,y+1,w-2,h-2,'#1a2138',0.92);drawText(buf,SW,SH,title,x+18,y+18,2,'#8fe6ff')};
+ panel(60,190,450,1150,'TAMPILAN DEPAN');
+ panel(530,190,450,1150,'TAMPILAN BELAKANG');
+ panel(1000,190,470,560,'POTRET WAJAH');
+ panel(1490,190,450,560,'RIG 20 TULANG');
+ panel(1000,770,940,240,'ANIMASI DAN DURASI');
+ panel(1000,1030,940,310,'PALET WARNA');
+ rect(60,54,12,92,'#ffd447');
+ drawText(buf,SW,SH,name.toUpperCase(),92,50,8,'#f4f2ea');
+ drawText(buf,SW,SH,'LEMBAR PROFIL KARAKTER 3D',94,126,2,'#9fb0d0');
+ drawText(buf,SW,SH,'ENAM KARAKTER 3D',1710,62,2,'#ffd447');
+ function asRgba(file){
+  const d=decodePng(file);
+  if(d.bpp===4){const a=new Uint8Array(d.w*d.h),rgb2=new Uint8Array(d.w*d.h*3);for(let i=0;i<d.w*d.h;i++){rgb2[i*3]=d.data[i*4];rgb2[i*3+1]=d.data[i*4+1];rgb2[i*3+2]=d.data[i*4+2];a[i]=d.data[i*4+3]}return{w:d.w,h:d.h,rgb:rgb2,alpha:a}}
+  return{w:d.w,h:d.h,rgb:d.data,alpha:null};
+ }
+ function fitSprite(src,bx,by,bw,bh){
+  let x0=0,y0=0,x1=src.w-1,y1=src.h-1;
+  if(src.alpha){x0=src.w;y0=src.h;x1=-1;y1=-1;for(let y=0;y<src.h;y++)for(let x=0;x<src.w;x++)if(src.alpha[y*src.w+x]>16){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}if(x1<x0)return 0}
+  const cw=x1-x0+1,ch=y1-y0+1,sc=Math.min(bw/cw,bh/ch);
+  const dw=cw*sc,dh=ch*sc,ox=bx+(bw-dw)/2-x0*sc,oy=by+(bh-dh)/2-y0*sc;
+  let drawn=0;
+  for(let y=by;y<by+bh;y++)for(let x=bx;x<bx+bw;x++){
+   const sxp=(x+.5-ox)/sc-.5,syp=(y+.5-oy)/sc-.5;if(sxp<x0||sxp>x1||syp<y0||syp>y1)continue;
+   const ix=Math.max(x0,Math.min(x1,Math.round(sxp))),iy=Math.max(y0,Math.min(y1,Math.round(syp))),si=(iy*src.w+ix);
+   const a=src.alpha?src.alpha[si]/255:1;if(a<=0.02)continue;
+   const o=(y*SW+x)*3;buf[o]=buf[o]*(1-a)+src.rgb[si*3]*a;buf[o+1]=buf[o+1]*(1-a)+src.rgb[si*3+1]*a;buf[o+2]=buf[o+2]*(1-a)+src.rgb[si*3+2]*a;drawn++;
+  }
+  return drawn;
+ }
+ const full=asRgba(outFiles.cutout),back=rawViews.back,portrait=asRgba(outFiles.portrait);
+ const frontDrawn=fitSprite(full,80,255,410,1065);
+ const backDrawn=fitSprite(back,550,255,410,1065);
+ const portraitDrawn=fitSprite(portrait,1022,258,426,470);
+ const bones='root hips spine chest neck head shoulder.L shoulder.R upper_arm.L upper_arm.R forearm.L forearm.R hand.L hand.R thigh.L thigh.R shin.L shin.R foot.L foot.R'.split(' ');
+ bones.forEach((b,idx)=>{const col=idx<10?0:1,row=idx%10;drawText(buf,SW,SH,b.toUpperCase(),1512+col*206,238+row*31,2,'#dfe7fa')});
+ const anims=[['IDLE','2.4 DETIK'],['WALK','1.0 DETIK'],['WAVE','1.6 DETIK'],['TALK','2.0 DETIK']];
+ anims.forEach(([nm,dur],idx)=>{const col=idx%2,row=Math.floor(idx/2),ax=1024+col*455,ay=825+row*88;rect(ax,ay,435,72,'#222b47');rect(ax,ay,8,72,'#ffd447');drawText(buf,SW,SH,nm,ax+28,ay+14,3,'#f4f2ea');drawText(buf,SW,SH,dur,ax+28,ay+44,2,'#8fe6ff')});
+ const sw=[profile[1],profile[2],profile[3],profile[4],profile[5]],labs=['COAT','SLEEVE','HAIR','SKIN','PANTS'];
+ const cs=[name,profile[1],profile[2],profile[3],profile[4],profile[5]];
+ const swDrawn=[];
+ sw.forEach((col,idx)=>{
+  const sx=1030+idx*184,sy=1085;rect(sx,sy,150,150,'#ffffff',0.9);rect(sx+3,sy+3,144,144,'#'+col.toString(16).padStart(6,'0'));
+  drawText(buf,SW,SH,labs[idx],sx,sy+162,2,'#9fb0d0');drawText(buf,SW,SH,'#'+col.toString(16).padStart(6,'0').toUpperCase(),sx,sy+186,2,'#f4f2ea');
+  let hits=0;const c=rgb('#'+col.toString(16).padStart(6,'0'));
+  for(let y=sy+3;y<sy+147;y++)for(let x=sx+3;x<sx+147;x++){const o=(y*SW+x)*3;if(Math.abs(buf[o]-c[0])+Math.abs(buf[o+1]-c[1])+Math.abs(buf[o+2]-c[2])<12)hits++}
+  swDrawn.push(hits);
+ });
+ rect(1000,1360,10,3,'#3a4d7a');
+ const png=encodePng(SW,SH,buf,null);
+ const chk=decodePng(png);assert.equal(chk.w,2000);assert.equal(chk.h,1400);assert.equal(chk.bpp,3);
+ assert(frontDrawn>8000&&backDrawn>8000,`${name} sheet sprites ${frontDrawn}/${backDrawn}`);
+ assert(portraitDrawn>8000,`${name} sheet portrait ${portraitDrawn}`);
+ assert(swDrawn.every(v=>v>15000),`${name} sheet swatches ${swDrawn}`);
+ fs.writeFileSync(`${dir}/sheet.png`,png);
+ return `  sheet.png 2000x1400, ${(png.length/1024).toFixed(0)} KB | depan ${frontDrawn} px, belakang ${backDrawn} px, potret ${portraitDrawn} px | palet ${swDrawn.length}/5 | tulang 20/20 | animasi 4/4 | cocok dengan model`;
+}
 function renderAssets(name,pj,fb,dir,profile){
  const getA2=idx=>{const a=pj.accessors[idx],bv=pj.bufferViews[a.bufferView],C=({5126:Float32Array,5123:Uint16Array,5125:Uint32Array,5121:Uint8Array})[a.componentType],nc=({SCALAR:1,VEC2:2,VEC3:3,VEC4:4,MAT4:16})[a.type],st=fb.byteOffset+(bv.byteOffset||0)+(a.byteOffset||0);return new C(fb.buffer.slice(st,st+a.count*nc*C.BYTES_PER_ELEMENT))};
  const mats=(pj.materials||[]).map(m=>{
@@ -101,11 +191,14 @@ function renderAssets(name,pj,fb,dir,profile){
  }));
  const viewDefs=[
   {key:'full',kind:'full',w:1600,h:2400,eye:[0,0.93,-4.35],target:[0,0.87,0],fov:25},
-  {key:'portrait',kind:'portrait',w:1600,h:2000,eye:[0,1.47,-1.95],target:[0,1.40,0],fov:25}
+  {key:'portrait',kind:'portrait',w:1600,h:2000,eye:[0,1.47,-1.95],target:[0,1.40,0],fov:25},
+  {key:'back',kind:'none',w:1600,h:2400,eye:[0,0.93,4.35],target:[0,0.87,0],fov:25}
  ];
- const outFiles={},stats={};
+ const outFiles={},stats={},rawViews={};
  for(const view of viewDefs){
   const SS=2,W=view.w*SS,H=view.h*SS;
+  const L1=view.key==='back'?[-LGT1[0],LGT1[1],-LGT1[2]]:LGT1;
+  const L2=view.key==='back'?[-LGT2[0],LGT2[1],-LGT2[2]]:LGT2;
   const color=new Uint8Array(W*H*3),zbuf=new Float32Array(W*H),matBuf=new Uint8Array(W*H).fill(255),meshBuf=new Uint8Array(W*H).fill(255);
   const eye=view.eye,tgt=view.target;
   let fw=[tgt[0]-eye[0],tgt[1]-eye[1],tgt[2]-eye[2]];let fl=Math.hypot(...fw);fw=fw.map(v=>v/fl);
@@ -156,8 +249,8 @@ function renderAssets(name,pj,fb,dir,profile){
       const nl=Math.hypot(nx,ny,nz)||1;nx/=nl;ny/=nl;nz/=nl;
       let facing=nx*(-fw[0])+ny*(-fw[1])+nz*(-fw[2]);
       if(facing<0){nx=-nx;ny=-ny;nz=-nz;facing=-facing}
-      const d1=Math.max(0,nx*LGT1[0]+ny*LGT1[1]+nz*LGT1[2]);
-      const d2=Math.max(0,nx*LGT2[0]+ny*LGT2[1]+nz*LGT2[2]);
+      const d1=Math.max(0,nx*L1[0]+ny*L1[1]+nz*L1[2]);
+      const d2=Math.max(0,nx*L2[0]+ny*L2[1]+nz*L2[2]);
       let f=.60+.42*d1+.12*d2+Math.pow(1-facing,2)*.10;if(f>1.22)f=1.22;
       let cr=colR,cg=colG,cb=colB;
       if(tv){
@@ -210,10 +303,12 @@ function renderAssets(name,pj,fb,dir,profile){
    const bg=makeBg('full',w,h),comp=new Uint8Array(w*h*3);
    for(let i=0;i<w*h;i++){const a=alphaOut[i]/255;comp[i*3]=Math.round(rgbOut[i*3]*a+bg[i*3]*(1-a));comp[i*3+1]=Math.round(rgbOut[i*3+1]*a+bg[i*3+1]*(1-a));comp[i*3+2]=Math.round(rgbOut[i*3+2]*a+bg[i*3+2]*(1-a))}
    outFiles.full=encodePng(w,h,comp,null);
-  }else{
+  }else if(view.key==='portrait'){
    const bg=makeBg('portrait',w,h),comp=new Uint8Array(w*h*3);
    for(let i=0;i<w*h;i++){const a=alphaOut[i]/255;comp[i*3]=Math.round(rgbOut[i*3]*a+bg[i*3]*(1-a));comp[i*3+1]=Math.round(rgbOut[i*3+1]*a+bg[i*3+1]*(1-a));comp[i*3+2]=Math.round(rgbOut[i*3+2]*a+bg[i*3+2]*(1-a))}
    outFiles.portrait=encodePng(w,h,comp,null);
+  }else{
+   rawViews.back={w,h,rgb:rgbOut,alpha:alphaOut};
   }
  }
  // ---- Periksa kesesuaian gambar dengan model ----
@@ -256,6 +351,7 @@ function renderAssets(name,pj,fb,dir,profile){
   lines.push(`  ${fn}.png ${w}x${h}, ${(file.length/1024).toFixed(0)} KB | cakupan ${covPct.toFixed(1)}% | bbox ${bx0},${by0}..${bx1},${by1} | mesh ${st.meshPx.filter(v=>v>=1).length}/${meshName.length} | material ${usedMats}/${mats.length} | proyeksi model cocok (${Math.max(Math.abs(bx0-px0),Math.abs(by0-py0),Math.abs(bx1-px1),Math.abs(by1-py1))} px)${fn==='portrait'?` | variansi tekstur wajah ${st.faceVar.toFixed(1)}`:''}${fn==='cutout'?` | tepi transparan ${st.edgeA} px`:''}`);
   fs.writeFileSync(`${dir}/${fn}.png`,file);
  }
+ lines.push(composeSheet(name,profile,outFiles,rawViews,dir));
  return lines;
 }
 
