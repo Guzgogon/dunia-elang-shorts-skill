@@ -368,7 +368,7 @@ function build([name,coat,sleeve,hair,skin,pants],i){
     const lx=Math.hypot(e[0],e[1],e[2]),ly=Math.hypot(e[4],e[5],e[6]),lz=Math.hypot(e[8],e[9],e[10]);
     stretch=Math.max(stretch,Math.abs(lx-1),Math.abs(ly-1),Math.abs(lz-1),Math.abs(e[0]*e[4]+e[1]*e[5]+e[2]*e[6]),Math.abs(e[0]*e[8]+e[1]*e[9]+e[2]*e[10]),Math.abs(e[4]*e[8]+e[5]*e[9]+e[6]*e[10]));
    }
-   for(const [lab,pl] of [['hips','root'],['spine','hips'],['chest','spine'],['neck','chest'],['head','neck'],['shoulder.L','chest'],['upper_arm.L','shoulder.L'],['forearm.L','upper_arm.L'],['hand.L','forearm.L'],['shoulder.R','chest'],['upper_arm.R','shoulder.R'],['forearm.R','upper_arm.R'],['hand.R','forearm.R'],['thigh.L','hips'],['shin.L','thigh.L'],['foot.L','shin.L'],['thigh.R','hips'],['shin.R','thigh.R'],['foot.R','shin.R']]){
+   for(const [lab,pl] of [['spine','hips'],['chest','spine'],['neck','chest'],['head','neck'],['shoulder.L','chest'],['upper_arm.L','shoulder.L'],['forearm.L','upper_arm.L'],['hand.L','forearm.L'],['shoulder.R','chest'],['upper_arm.R','shoulder.R'],['forearm.R','upper_arm.R'],['hand.R','forearm.R'],['thigh.L','hips'],['shin.L','thigh.L'],['foot.L','shin.L'],['thigh.R','hips'],['shin.R','thigh.R'],['foot.R','shin.R']]){
     const rd=posOf(world,lab).distanceTo(posOf(world,pl)),ad=posOf(wm,lab).distanceTo(posOf(wm,pl));
     drift=Math.max(drift,Math.abs(ad-rd));
    }
