@@ -100,6 +100,7 @@ const GLYPH_ROWS={};
 for(const [ch,pat] of Object.entries(GLYPHS))GLYPH_ROWS[ch]=pat.split('/');
 function textWidth(t,s){return t.length*6*s-s;}
 function drawText(buf,W,H,txt,x,y,s,hex){
+ const rgb=(h)=>{h=h.replace('#','');return[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]};
  const c=rgb(hex);
  for(let n=0;n<txt.length;n++){
   const g=GLYPH_ROWS[txt[n].toUpperCase()]||GLYPH_ROWS[' '];
