@@ -1,55 +1,55 @@
 LAPORAN UJI — ENAM KARAKTER 3D
 
 Raka
-  tinggi 1.700 m, origin y 0.0000, lebar 1.545, depan -Z z=-0.281
+  tinggi 1.700 m, origin y -0.0000, rentang x -0.461..0.461, ujung depan z -0.220
   tulang 20/20, mesh 15/15, vertex 71842, segitiga 132368
-  tekstur: 1 PNG tertanam (bufferView), material 15
-  forearm.L/R 145° rig check 7290 verts, max stretch 2.2e-16, NaN 0
-  shin.L/R 145° rig check 7290 verts, max stretch 1.1e-16, NaN 0
-  forearm.L/R 145° rig check 7290 verts, max stretch 2.2e-16, NaN 0
-  shin.L/R 145° rig check 7290 verts, max stretch 1.1e-16, NaN 0
+  tekstur 1 PNG tertanam, material 15
+  forearm .L 145°: 7290 vertex, regangan 3.3e-16, NaN 0
+  shin .L 145°: 7290 vertex, regangan 1.7e-16, NaN 0
+  forearm .R 145°: 7290 vertex, regangan 3.3e-16, NaN 0
+  shin .R 145°: 7290 vertex, regangan 1.7e-16, NaN 0
 
 Dimas
-  tinggi 1.700 m, origin y 0.0000, lebar 1.656, depan -Z z=-0.259
-  tulang 20/20, mesh 15/15, vertex 32494, segitiga 56928
-  tekstur: 1 PNG tertanam (bufferView), material 9
-  forearm.L/R 145° rig check 7290 verts, max stretch 2.2e-16, NaN 0
-  shin.L/R 145° rig check 7290 verts, max stretch 1.7e-16, NaN 0
-  forearm.L/R 145° rig check 7290 verts, max stretch 2.2e-16, NaN 0
-  shin.L/R 145° rig check 7290 verts, max stretch 1.7e-16, NaN 0
+  tinggi 1.700 m, origin y -0.0000, rentang x -0.495..0.495, ujung depan z -0.312
+  tulang 20/20, mesh 15/15, vertex 32919, segitiga 57648
+  tekstur 1 PNG tertanam, material 9
+  forearm .L 145°: 7290 vertex, regangan 3.9e-16, NaN 0
+  shin .L 145°: 7290 vertex, regangan 1.7e-16, NaN 0
+  forearm .R 145°: 7290 vertex, regangan 3.9e-16, NaN 0
+  shin .R 145°: 7290 vertex, regangan 1.7e-16, NaN 0
 
 Bayu
-  tinggi 1.700 m, origin y 0.0000, lebar 1.713, depan -Z z=-0.205
-  tulang 20/20, mesh 15/15, vertex 26180, segitiga 46176
-  tekstur: 1 PNG tertanam (bufferView), material 9
-  forearm.L/R 145° rig check 7290 verts, max stretch 2.8e-16, NaN 0
-  shin.L/R 145° rig check 7290 verts, max stretch 1.1e-16, NaN 0
-  forearm.L/R 145° rig check 7290 verts, max stretch 2.8e-16, NaN 0
-  shin.L/R 145° rig check 7290 verts, max stretch 1.1e-16, NaN 0
+  tinggi 1.700 m, origin y -0.0000, rentang x -0.507..0.507, ujung depan z -0.169
+  tulang 20/20, mesh 15/15, vertex 26788, segitiga 47040
+  tekstur 1 PNG tertanam, material 9
+  forearm .L 145°: 7290 vertex, regangan 3.3e-16, NaN 0
+  shin .L 145°: 7290 vertex, regangan 1.1e-16, NaN 0
+  forearm .R 145°: 7290 vertex, regangan 3.3e-16, NaN 0
+  shin .R 145°: 7290 vertex, regangan 1.1e-16, NaN 0
 
 Nara
-  tinggi 1.700 m, origin y 0.0000, lebar 1.690, depan -Z z=-0.234
-  tulang 20/20, mesh 15/15, vertex 27030, segitiga 47616
-  tekstur: 1 PNG tertanam (bufferView), material 8
-  forearm.L/R 145° rig check 7290 verts, max stretch 2.8e-16, NaN 0
-  shin.L/R 145° rig check 7290 verts, max stretch 1.7e-16, NaN 0
-  forearm.L/R 145° rig check 7290 verts, max stretch 2.8e-16, NaN 0
-  shin.L/R 145° rig check 7290 verts, max stretch 1.7e-16, NaN 0
+  tinggi 1.700 m, origin y -0.0000, rentang x -0.490..0.490, ujung depan z -0.280
+  tulang 20/20, mesh 15/15, vertex 27699, segitiga 48528
+  tekstur 1 PNG tertanam, material 8
+  forearm .L 145°: 7290 vertex, regangan 3.3e-16, NaN 0
+  shin .L 145°: 7290 vertex, regangan 1.1e-16, NaN 0
+  forearm .R 145°: 7290 vertex, regangan 3.3e-16, NaN 0
+  shin .R 145°: 7290 vertex, regangan 1.1e-16, NaN 0
 
 Sari
-  tinggi 1.700 m, origin y 0.0000, lebar 1.553, depan -Z z=-0.185
-  tulang 20/20, mesh 15/15, vertex 27819, segitiga 49008
-  tekstur: 1 PNG tertanam (bufferView), material 9
-  forearm.L/R 145° rig check 7290 verts, max stretch 4.0e-16, NaN 0
-  shin.L/R 145° rig check 7290 verts, max stretch 1.1e-16, NaN 0
-  forearm.L/R 145° rig check 7290 verts, max stretch 4.0e-16, NaN 0
-  shin.L/R 145° rig check 7290 verts, max stretch 1.1e-16, NaN 0
+  tinggi 1.700 m, origin y -0.0000, rentang x -0.495..0.495, ujung depan z -0.298
+  tulang 20/20, mesh 15/15, vertex 28244, segitiga 49728
+  tekstur 1 PNG tertanam, material 9
+  forearm .L 145°: 7290 vertex, regangan 3.9e-16, NaN 0
+  shin .L 145°: 7290 vertex, regangan 1.7e-16, NaN 0
+  forearm .R 145°: 7290 vertex, regangan 3.9e-16, NaN 0
+  shin .R 145°: 7290 vertex, regangan 1.7e-16, NaN 0
 
 Mira
-  tinggi 1.700 m, origin y 0.0000, lebar 1.665, depan -Z z=-0.198
-  tulang 20/20, mesh 15/15, vertex 26544, segitiga 46848
-  tekstur: 1 PNG tertanam (bufferView), material 8
-  forearm.L/R 145° rig check 7290 verts, max stretch 2.8e-16, NaN 0
-  shin.L/R 145° rig check 7290 verts, max stretch 1.7e-16, NaN 0
-  forearm.L/R 145° rig check 7290 verts, max stretch 2.8e-16, NaN 0
-  shin.L/R 145° rig check 7290 verts, max stretch 1.7e-16, NaN 0
+  tinggi 1.700 m, origin y -0.0000, rentang x -0.492..0.492, ujung depan z -0.305
+  tulang 20/20, mesh 15/15, vertex 26969, segitiga 47568
+  tekstur 1 PNG tertanam, material 8
+  forearm .L 145°: 7290 vertex, regangan 2.8e-16, NaN 0
+  shin .L 145°: 7290 vertex, regangan 1.2e-16, NaN 0
+  forearm .R 145°: 7290 vertex, regangan 2.8e-16, NaN 0
+  shin .R 145°: 7290 vertex, regangan 1.2e-16, NaN 0
