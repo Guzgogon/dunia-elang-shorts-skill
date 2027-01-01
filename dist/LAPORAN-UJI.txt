@@ -1,4 +1,6 @@
-LAPORAN UJI — ENAM KARAKTER 3D
+LAPORAN UJI — ENAM KARAKTER 3D / 24 KLIP ANIMASI
+
+Total klip: 6 karakter x 4 animasi = 24.
 
 Raka
   tinggi 1.700 m, origin y -0.0000, rentang x -0.461..0.461, ujung depan z -0.220
@@ -8,6 +10,11 @@ Raka
   shin .L 145°: 7290 vertex, regangan 1.7e-16, NaN 0
   forearm .R 145°: 7290 vertex, regangan 3.3e-16, NaN 0
   shin .R 145°: 7290 vertex, regangan 1.7e-16, NaN 0
+  animasi 4: idle 2.40s/8ch, walk 1.00s/15ch, wave 1.60s/8ch, talk 2.00s/9ch
+  uji 36 pose/klip-set (9 frame x 4 klip): loop selisih 6.4e-8, regangan 4.9e-8, simpangan sendi 1.3e-8 m, NaN 0
+  tembus saat klip (kapsul): siku 48.3 mm/1699 titik, lutut 2.8 mm/288 titik
+  tembus tekukan statis 145°: siku 62.9 mm/290 titik, lutut 66.6 mm/66 titik
+  batas uji: 9 frame per klip, interpolasi LINEAR/slerp; deteksi tembus memakai kapsul radius siku 70 mm/lutut 71 mm dan tidak mencakup kontak tangan-badan, pakaian, atau lantai
 
 Dimas
   tinggi 1.700 m, origin y -0.0000, rentang x -0.495..0.495, ujung depan z -0.312
@@ -17,6 +24,11 @@ Dimas
   shin .L 145°: 7290 vertex, regangan 1.7e-16, NaN 0
   forearm .R 145°: 7290 vertex, regangan 3.9e-16, NaN 0
   shin .R 145°: 7290 vertex, regangan 1.7e-16, NaN 0
+  animasi 4: idle 2.40s/8ch, walk 1.00s/15ch, wave 1.60s/8ch, talk 2.00s/9ch
+  uji 36 pose/klip-set (9 frame x 4 klip): loop selisih 6.4e-8, regangan 4.9e-8, simpangan sendi 1.4e-8 m, NaN 0
+  tembus saat klip (kapsul): siku 51.9 mm/1699 titik, lutut 3.1 mm/288 titik
+  tembus tekukan statis 145°: siku 67.6 mm/290 titik, lutut 71.5 mm/66 titik
+  batas uji: 9 frame per klip, interpolasi LINEAR/slerp; deteksi tembus memakai kapsul radius siku 75 mm/lutut 77 mm dan tidak mencakup kontak tangan-badan, pakaian, atau lantai
 
 Bayu
   tinggi 1.700 m, origin y -0.0000, rentang x -0.507..0.507, ujung depan z -0.169
@@ -26,6 +38,11 @@ Bayu
   shin .L 145°: 7290 vertex, regangan 1.1e-16, NaN 0
   forearm .R 145°: 7290 vertex, regangan 3.3e-16, NaN 0
   shin .R 145°: 7290 vertex, regangan 1.1e-16, NaN 0
+  animasi 4: idle 2.40s/8ch, walk 1.00s/15ch, wave 1.60s/8ch, talk 2.00s/9ch
+  uji 36 pose/klip-set (9 frame x 4 klip): loop selisih 6.4e-8, regangan 4.9e-8, simpangan sendi 1.4e-8 m, NaN 0
+  tembus saat klip (kapsul): siku 53.2 mm/1699 titik, lutut 3.1 mm/288 titik
+  tembus tekukan statis 145°: siku 69.3 mm/290 titik, lutut 73.3 mm/66 titik
+  batas uji: 9 frame per klip, interpolasi LINEAR/slerp; deteksi tembus memakai kapsul radius siku 76 mm/lutut 78 mm dan tidak mencakup kontak tangan-badan, pakaian, atau lantai
 
 Nara
   tinggi 1.700 m, origin y -0.0000, rentang x -0.490..0.490, ujung depan z -0.280
@@ -35,6 +52,11 @@ Nara
   shin .L 145°: 7290 vertex, regangan 1.1e-16, NaN 0
   forearm .R 145°: 7290 vertex, regangan 3.3e-16, NaN 0
   shin .R 145°: 7290 vertex, regangan 1.1e-16, NaN 0
+  animasi 4: idle 2.40s/8ch, walk 1.00s/15ch, wave 1.60s/8ch, talk 2.00s/9ch
+  uji 36 pose/klip-set (9 frame x 4 klip): loop selisih 6.4e-8, regangan 4.9e-8, simpangan sendi 1.4e-8 m, NaN 0
+  tembus saat klip (kapsul): siku 51.3 mm/1699 titik, lutut 3.0 mm/288 titik
+  tembus tekukan statis 145°: siku 66.8 mm/290 titik, lutut 70.7 mm/66 titik
+  batas uji: 9 frame per klip, interpolasi LINEAR/slerp; deteksi tembus memakai kapsul radius siku 74 mm/lutut 76 mm dan tidak mencakup kontak tangan-badan, pakaian, atau lantai
 
 Sari
   tinggi 1.700 m, origin y -0.0000, rentang x -0.495..0.495, ujung depan z -0.298
@@ -44,6 +66,11 @@ Sari
   shin .L 145°: 7290 vertex, regangan 1.7e-16, NaN 0
   forearm .R 145°: 7290 vertex, regangan 3.9e-16, NaN 0
   shin .R 145°: 7290 vertex, regangan 1.7e-16, NaN 0
+  animasi 4: idle 2.40s/8ch, walk 1.00s/15ch, wave 1.60s/8ch, talk 2.00s/9ch
+  uji 36 pose/klip-set (9 frame x 4 klip): loop selisih 6.4e-8, regangan 4.9e-8, simpangan sendi 1.4e-8 m, NaN 0
+  tembus saat klip (kapsul): siku 51.9 mm/1699 titik, lutut 3.1 mm/288 titik
+  tembus tekukan statis 145°: siku 67.6 mm/290 titik, lutut 71.5 mm/66 titik
+  batas uji: 9 frame per klip, interpolasi LINEAR/slerp; deteksi tembus memakai kapsul radius siku 75 mm/lutut 77 mm dan tidak mencakup kontak tangan-badan, pakaian, atau lantai
 
 Mira
   tinggi 1.700 m, origin y -0.0000, rentang x -0.492..0.492, ujung depan z -0.305
@@ -53,3 +80,8 @@ Mira
   shin .L 145°: 7290 vertex, regangan 1.2e-16, NaN 0
   forearm .R 145°: 7290 vertex, regangan 2.8e-16, NaN 0
   shin .R 145°: 7290 vertex, regangan 1.2e-16, NaN 0
+  animasi 4: idle 2.40s/8ch, walk 1.00s/15ch, wave 1.60s/8ch, talk 2.00s/9ch
+  uji 36 pose/klip-set (9 frame x 4 klip): loop selisih 6.4e-8, regangan 4.9e-8, simpangan sendi 1.4e-8 m, NaN 0
+  tembus saat klip (kapsul): siku 51.6 mm/1699 titik, lutut 3.0 mm/288 titik
+  tembus tekukan statis 145°: siku 67.2 mm/290 titik, lutut 71.1 mm/66 titik
+  batas uji: 9 frame per klip, interpolasi LINEAR/slerp; deteksi tembus memakai kapsul radius siku 74 mm/lutut 76 mm dan tidak mencakup kontak tangan-badan, pakaian, atau lantai
