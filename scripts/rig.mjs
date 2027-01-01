@@ -167,16 +167,16 @@ function build([name,coat,sleeve,hair,skin,pants],i){
   if(i===3||i===4)shirt(white,k*.062,.12,-.14,.08,.2,.016,.012,-k*.51);
   if(i===5)shirt(black,k*.134,.08,-.13,.165,.038,.018,.008,k*.2);
   const limb=(l,...a)=>block(l+s,l+s,...a);
-  limb('upper_arm',sleeve,0,-.145,0,.176,.27,.158,.044);
-  limb('forearm',sleeve,0,-.12,0,.164,.23,.146,.034);
+  limb('upper_arm',sleeve,0,-.102,0,.176,.206,.158,.044);
+  limb('forearm',sleeve,0,-.165,0,.164,.15,.146,.034);
   limb('forearm',coat,0,-.22,0,.167,.05,.153,.018);
   limb('hand',skin,0,-.07,0,.158,.14,.145,.029);
-  limb('thigh',pants,0,-.20,0,.213,.40,.161,.039);
-  limb('shin',pants,0,-.20,0,.202,.40,.153,.032);
+  limb('thigh',pants,0,-.155,0,.213,.31,.161,.039);
+  limb('shin',pants,0,-.245,0,.202,.31,.153,.032);
   block('shoe'+s,'foot'+s,white,0,-.04,-.032,.221,.12,.272,.032);
   block('shoe'+s,'foot'+s,black,0,-.085,-.032,.221,.03,.272,.012);
-  oval('upper_arm'+s,'upper_arm'+s,sleeve,0,-.29,0,.075,.075,.075);
-  oval('thigh'+s,'thigh'+s,pants,0,-.40,0,.077,.077,.077);
+  oval('upper_arm'+s,'upper_arm'+s,sleeve,0,-.29,0,.09,.09,.09);
+  oval('thigh'+s,'thigh'+s,pants,0,-.40,0,.09,.09,.09);
   if(!i)for(const y of [-.105,-.14])limb('upper_arm',y===-.105?coat:gold,0,y,0,.179,.019,.162,.006);
  }
  if(!i){shirt(black,0,.185,-.166,.29,.034,.037);oval('torso','chest',gold,-.126,.02,-.136,.05,.05,.01);shirt(gold,0,-.25,0,.461,.022,.256)}
@@ -344,7 +344,7 @@ function build([name,coat,sleeve,hair,skin,pants],i){
   for(const arr of pv[part])for(let k=0;k<arr.length;k+=3){const v=new V(arr[k],arr[k+1],arr[k+2]).applyMatrix4(skinM[slot]);if(v.distanceTo(b)<excl)continue;const d=segDist(v,a,b);if(d<rad){cnt++;md=Math.max(md,rad-d)}}
   return [cnt,md];
  };
- const radArm=.079*scale,radLeg=.081*scale,exArm=.075*scale,exLeg=.077*scale;
+ const radArm=.079*scale,radLeg=.081*scale,exArm=.09*scale,exLeg=.09*scale;
  let loopErr=0,stretch=0,drift=0,animNan=0,animFrames=0,penArm=[0,0],penLeg=[0,0];
  const clipInfo=[];
  for(const anim of pj.animations){
