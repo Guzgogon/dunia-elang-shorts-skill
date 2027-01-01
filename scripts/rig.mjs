@@ -317,6 +317,62 @@ function faceTexture(i,skin){
  return Buffer.concat([Buffer.from('89504e470d0a1a0a','hex'),chunk('IHDR',Buffer.concat([word(W,true),word(H,true),Buffer.from([8,2,0,0,0])])),chunk('IDAT',deflateSync(p)),chunk('IEND',Buffer.alloc(0))]);
 }
 
+function faceTexture2(i,skin){
+ const W=1024,H=512,p=Buffer.alloc((W*3+1)*H),S=[(skin>>16)&255,(skin>>8)&255,skin&255];
+ const iris=[[109,163,215],[146,96,58],[139,170,184],[116,74,58],[140,117,66],[108,78,55]][i];
+ const brow=[[35,21,31],[32,20,18],[120,88,48],[36,24,34],[86,52,30],[48,31,42]][i];
+ const lidK=[1,1,.95,1.07,1,1.04][i];
+ const lipCol=[null,null,null,[170,75,90],[160,80,78],[155,62,74]][i];
+ const mouthY=[-72,-71,-73,-70,-72,-69][i],mouthW=[26,27,25,22,26,27][i];
+ const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+ const mix=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];
+ for(let row=0;row<H;row++){
+  const y=(.5-(row+.5)/H)*344;
+  for(let col=0;col<W;col++){
+   const theta=((col+.5)/W-.5)*Math.PI*2,x=Math.sin(theta)*164,z=Math.cos(theta)*164;
+   let c=S;
+   if(z>20&&Math.abs(x)<150){
+    const u=Math.abs(x)-53,v=y+3;
+    const b=u+2;
+    if(Math.abs(b)<43){
+     const t=(b+48)/96,mid=58+.087*b-b*b*.003;
+     const th=(i===3?9:10)*(1-.63*t*t)*clamp((43-Math.abs(b))*.55);
+     if(Math.abs(y-mid)<th)c=brow;
+    }
+    if(i>=3&&Math.abs(x)<mouthW&&Math.abs(y-mouthY)<[0,0,0,7.5,6.5,8.5][i])c=lipCol;
+    if(Math.abs(x)<mouthW&&Math.abs(y-mouthY+.002*x*x)<(i>=3?3.4:2.8))c=i>=3?[112,50,60]:[44,19,25];
+    if(i===5&&Math.abs(x)<mouthW*.75&&Math.abs(y-mouthY+1)<3.6)c=[250,244,238];
+    const lid=(27-.055*u-.006*u*u)*lidK,base=(-31+.006*u*u)*lidK;
+    if(Math.abs(u)<42&&v<lid+6&&v>lid-5+Math.max(0,Math.abs(u)-36)*.68)c=[24,16,27];
+    if(v<lid&&v>base&&Math.abs(u)<36+v*.14-.008*v*v){
+     const tt=clamp((-v+9)/42);
+     c=mix([235,229,242],[255,254,255],clamp(tt+.14));
+     const k=Math.hypot((u+5)/22.3,(v-3)/35);
+     if(k<1){
+      c=mix([9,15,28],iris,Math.pow(tt,2.18));
+      if(k>.90)c=mix(c,[3,5,17],.75);
+      if(Math.hypot(u+6,v-4)<13)c=mix(c,[6,8,18],.79);
+      if(Math.hypot(u+12.5,v-10.5)<5.6)c=[255,255,255];
+      if(Math.hypot((u+4)*.6,v+26)<2.1)c=[180,223,255];
+     }
+     if(v>lid-10)c=mix(c,[36,19,32],.28*clamp((v-lid+10)/6));
+    }
+    if(i===2){
+     for(const s of [-1,1]){
+      const ex=s*58;
+      if(Math.abs(Math.hypot((x-ex)/34,y/29)-1)<.07)c=[35,39,48];
+      if(Math.abs(y)<1.4&&Math.abs(x)<14)c=[35,39,48];
+     }
+    }
+    if(i===3&&((x-68)/24)**2+((y+38)/12)**2<1)c=c.map((vv,kk)=>vv+([255,165,155][kk]-vv)*.3);
+    if(i===4&&Math.hypot(x+30,y+52)<3)c=[70,38,28];
+   }
+   p.writeUIntBE((Math.min(255,Math.max(0,Math.round(c[0])))<<16)|(Math.min(255,Math.max(0,Math.round(c[1])))<<8)|Math.min(255,Math.max(0,Math.round(c[2]))),row*(3*W+1)+1+col*3,3);
+  }
+ }
+ return Buffer.concat([Buffer.from('89504e470d0a1a0a','hex'),chunk('IHDR',Buffer.concat([word(W,true),word(H,true),Buffer.from([8,2,0,0,0])])),chunk('IDAT',deflateSync(p)),chunk('IEND',Buffer.alloc(0))]);
+}
+
 const V=T.Vector3,M=T.Matrix4;
 const reports=[];
 function build([name,coat,sleeve,hair,skin,pants],i){
@@ -324,7 +380,7 @@ function build([name,coat,sleeve,hair,skin,pants],i){
  const data=[];let size=0;
  function put(x){const b=Buffer.from(x.buffer,x.byteOffset,x.byteLength),pad=Buffer.alloc(-b.length&3);data.push(b,pad);const k=d.bufferViews.push({buffer:0,byteOffset:size,byteLength:b.length})-1;size+=b.length+pad.length;return k}
  function acc(x,n,bounds={}){return d.accessors.push({bufferView:put(x),componentType:x instanceof Float32Array?5126:5123,count:x.length/n,type:({1:'SCALAR',2:'VEC2',3:'VEC3',4:'VEC4',16:'MAT4'})[n],...bounds})-1}
- d.images=[{bufferView:put(faceTexture(i,skin)),mimeType:'image/png'}];
+ d.images=[{bufferView:put(faceTexture2(i,skin)),mimeType:'image/png'}];
  const mats=new Map(),parts=new Map(),joints=[],bones={},world=[],parents=[];
  function bone(label,parent,x,y,z,angle=0){
   const j=d.nodes.length,rot=new T.Quaternion().setFromAxisAngle(new V(0,0,1),angle);
@@ -375,12 +431,12 @@ function build([name,coat,sleeve,hair,skin,pants],i){
   const g=new T.BufferGeometry();
   for(const [key,idx] of Object.entries(q.attributes))g.setAttribute(({POSITION:'position',NORMAL:'normal',TEXCOORD_0:'uv'})[key],new T.BufferAttribute(read(idx),key==='TEXCOORD_0'?2:3));
   g.setIndex(new T.BufferAttribute(read(q.indices),1));
-  g.applyMatrix4(new M().compose(new V(...node.translation),new T.Quaternion(...node.rotation),new V(...node.scale))).rotateY(Math.PI).translate(0,.13,0);
+  g.applyMatrix4(new M().compose(new V(...node.translation),new T.Quaternion(...node.rotation),new V(...node.scale))).rotateY(Math.PI).translate(0,.09,0);
   part(isFace?'head':'hair','head',g,isFace?'face':src.materials[q.material].name,true);
   if(isFace)headFound=true;
  }
  assert(headFound,name+' head mesh missing');
- const H=.13;
+ const H=.09;
  const lock=(...a)=>oval('hair','head',hair,...a);
  if(i===1){lock(0,H+.125,0,.17,.075,.165);for(let t=0;t<16;t++)lock(.132*Math.cos(t*2.4),H+.13+.02*Math.sin(t*3.1),.125*Math.sin(t*2.4),.06,.062,.06)}
  if(i===2){block('hair','head',hair,0,H+.16,0,.365,.072,.35,.03);block('hair','head',hair,0,H+.105,.02,.35,.09,.33,.03);for(const k of [-1,1])block('hair','head',hair,k*.176,H+.06,.02,.05,.15,.20,.02)}
@@ -390,7 +446,8 @@ function build([name,coat,sleeve,hair,skin,pants],i){
  const white=0xfff5dd,gold=0xffbc49,black=0x191c28;
  const shirt=(c,...a)=>block('torso','chest',c,...a);
  shirt(coat,0,-.02,0,.46,.48,.255,.046);
- block('torso','chest',skin,0,.275,0,.15,.12,.155,.02);
+ block('torso','chest',skin,0,.255,0,.19,.14,.17,.03);
+ for(const k of [-1,1])shirt(tint(coat,.72),k*.145,.19,0,.185,.1,.24,.03);
  shirt(i===1?0x963821:white,0,-.02,-.128,.014,.44,.012);
  for(const [s,k] of sides){
   shirt(i===0?gold:white,k*.145,-.14,-.129,.019,.115,.014,.006,k*.42);
