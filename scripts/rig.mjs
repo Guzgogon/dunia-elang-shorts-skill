@@ -202,6 +202,80 @@ function build([name,coat,sleeve,hair,skin,pants],i){
   bend.push(`${l} ${s} 145°: ${checked} vertex, regangan ${worst.toExponential(1)}, NaN ${nan}`);
   assert(worst<1e-4&&nan===0,`${name} ${l+s} bend fail`);
  }
+ const deg=Math.PI/180,PI=Math.PI,sin=Math.sin,cos=Math.cos;
+ const restQ=j=>new T.Quaternion(...d.nodes[j].rotation);
+ const eulerQ=(rx,ry,rz)=>new T.Quaternion().setFromEuler(new T.Euler(rx,ry,rz,'XYZ'));
+ const clips=[
+  {name:'idle',T:2.4,channels:[
+   ['spine','rotation',p=>[1.4*deg*sin(p),0,0.5*deg*sin(p)]],
+   ['chest','rotation',p=>[3*deg*sin(p),0.7*deg*sin(p),0]],
+   ['neck','rotation',p=>[1.2*deg*cos(p),0,0]],
+   ['head','rotation',p=>[1.2*deg*sin(2*p),3.5*deg*sin(p),1.2*deg*cos(p)]],
+   ['upper_arm.L','rotation',p=>[2.2*deg*sin(p+0.5),0,0]],
+   ['upper_arm.R','rotation',p=>[2.2*deg*sin(p+0.5),0,0]],
+   ['forearm.L','rotation',p=>[2.5*deg*sin(p+1),0,0]],
+   ['forearm.R','rotation',p=>[2.5*deg*sin(p+1),0,0]]]},
+  {name:'walk',T:1.0,channels:[
+   ['hips','rotation',p=>[0,-3*deg*sin(p),0]],
+   ['hips','translation',p=>[0,-0.012*(0.5-0.5*cos(2*p)),0]],
+   ['spine','rotation',p=>[1.5*deg,0,1.5*deg*sin(p)]],
+   ['chest','rotation',p=>[0,4*deg*sin(p),0]],
+   ['head','rotation',p=>[0,-2*deg*sin(p),1.5*deg*sin(2*p)]],
+   ['thigh.L','rotation',p=>[26*deg*sin(p),0,0]],
+   ['thigh.R','rotation',p=>[-26*deg*sin(p),0,0]],
+   ['shin.L','rotation',p=>[-20*deg*(0.5+0.5*sin(p-0.9)),0,0]],
+   ['shin.R','rotation',p=>[-20*deg*(0.5+0.5*sin(p+PI-0.9)),0,0]],
+   ['foot.L','rotation',p=>[-0.35*26*deg*sin(p),0,0]],
+   ['foot.R','rotation',p=>[0.35*26*deg*sin(p),0,0]],
+   ['upper_arm.L','rotation',p=>[-20*deg*sin(p),0,0]],
+   ['upper_arm.R','rotation',p=>[20*deg*sin(p),0,0]],
+   ['forearm.L','rotation',p=>[16*deg+8*deg*sin(p+0.6),0,0]],
+   ['forearm.R','rotation',p=>[16*deg+8*deg*sin(p+PI+0.6),0,0]]]},
+  {name:'wave',T:1.6,channels:[
+   ['upper_arm.R','rotation',p=>[-0.12,0,1.45+0.06*sin(2*p)]],
+   ['forearm.R','rotation',p=>[0,0,1.22+0.34*sin(2*p)]],
+   ['hand.R','rotation',p=>[0,0,0.22*sin(2*p+0.7)]],
+   ['upper_arm.L','rotation',p=>[2*deg*sin(p),0,0]],
+   ['forearm.L','rotation',p=>[2*deg*sin(p+0.5),0,0]],
+   ['chest','rotation',p=>[0,2*deg*sin(p),1.5*deg]],
+   ['neck','rotation',p=>[1.5*deg*sin(p),0,0]],
+   ['head','rotation',p=>[1*deg*sin(p),-4*deg,4*deg+1*deg*sin(2*p)]]]},
+  {name:'talk',T:2.0,channels:[
+   ['chest','rotation',p=>[1.5*deg*sin(p),2*deg*sin(p),0]],
+   ['neck','rotation',p=>[-7*deg+6*deg*sin(p),2*deg*sin(p),0]],
+   ['head','rotation',p=>[3*deg*sin(2*p),4*deg*sin(p),1.5*deg*sin(p+1)]],
+   ['upper_arm.L','rotation',p=>[0.32+0.08*sin(p),0,-0.05]],
+   ['upper_arm.R','rotation',p=>[0.32+0.08*sin(p+PI),0,0.05]],
+   ['forearm.L','rotation',p=>[1.15+0.28*sin(p),0,0]],
+   ['forearm.R','rotation',p=>[1.15+0.28*sin(p+PI),0,0]],
+   ['hand.L','rotation',p=>[0.1*sin(2*p),0,0.12*sin(p)]],
+   ['hand.R','rotation',p=>[0.1*sin(2*p+1),0,0.12*sin(p+PI)]]]}
+ ];
+ d.animations=[];
+ for(const clip of clips){
+  const NS=24,times=new Float32Array(NS+1);
+  for(let k=0;k<=NS;k++)times[k]=k===NS?clip.T:clip.T*k/NS;
+  const inAcc=acc(times,1,{min:[0],max:[clip.T]}),samplers=[],channels=[];
+  for(const [label,path,fn] of clip.channels){
+   const node=bones[label];assert(Number.isInteger(node),`${name} anim bone ${label}`);
+   if(path==='rotation'){
+    const rq=restQ(node),out=new Float32Array((NS+1)*4);
+    for(let k=0;k<=NS;k++){
+     const e=fn(2*PI*k/NS),q=eulerQ(e[0],e[1],e[2]).multiply(rq);q.normalize();
+     let a=[q.x,q.y,q.z,q.w];
+     if(k>0){const p=out.subarray((k-1)*4,k*4);if(p[0]*a[0]+p[1]*a[1]+p[2]*a[2]+p[3]*a[3]<0)a=a.map(v=>-v)}
+     out.set(a,k*4);
+    }
+    samplers.push({input:inAcc,output:acc(out,4),interpolation:'LINEAR'});
+   }else{
+    const rest=d.nodes[node].translation||[0,0,0],out=new Float32Array((NS+1)*3);
+    for(let k=0;k<=NS;k++){const off=fn(2*PI*k/NS);out.set([rest[0]+off[0],rest[1]+off[1],rest[2]+off[2]],k*3)}
+    samplers.push({input:inAcc,output:acc(out,3),interpolation:'LINEAR'});
+   }
+   channels.push({sampler:samplers.length-1,target:{node,path}});
+  }
+  d.animations.push({name:clip.name,samplers,channels});
+ }
  d.buffers=[{byteLength:size}];
  for(const node of d.nodes)if(node.children?.length===0)delete node.children;
  const json=Buffer.from(JSON.stringify(d)),len=json.length+(-json.length&3);
@@ -226,9 +300,100 @@ function build([name,coat,sleeve,hair,skin,pants],i){
  assert(hi[1]>1.64&&hi[1]<1.76,`${name} height ${hi[1]}`);
  assert(Math.abs((lo[0]+hi[0])/2)<0.02,`${name} origin x ${lo[0]} ${hi[0]}`);
  assert(lo[2]<-0.1,'facing wrong way: toes must be on -Z');
- reports.push(`${name}\n  tinggi ${(hi[1]-lo[1]).toFixed(3)} m, origin y ${lo[1].toFixed(4)}, rentang x ${lo[0].toFixed(3)}..${hi[0].toFixed(3)}, ujung depan z ${lo[2].toFixed(3)}\n  tulang ${reqBones.length}/20, mesh ${reqMeshes.length}/15, vertex ${verts}, segitiga ${Math.round(tris)}\n  tekstur 1 PNG tertanam, material ${pj.materials.length}\n  ${bend.join('\n  ')}`);
+ // ---- Uji animasi tertanam: evaluasi tiap klip dari GLB final ----
+ const fb=out.subarray(20+out.readUInt32LE(12)+8);
+ const getA=idx=>{const a=pj.accessors[idx],bv=pj.bufferViews[a.bufferView],C=({5126:Float32Array,5123:Uint16Array,5125:Uint32Array,5121:Uint8Array})[a.componentType],nc=({SCALAR:1,VEC2:2,VEC3:3,VEC4:4,MAT4:16})[a.type],st=fb.byteOffset+(bv.byteOffset||0)+(a.byteOffset||0);return new C(fb.buffer.slice(st,st+a.count*nc*C.BYTES_PER_ELEMENT))};
+ const animNames=(pj.animations||[]).map(a=>a.name);
+ for(const nm of ['idle','walk','wave','talk'])assert(animNames.includes(nm),`${name} missing animation ${nm}`);
+ assert.equal(animNames.length,4,`${name} animation count ${animNames.length}`);
+ const Nn=pj.nodes.length,par=new Array(Nn).fill(-1);
+ pj.nodes.forEach((n,ix)=>(n.children||[]).forEach(c=>par[c]=ix));
+ const baseT=pj.nodes.map(n=>new V(...(n.translation||[0,0,0]))),baseQ=pj.nodes.map(n=>new T.Quaternion(...(n.rotation||[0,0,0,1]))),baseS=pj.nodes.map(n=>new V(...(n.scale||[1,1,1])));
+ const roots=pj.scenes[pj.scene||0].nodes;
+ const ib=getA(pj.skins[0].inverseBindMatrices),ribm=[];
+ for(let s=0;s<20;s++)ribm.push(new M().fromArray(ib.subarray(s*16,(s+1)*16)));
+ const jointNode=pj.skins[0].joints,slotOf={};jointNode.forEach((ni,slot)=>slotOf[ni]=slot);
+ function worldFrom(tracks,t){
+  const Tt=baseT.map(v=>v.clone()),Qq=baseQ.map(q=>q.clone()),Ss=baseS.map(v=>v.clone());
+  for(const tr of tracks){
+   const ts=tr.times,N=ts.length;let k=0;
+   if(t<=ts[0])k=0;else if(t>=ts[N-1])k=N-2;else while(k<N-2&&ts[k+1]<t)k++;
+   const a=Math.max(0,Math.min(1,(t-ts[k])/(ts[k+1]-ts[k])));
+   if(tr.path==='rotation'){
+    const qa=new T.Quaternion(tr.vals[k*4],tr.vals[k*4+1],tr.vals[k*4+2],tr.vals[k*4+3]);
+    const qb=new T.Quaternion(tr.vals[(k+1)*4],tr.vals[(k+1)*4+1],tr.vals[(k+1)*4+2],tr.vals[(k+1)*4+3]);
+    Qq[tr.node].copy(qa).slerp(qb,a);
+   }else{
+    Tt[tr.node].set(tr.vals[k*3]+(tr.vals[(k+1)*3]-tr.vals[k*3])*a,tr.vals[k*3+1]+(tr.vals[(k+1)*3+1]-tr.vals[k*3+1])*a,tr.vals[k*3+2]+(tr.vals[(k+1)*3+2]-tr.vals[k*3+2])*a);
+   }
+  }
+  const wm=new Array(Nn).fill(null);
+  const go=(ix,pm)=>{const lm=new M().compose(Tt[ix],Qq[ix],Ss[ix]),w=pm?new M().multiplyMatrices(pm,lm):lm;wm[ix]=w;(pj.nodes[ix].children||[]).forEach(c=>go(c,w))};
+  roots.forEach(r=>go(r,null));
+  return wm;
+ }
+ const pv={};
+ for(const n of pj.nodes){
+  if(n.mesh==null||n.skin==null)continue;const nm=pj.meshes[n.mesh].name;
+  if(['forearm.L','forearm.R','shin.L','shin.R'].includes(nm))pv[nm]=pj.meshes[n.mesh].primitives.map(p=>getA(p.attributes.POSITION));
+ }
+ const posOf=(wm,label)=>new V().setFromMatrixPosition(wm[bones[label]]);
+ const segDist=(p,a,b)=>{const ab=b.clone().sub(a),l=ab.lengthSq()?Math.max(0,Math.min(1,p.clone().sub(a).dot(ab)/ab.lengthSq())):0;return p.distanceTo(a.clone().addScaledVector(ab,l))};
+ const penAt=(part,slot,parB,chB,rad,excl,wm,skinM)=>{
+  const a=posOf(wm,parB),b=posOf(wm,chB);let cnt=0,md=0;
+  for(const arr of pv[part])for(let k=0;k<arr.length;k+=3){const v=new V(arr[k],arr[k+1],arr[k+2]).applyMatrix4(skinM[slot]);if(v.distanceTo(b)<excl)continue;const d=segDist(v,a,b);if(d<rad){cnt++;md=Math.max(md,rad-d)}}
+  return [cnt,md];
+ };
+ const radArm=.079*scale,radLeg=.081*scale,exArm=.075*scale,exLeg=.077*scale;
+ let loopErr=0,stretch=0,drift=0,animNan=0,animFrames=0,penArm=[0,0],penLeg=[0,0];
+ const clipInfo=[];
+ for(const anim of pj.animations){
+  const tracks=[];
+  for(const ch of anim.channels){
+   const sm=anim.samplers[ch.sampler];assert.equal(sm.interpolation||'LINEAR','LINEAR');
+   const times=getA(sm.input),vals=getA(sm.output),path=ch.target.path,node=ch.target.node;
+   assert(times[0]===0,`${name} ${anim.name} time not 0`);
+   const n=times.length;
+   if(path==='rotation'){const q0=[vals[0],vals[1],vals[2],vals[3]],q1=[vals[(n-1)*4],vals[(n-1)*4+1],vals[(n-1)*4+2],vals[(n-1)*4+3]];const dot=Math.abs(q0[0]*q1[0]+q0[1]*q1[1]+q0[2]*q1[2]+q0[3]*q1[3]);loopErr=Math.max(loopErr,Math.abs(1-dot))}
+   else{for(let k=0;k<3;k++)loopErr=Math.max(loopErr,Math.abs(vals[k]-vals[(n-1)*3+k]))}
+   tracks.push({node,path,times,vals});
+  }
+  const dur=Math.max(...tracks.map(t=>t.times[t.times.length-1]));
+  for(let fi=0;fi<=8;fi++){
+   animFrames++;
+   const t=dur*fi/8,wm=worldFrom(tracks,t),skinM=[];
+   for(let s=0;s<20;s++){
+    const smat=new M().multiplyMatrices(wm[jointNode[s]],ribm[s]),e=smat.elements;skinM.push(smat);
+    for(const v of e)if(!Number.isFinite(v))animNan++;
+    const lx=Math.hypot(e[0],e[1],e[2]),ly=Math.hypot(e[4],e[5],e[6]),lz=Math.hypot(e[8],e[9],e[10]);
+    stretch=Math.max(stretch,Math.abs(lx-1),Math.abs(ly-1),Math.abs(lz-1),Math.abs(e[0]*e[4]+e[1]*e[5]+e[2]*e[6]),Math.abs(e[0]*e[8]+e[1]*e[9]+e[2]*e[10]),Math.abs(e[4]*e[8]+e[5]*e[9]+e[6]*e[10]));
+   }
+   for(const [lab,pl] of [['hips','root'],['spine','hips'],['chest','spine'],['neck','chest'],['head','neck'],['shoulder.L','chest'],['upper_arm.L','shoulder.L'],['forearm.L','upper_arm.L'],['hand.L','forearm.L'],['shoulder.R','chest'],['upper_arm.R','shoulder.R'],['forearm.R','upper_arm.R'],['hand.R','forearm.R'],['thigh.L','hips'],['shin.L','thigh.L'],['foot.L','shin.L'],['thigh.R','hips'],['shin.R','thigh.R'],['foot.R','shin.R']]){
+    const rd=posOf(world,lab).distanceTo(posOf(world,pl)),ad=posOf(wm,lab).distanceTo(posOf(wm,pl));
+    drift=Math.max(drift,Math.abs(ad-rd));
+   }
+   for(const s of ['.L','.R']){
+    const [ca,da]=penAt('forearm'+s,slotOf[bones['forearm'+s]],'upper_arm'+s,'forearm'+s,radArm,exArm,wm,skinM);
+    const [cl,dl]=penAt('shin'+s,slotOf[bones['shin'+s]],'thigh'+s,'shin'+s,radLeg,exLeg,wm,skinM);
+    penArm[0]+=ca;penArm[1]=Math.max(penArm[1],da);penLeg[0]+=cl;penLeg[1]=Math.max(penLeg[1],dl);
+   }
+  }
+  clipInfo.push(`${anim.name} ${dur.toFixed(2)}s/${anim.channels.length}ch`);
+ }
+ assert(loopErr<1e-3,`${name} loop mismatch ${loopErr}`);
+ assert(animNan===0&&stretch<1e-4&&drift<1e-4,`${name} anim fail nan=${animNan} stretch=${stretch} drift=${drift}`);
+ const ext={arm:[0,0],leg:[0,0]};
+ for(const s of ['.L','.R'])for(const [lbl,pl,rad,excl] of [['forearm','upper_arm',radArm,exArm],['shin','thigh',radLeg,exLeg]]){
+  const jnode=bones[lbl+s],pm=world[jnode],delta=pm.clone().multiply(new T.Matrix4().makeRotationX((lbl==='shin'?-1:1)*145*deg)).multiply(pm.clone().invert());
+  const p0=new V().setFromMatrixPosition(world[bones[pl+s]]),p1=new V().setFromMatrixPosition(pm),key=lbl==='forearm'?'arm':'leg';
+  for(const arr of pv[lbl+s])for(let k=0;k<arr.length;k+=3){
+   const v=new V(arr[k],arr[k+1],arr[k+2]).applyMatrix4(delta);
+   if(v.distanceTo(p1)<excl)continue;const d=segDist(v,p0,p1);if(d<rad){ext[key][0]++;ext[key][1]=Math.max(ext[key][1],rad-d)}
+  }
+ }
+ reports.push(`${name}\n  tinggi ${(hi[1]-lo[1]).toFixed(3)} m, origin y ${lo[1].toFixed(4)}, rentang x ${lo[0].toFixed(3)}..${hi[0].toFixed(3)}, ujung depan z ${lo[2].toFixed(3)}\n  tulang ${reqBones.length}/20, mesh ${reqMeshes.length}/15, vertex ${verts}, segitiga ${Math.round(tris)}\n  tekstur 1 PNG tertanam, material ${pj.materials.length}\n  ${bend.join('\n  ')}\n  animasi 4: ${clipInfo.join(', ')}\n  uji ${animFrames} pose/klip-set (9 frame x 4 klip): loop selisih ${loopErr.toExponential(1)}, regangan ${stretch.toExponential(1)}, simpangan sendi ${drift.toExponential(1)} m, NaN ${animNan}\n  tembus saat klip (kapsul): siku ${(penArm[1]*1000).toFixed(1)} mm/${penArm[0]} titik, lutut ${(penLeg[1]*1000).toFixed(1)} mm/${penLeg[0]} titik\n  tembus tekukan statis 145°: siku ${(ext.arm[1]*1000).toFixed(1)} mm/${ext.arm[0]} titik, lutut ${(ext.leg[1]*1000).toFixed(1)} mm/${ext.leg[0]} titik\n  batas uji: 9 frame per klip, interpolasi LINEAR/slerp; deteksi tembus memakai kapsul radius siku ${(radArm*1000).toFixed(0)} mm/lutut ${(radLeg*1000).toFixed(0)} mm dan tidak mencakup kontak tangan-badan, pakaian, atau lantai`);
  console.log(name,'OK',hi[1].toFixed(3));
 }
 profiles.forEach(build);
 fs.mkdirSync('dist/assets',{recursive:true});
-fs.writeFileSync('dist/LAPORAN-UJI.txt','LAPORAN UJI — ENAM KARAKTER 3D\n\n'+reports.join('\n\n')+'\n');
+fs.writeFileSync('dist/LAPORAN-UJI.txt','LAPORAN UJI — ENAM KARAKTER 3D / 24 KLIP ANIMASI\n\nTotal klip: 6 karakter x 4 animasi = 24.\n\n'+reports.join('\n\n')+'\n');
