@@ -429,22 +429,22 @@ function build([name,coat,sleeve,hair,skin,pants],i){
  for(const node of src.nodes){
   if(node.mesh==null||!(node.name==='Head'||node.name.startsWith('Head ')))continue;
   const q=src.meshes[node.mesh].primitives[0],isFace=q.attributes.TEXCOORD_0!=null;
-  if(!isFace&&i)continue;
+  if(false&&i&&!isFace)continue;
   const g=new T.BufferGeometry();
   for(const [key,idx] of Object.entries(q.attributes))g.setAttribute(({POSITION:'position',NORMAL:'normal',TEXCOORD_0:'uv'})[key],new T.BufferAttribute(read(idx),key==='TEXCOORD_0'?2:3));
   g.setIndex(new T.BufferAttribute(read(q.indices),1));
   g.applyMatrix4(new M().compose(new V(...node.translation),new T.Quaternion(...node.rotation),new V(...node.scale))).rotateY(Math.PI).translate(0,.09,0);
-  part(isFace?'head':'hair','head',g,isFace?'face':src.materials[q.material].name,true);
+  part(isFace?'head':'hair','head',g,isFace?'face':(i?hair:src.materials[q.material].name),true);
   if(isFace)headFound=true;
  }
  assert(headFound,name+' head mesh missing');
  const H=.09;
  const lock=(...a)=>oval('hair','head',hair,...a);
- if(i===1){lock(0,H+.125,0,.17,.075,.165);for(let t=0;t<16;t++)lock(.132*Math.cos(t*2.4),H+.13+.02*Math.sin(t*3.1),.125*Math.sin(t*2.4),.06,.062,.06)}
- if(i===2){block('hair','head',hair,0,H+.16,0,.365,.072,.35,.03);block('hair','head',hair,0,H+.105,.02,.35,.09,.33,.03);for(const k of [-1,1])block('hair','head',hair,k*.176,H+.06,.02,.05,.15,.20,.02)}
- if(i===3){lock(0,H+.115,.03,.175,.095,.17);for(const k of [-1,1])block('hair','head',hair,k*.166,H-.005,.02,.075,.22,.19,.03);block('hair','head',hair,0,H+.135,-.145,.31,.075,.075,.025);for(const k of [-1,1])block('hair','head',hair,k*.115,H+.08,-.15,.105,.13,.06,.02)}
- if(i===4){lock(0,H+.12,0,.168,.085,.16);lock(0,H+.205,.055,.078,.078,.078);for(const k of [-1,1])lock(k*.16,H+.02,.02,.045,.10,.06)}
- if(i===5){lock(0,H+.12,0,.175,.085,.168);lock(.075,H+.1,.17,.085,.095,.085);lock(.155,H+.02,-.01,.075,.12,.07);lock(.175,H-.11,-.13,.065,.14,.06);lock(.17,H-.24,-.14,.055,.13,.05);lock(.15,H-.36,-.14,.042,.085,.04)}
+ if(false&&i===1){lock(0,H+.125,0,.17,.075,.165);for(let t=0;t<16;t++)lock(.132*Math.cos(t*2.4),H+.13+.02*Math.sin(t*3.1),.125*Math.sin(t*2.4),.06,.062,.06)}
+ if(false&&i===2){block('hair','head',hair,0,H+.16,0,.365,.072,.35,.03);block('hair','head',hair,0,H+.105,.02,.35,.09,.33,.03);for(const k of [-1,1])block('hair','head',hair,k*.176,H+.06,.02,.05,.15,.20,.02)}
+ if(false&&i===3){lock(0,H+.115,.03,.175,.095,.17);for(const k of [-1,1])block('hair','head',hair,k*.166,H-.005,.02,.075,.22,.19,.03);block('hair','head',hair,0,H+.135,-.145,.31,.075,.075,.025);for(const k of [-1,1])block('hair','head',hair,k*.115,H+.08,-.15,.105,.13,.06,.02)}
+ if(false&&i===4){lock(0,H+.12,0,.168,.085,.16);lock(0,H+.205,.055,.078,.078,.078);for(const k of [-1,1])lock(k*.16,H+.02,.02,.045,.10,.06)}
+ if(false&&i===5){lock(0,H+.12,0,.175,.085,.168);lock(.075,H+.1,.17,.085,.095,.085);lock(.155,H+.02,-.01,.075,.12,.07);lock(.175,H-.11,-.13,.065,.14,.06);lock(.17,H-.24,-.14,.055,.13,.05);lock(.15,H-.36,-.14,.042,.085,.04)}
  const white=0xfff5dd,gold=0xffbc49,black=0x191c28;
  const shirt=(c,...a)=>block('torso','chest',c,...a);
  shirt(coat,0,-.02,0,.46,.48,.255,.046);
@@ -460,13 +460,13 @@ function build([name,coat,sleeve,hair,skin,pants],i){
   if(i===5)shirt(black,k*.134,.08,-.13,.165,.038,.018,.008,k*.2);
   const limb=(l,...a)=>block(l+s,l+s,...a);
   const tint=(c,f)=>{const r=(c>>16)&255,g=(c>>8)&255,b=c&255;return (Math.min(255,Math.round(r*f))<<16)|(Math.min(255,Math.round(g*f))<<8)|Math.min(255,Math.round(b*f))};
-  limb('upper_arm',sleeve,0,-.12,0,.21,.255,.21,.028);
-  limb('forearm',sleeve,0,-.0925,0,.205,.205,.205,.027);
+  limb('upper_arm',sleeve,0,-.13,0,.21,.30,.21,.028);
+  limb('forearm',sleeve,0,-.085,0,.205,.25,.205,.027);
   limb('forearm',tint(sleeve,.84),0,.004,-.105,.155,.014,.012,.005);
   limb('forearm',coat,0,-.175,0,.208,.042,.208,.018);
-  limb('hand',skin,0,-.055,0,.195,.13,.195,.028);
-  limb('thigh',pants,0,-.125,0,.223,.26,.235,.03);
-  limb('shin',pants,0,-.1125,0,.22,.245,.23,.029);
+  limb('hand',skin,0,-.05,0,.195,.15,.195,.028);
+  limb('thigh',pants,0,-.13,0,.223,.305,.235,.03);
+  limb('shin',pants,0,-.105,0,.22,.28,.23,.029);
   limb('shin',tint(pants,1.5),0,.004,-.117,.155,.014,.012,.005);
   block('shoe'+s,'foot'+s,white,0,-.04,-.032,.221,.12,.272,.032);
   block('shoe'+s,'foot'+s,black,0,-.085,-.032,.221,.03,.272,.012);
