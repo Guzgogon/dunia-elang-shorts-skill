@@ -1,0 +1,29 @@
+name: Ekspresi marah
+
+on: push
+
+permissions:
+  contents: write
+
+jobs:
+  marah:
+    if: github.ref_name == 'marah-enam'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: marah-enam
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Bangun tekstur wajah marah
+        run: node scripts/rig.mjs
+      - name: Show report
+        run: cat dist/LAPORAN-UJI.txt
+      - name: Store outputs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dist
+          git commit -m "Tambahkan tekstur wajah marah tiap karakter" || echo "nothing to commit"
+          git push origin HEAD:marah-enam
