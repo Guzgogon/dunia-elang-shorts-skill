@@ -1,0 +1,2 @@
+poster-enam-karakter.png 2000x3000 675 KB
+karakter px: 608108, 684523, 683901, 825418, 778341, 698759
