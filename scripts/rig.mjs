@@ -504,7 +504,7 @@ function faceTexture(i,skin){
  return Buffer.concat([Buffer.from('89504e470d0a1a0a','hex'),chunk('IHDR',Buffer.concat([word(W,true),word(H,true),Buffer.from([8,2,0,0,0])])),chunk('IDAT',deflateSync(p)),chunk('IEND',Buffer.alloc(0))]);
 }
 
-function faceTexture2(i,skin,alt=false){
+function faceTexture2(i,skin,alt=false,sad=false){
  const W=1024,H=512,p=Buffer.alloc((W*3+1)*H),S=[(skin>>16)&255,(skin>>8)&255,skin&255];
  const iris=[[109,163,215],[146,96,58],[139,170,184],[116,74,58],[140,117,66],[108,78,55]][i];
  const brow=[[35,21,31],[32,20,18],[120,88,48],[36,24,34],[86,52,30],[48,31,42]][i];
@@ -522,13 +522,19 @@ function faceTexture2(i,skin,alt=false){
     const u=Math.abs(x)-53,v=y+3;
     const b=u+2;
     if(Math.abs(b)<43){
-     const t=(b+48)/96,mid=58+(alt?2:0)+.087*b-b*b*.003;
+     const t=(b+48)/96,mid=sad?54-.16*b-.003*b*b:58+(alt?2:0)+.087*b-b*b*.003;
      const th=(i===3?9:10)*(1-.63*t*t)*clamp((43-Math.abs(b))*.55);
      if(Math.abs(y-mid)<th)c=brow;
     }
     if(alt&&((x-70)/26)**2+((y+34)/15)**2<1)c=mix(c,[255,165,155],.35);
     if(alt&&((x+70)/26)**2+((y+34)/15)**2<1)c=mix(c,[255,165,155],.35);
-    if(alt){
+    if(sad&&((x-58)/26)**2+((y+28)/9)**2<1)c=mix(c,[122,118,150],.22);
+    if(sad&&((x+58)/26)**2+((y+28)/9)**2<1)c=mix(c,[122,118,150],.22);
+    if(sad){
+     const yy=mouthY-2-.012*x*x;
+     if(i>=3&&Math.abs(x)<mouthW+2&&Math.abs(y-yy)<[0,0,0,8,7,9][i])c=lipCol;
+     if(Math.abs(x)<mouthW&&Math.abs(y-yy)<(i>=3?3.4:2.9))c=i>=3?[112,50,60]:[44,19,25];
+    }else if(alt){
      const yy=mouthY+4+.012*x*x;
      if(i>=3&&Math.abs(x)<mouthW+3&&Math.abs(y-yy)<[0,0,0,8.5,7.5,9.5][i])c=lipCol;
      if(Math.abs(x)<mouthW&&Math.abs(y-yy)<(i>=3?3.6:3.0))c=i>=3?[112,50,60]:[44,19,25];
@@ -538,7 +544,7 @@ function faceTexture2(i,skin,alt=false){
      if(Math.abs(x)<mouthW&&Math.abs(y-mouthY+.002*x*x)<(i>=3?3.4:2.8))c=i>=3?[112,50,60]:[44,19,25];
      if(i===5&&Math.abs(x)<mouthW*.75&&Math.abs(y-mouthY+1)<3.6)c=[250,244,238];
     }
-    const lid=(27-.055*u-.006*u*u)*lidK,base=(-31+.006*u*u)*lidK;
+    const lid=(27-.055*u-.006*u*u)*lidK*(sad?.78:1),base=(-31+.006*u*u)*lidK+(sad?5:0);
     if(Math.abs(u)<42&&v<lid+6&&v>lid-5+Math.max(0,Math.abs(u)-36)*.68)c=[24,16,27];
     if(v<lid&&v>base&&Math.abs(u)<36+v*.14-.008*v*v){
      const tt=clamp((-v+9)/42);
@@ -833,6 +839,16 @@ function build([name,coat,sleeve,hair,skin,pants],i){
  assert(altDiff>500,`${name} wajah-alt tidak berbeda ${altDiff}`);
  fs.writeFileSync(`${dir}/wajah-alt.png`,altPng);
  const altInfo=`  wajah-alt.png 1024x512, ${(altPng.length/1024).toFixed(0)} KB | ${altDiff} piksel berbeda dari wajah normal (senyum + pipi merona) | tekstur tertanam GLB tidak diubah`;
+ const sadPng=faceTexture2(i,skin,false,true),sadDec=decodePng(sadPng);
+ assert(sadDec.w===1024&&sadDec.h===512&&sadDec.bpp===3,`${name} wajah-sedih size`);
+ let sadDiff=0,sadVsAlt=0;
+ for(let k=0;k<sadDec.data.length;k+=3){
+  if(sadDec.data[k]!==normDec.data[k]||sadDec.data[k+1]!==normDec.data[k+1]||sadDec.data[k+2]!==normDec.data[k+2])sadDiff++;
+  if(sadDec.data[k]!==altDec.data[k]||sadDec.data[k+1]!==altDec.data[k+1]||sadDec.data[k+2]!==altDec.data[k+2])sadVsAlt++;
+ }
+ assert(sadDiff>500&&sadVsAlt>500,`${name} wajah-sedih tidak berbeda ${sadDiff}/${sadVsAlt}`);
+ fs.writeFileSync(`${dir}/wajah-sedih.png`,sadPng);
+ const sadInfo=`  wajah-sedih.png 1024x512, ${(sadPng.length/1024).toFixed(0)} KB | ${sadDiff} piksel berbeda dari wajah normal (alis turun, mata sayu, mulut melengkung ke bawah) | tekstur tertanam GLB tidak diubah`;
  const pj=JSON.parse(out.toString('utf8',20,20+out.readUInt32LE(12)));
  const reqBones='root hips spine chest neck head shoulder.L shoulder.R upper_arm.L upper_arm.R forearm.L forearm.R hand.L hand.R thigh.L thigh.R shin.L shin.R foot.L foot.R'.split(' ');
  const gotBones=pj.nodes.map(n=>n.name);
@@ -944,7 +960,7 @@ function build([name,coat,sleeve,hair,skin,pants],i){
   }
  }
  const imgLines=renderAssets(name,pj,fb,dir,[name,coat,sleeve,hair,skin,pants]);
- reports.push(`${name}\n  tinggi ${(hi[1]-lo[1]).toFixed(3)} m, origin y ${lo[1].toFixed(4)}, rentang x ${lo[0].toFixed(3)}..${hi[0].toFixed(3)}, ujung depan z ${lo[2].toFixed(3)}\n  tulang ${reqBones.length}/20, mesh ${reqMeshes.length}/15, vertex ${verts}, segitiga ${Math.round(tris)}\n  tekstur 1 PNG tertanam, material ${pj.materials.length}\n${altInfo}\n  ${bend.join('\n  ')}\n  animasi ${pj.animations.length}: ${clipInfo.join(', ')}\n  uji ${animFrames} pose (9 frame x ${pj.animations.length} klip): loop selisih ${loopErr.toExponential(1)}, regangan ${stretch.toExponential(1)}, simpangan sendi ${drift.toExponential(1)} m, NaN ${animNan}\n  tembus saat klip (kapsul): siku ${(penArm[1]*1000).toFixed(1)} mm/${penArm[0]} titik, lutut ${(penLeg[1]*1000).toFixed(1)} mm/${penLeg[0]} titik\n  tembus tekukan statis 145°: siku ${(ext.arm[1]*1000).toFixed(1)} mm/${ext.arm[0]} titik, lutut ${(ext.leg[1]*1000).toFixed(1)} mm/${ext.leg[0]} titik\n  batas uji: 9 frame per klip, interpolasi LINEAR/slerp; deteksi tembus memakai kapsul radius siku ${(radArm*1000).toFixed(0)} mm/lutut ${(radLeg*1000).toFixed(0)} mm dan tidak mencakup kontak tangan-badan, pakaian, atau lantai\n  gambar referensi (dirender dari GLB final):\n${imgLines.join('\n')}`);
+ reports.push(`${name}\n  tinggi ${(hi[1]-lo[1]).toFixed(3)} m, origin y ${lo[1].toFixed(4)}, rentang x ${lo[0].toFixed(3)}..${hi[0].toFixed(3)}, ujung depan z ${lo[2].toFixed(3)}\n  tulang ${reqBones.length}/20, mesh ${reqMeshes.length}/15, vertex ${verts}, segitiga ${Math.round(tris)}\n  tekstur 1 PNG tertanam, material ${pj.materials.length}\n${altInfo}\n${sadInfo}\n  ${bend.join('\n  ')}\n  animasi ${pj.animations.length}: ${clipInfo.join(', ')}\n  uji ${animFrames} pose (9 frame x ${pj.animations.length} klip): loop selisih ${loopErr.toExponential(1)}, regangan ${stretch.toExponential(1)}, simpangan sendi ${drift.toExponential(1)} m, NaN ${animNan}\n  tembus saat klip (kapsul): siku ${(penArm[1]*1000).toFixed(1)} mm/${penArm[0]} titik, lutut ${(penLeg[1]*1000).toFixed(1)} mm/${penLeg[0]} titik\n  tembus tekukan statis 145°: siku ${(ext.arm[1]*1000).toFixed(1)} mm/${ext.arm[0]} titik, lutut ${(ext.leg[1]*1000).toFixed(1)} mm/${ext.leg[0]} titik\n  batas uji: 9 frame per klip, interpolasi LINEAR/slerp; deteksi tembus memakai kapsul radius siku ${(radArm*1000).toFixed(0)} mm/lutut ${(radLeg*1000).toFixed(0)} mm dan tidak mencakup kontak tangan-badan, pakaian, atau lantai\n  gambar referensi (dirender dari GLB final):\n${imgLines.join('\n')}`);
  console.log(name,'OK',hi[1].toFixed(3));
 }
 profiles.forEach(build);
