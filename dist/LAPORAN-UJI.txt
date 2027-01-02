@@ -8,6 +8,7 @@ Raka
   tekstur 1 PNG tertanam, material 18
   wajah-alt.png 1024x512, 8 KB | 4548 piksel berbeda dari wajah normal (senyum + pipi merona) | tekstur tertanam GLB tidak diubah
   wajah-sedih.png 1024x512, 8 KB | 10082 piksel berbeda dari wajah normal (alis turun, mata sayu, mulut melengkung ke bawah) | tekstur tertanam GLB tidak diubah
+  wajah-marah.png 1024x512, 8 KB | 10286 piksel berbeda dari wajah normal (alis menukik tajam, mata menyipit, mulut melengkung ke bawah) | tekstur tertanam GLB tidak diubah
   forearm .L 145°: 9720 vertex, regangan 2.2e-16, NaN 0
   shin .L 145°: 9720 vertex, regangan 1.1e-16, NaN 0
   forearm .R 145°: 9720 vertex, regangan 2.2e-16, NaN 0
@@ -30,6 +31,7 @@ Dimas
   tekstur 1 PNG tertanam, material 12
   wajah-alt.png 1024x512, 8 KB | 4604 piksel berbeda dari wajah normal (senyum + pipi merona) | tekstur tertanam GLB tidak diubah
   wajah-sedih.png 1024x512, 8 KB | 10106 piksel berbeda dari wajah normal (alis turun, mata sayu, mulut melengkung ke bawah) | tekstur tertanam GLB tidak diubah
+  wajah-marah.png 1024x512, 8 KB | 10304 piksel berbeda dari wajah normal (alis menukik tajam, mata menyipit, mulut melengkung ke bawah) | tekstur tertanam GLB tidak diubah
   forearm .L 145°: 9720 vertex, regangan 2.2e-16, NaN 0
   shin .L 145°: 9720 vertex, regangan 1.1e-16, NaN 0
   forearm .R 145°: 9720 vertex, regangan 2.2e-16, NaN 0
@@ -52,6 +54,7 @@ Bayu
   tekstur 1 PNG tertanam, material 12
   wajah-alt.png 1024x512, 9 KB | 4710 piksel berbeda dari wajah normal (senyum + pipi merona) | tekstur tertanam GLB tidak diubah
   wajah-sedih.png 1024x512, 8 KB | 8930 piksel berbeda dari wajah normal (alis turun, mata sayu, mulut melengkung ke bawah) | tekstur tertanam GLB tidak diubah
+  wajah-marah.png 1024x512, 8 KB | 8524 piksel berbeda dari wajah normal (alis menukik tajam, mata menyipit, mulut melengkung ke bawah) | tekstur tertanam GLB tidak diubah
   forearm .L 145°: 9720 vertex, regangan 2.2e-16, NaN 0
   shin .L 145°: 9720 vertex, regangan 1.1e-16, NaN 0
   forearm .R 145°: 9720 vertex, regangan 2.2e-16, NaN 0
@@ -74,6 +77,7 @@ Nara
   tekstur 1 PNG tertanam, material 13
   wajah-alt.png 1024x512, 9 KB | 4916 piksel berbeda dari wajah normal (senyum + pipi merona) | tekstur tertanam GLB tidak diubah
   wajah-sedih.png 1024x512, 8 KB | 10292 piksel berbeda dari wajah normal (alis turun, mata sayu, mulut melengkung ke bawah) | tekstur tertanam GLB tidak diubah
+  wajah-marah.png 1024x512, 8 KB | 10668 piksel berbeda dari wajah normal (alis menukik tajam, mata menyipit, mulut melengkung ke bawah) | tekstur tertanam GLB tidak diubah
   forearm .L 145°: 9720 vertex, regangan 3.3e-16, NaN 0
   shin .L 145°: 9720 vertex, regangan 1.7e-16, NaN 0
   forearm .R 145°: 9720 vertex, regangan 3.3e-16, NaN 0
@@ -96,6 +100,7 @@ Sari
   tekstur 1 PNG tertanam, material 14
   wajah-alt.png 1024x512, 8 KB | 5313 piksel berbeda dari wajah normal (senyum + pipi merona) | tekstur tertanam GLB tidak diubah
   wajah-sedih.png 1024x512, 8 KB | 10720 piksel berbeda dari wajah normal (alis turun, mata sayu, mulut melengkung ke bawah) | tekstur tertanam GLB tidak diubah
+  wajah-marah.png 1024x512, 8 KB | 10828 piksel berbeda dari wajah normal (alis menukik tajam, mata menyipit, mulut melengkung ke bawah) | tekstur tertanam GLB tidak diubah
   forearm .L 145°: 9720 vertex, regangan 3.3e-16, NaN 0
   shin .L 145°: 9720 vertex, regangan 1.1e-16, NaN 0
   forearm .R 145°: 9720 vertex, regangan 3.3e-16, NaN 0
@@ -118,6 +123,7 @@ Mira
   tekstur 1 PNG tertanam, material 13
   wajah-alt.png 1024x512, 8 KB | 5568 piksel berbeda dari wajah normal (senyum + pipi merona) | tekstur tertanam GLB tidak diubah
   wajah-sedih.png 1024x512, 8 KB | 11050 piksel berbeda dari wajah normal (alis turun, mata sayu, mulut melengkung ke bawah) | tekstur tertanam GLB tidak diubah
+  wajah-marah.png 1024x512, 8 KB | 11336 piksel berbeda dari wajah normal (alis menukik tajam, mata menyipit, mulut melengkung ke bawah) | tekstur tertanam GLB tidak diubah
   forearm .L 145°: 9720 vertex, regangan 3.3e-16, NaN 0
   shin .L 145°: 9720 vertex, regangan 1.7e-16, NaN 0
   forearm .R 145°: 9720 vertex, regangan 3.3e-16, NaN 0
