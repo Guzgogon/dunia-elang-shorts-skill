@@ -801,7 +801,26 @@ function build([name,coat,sleeve,hair,skin,pants],i){
    ['forearm.L','rotation',p=>[94*deg+1.5*deg*sin(p),0,0]],
    ['forearm.R','rotation',p=>[94*deg+1.5*deg*sin(p),0,0]],
    ['hand.L','rotation',p=>[0,0,0]],
-   ['hand.R','rotation',p=>[0,0,0]]]}
+   ['hand.R','rotation',p=>[0,0,0]]]},
+  {name:'dance',T:1.6,channels:[
+   ['hips','rotation',p=>[0,6*deg*sin(p),3.5*deg*sin(p)]],
+   ['hips','translation',p=>[0,-0.014*scale*(0.5-0.5*cos(4*p)),0]],
+   ['spine','rotation',p=>[1.5*deg*sin(2*p),-2.5*deg*sin(p),-2.5*deg*sin(p)]],
+   ['chest','rotation',p=>[2*deg*sin(2*p),5*deg*sin(p),2.5*deg*sin(p)]],
+   ['neck','rotation',p=>[1*deg*sin(2*p+0.5),-1*deg*sin(p),-1*deg*sin(p)]],
+   ['head','rotation',p=>[2*deg*sin(2*p+0.8),-4*deg*sin(p),2.5*deg*sin(p+0.6)]],
+   ['thigh.L','rotation',p=>[8*deg*(0.5-0.5*cos(4*p)),0,0]],
+   ['thigh.R','rotation',p=>[8*deg*(0.5-0.5*cos(4*p)),0,0]],
+   ['shin.L','rotation',p=>[-16*deg*(0.5-0.5*cos(4*p)),0,0]],
+   ['shin.R','rotation',p=>[-16*deg*(0.5-0.5*cos(4*p)),0,0]],
+   ['foot.L','rotation',p=>[8*deg*(0.5-0.5*cos(4*p)),0,0]],
+   ['foot.R','rotation',p=>[8*deg*(0.5-0.5*cos(4*p)),0,0]],
+   ['upper_arm.L','rotation',p=>{const u=0.5+0.5*sin(2*p);return [0.2+1.0*u,0,-0.12-0.22*u]}],
+   ['upper_arm.R','rotation',p=>{const u=0.5-0.5*sin(2*p);return [0.2+1.0*u,0,0.12+0.22*u]}],
+   ['forearm.L','rotation',p=>{const u=0.5+0.5*sin(2*p);return [0.35+0.75*u,0,0]}],
+   ['forearm.R','rotation',p=>{const u=0.5-0.5*sin(2*p);return [0.35+0.75*u,0,0]}],
+   ['hand.L','rotation',p=>[0.12*sin(2*p),0,0]],
+   ['hand.R','rotation',p=>[-0.12*sin(2*p),0,0]]]}
  ];
  d.animations=[];
  for(const clip of clips){
@@ -872,8 +891,8 @@ function build([name,coat,sleeve,hair,skin,pants],i){
  const fb=out.subarray(20+out.readUInt32LE(12)+8);
  const getA=idx=>{const a=pj.accessors[idx],bv=pj.bufferViews[a.bufferView],C=({5126:Float32Array,5123:Uint16Array,5125:Uint32Array,5121:Uint8Array})[a.componentType],nc=({SCALAR:1,VEC2:2,VEC3:3,VEC4:4,MAT4:16})[a.type],st=fb.byteOffset+(bv.byteOffset||0)+(a.byteOffset||0);return new C(fb.buffer.slice(st,st+a.count*nc*C.BYTES_PER_ELEMENT))};
  const animNames=(pj.animations||[]).map(a=>a.name);
- for(const nm of ['idle','walk','wave','talk','run','jump','sit'])assert(animNames.includes(nm),`${name} missing animation ${nm}`);
- assert.equal(animNames.length,7,`${name} animation count ${animNames.length}`);
+ for(const nm of ['idle','walk','wave','talk','run','jump','sit','dance'])assert(animNames.includes(nm),`${name} missing animation ${nm}`);
+ assert.equal(animNames.length,8,`${name} animation count ${animNames.length}`);
  const Nn=pj.nodes.length,par=new Array(Nn).fill(-1);
  pj.nodes.forEach((n,ix)=>(n.children||[]).forEach(c=>par[c]=ix));
  const baseT=pj.nodes.map(n=>new V(...(n.translation||[0,0,0]))),baseQ=pj.nodes.map(n=>new T.Quaternion(...(n.rotation||[0,0,0,1]))),baseS=pj.nodes.map(n=>new V(...(n.scale||[1,1,1])));
@@ -965,4 +984,4 @@ function build([name,coat,sleeve,hair,skin,pants],i){
 }
 profiles.forEach(build);
 fs.mkdirSync('dist/assets',{recursive:true});
-fs.writeFileSync('dist/LAPORAN-UJI.txt','LAPORAN UJI — ENAM KARAKTER 3D / 42 KLIP / 18 GAMBAR\n\nTotal klip: 6 karakter x 7 animasi = 42. Total gambar: 6 karakter x 3 = 18.\n\n'+reports.join('\n\n')+'\n');
+fs.writeFileSync('dist/LAPORAN-UJI.txt','LAPORAN UJI — ENAM KARAKTER 3D / 48 KLIP / 18 GAMBAR\n\nTotal klip: 6 karakter x 8 animasi = 48. Total gambar: 6 karakter x 3 = 18.\n\n'+reports.join('\n\n')+'\n');

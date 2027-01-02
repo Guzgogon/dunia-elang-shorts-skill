@@ -1,0 +1,29 @@
+name: Animasi dance
+
+on: push
+
+permissions:
+  contents: write
+
+jobs:
+  dance:
+    if: github.ref_name == 'dance-enam'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dance-enam
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Bangun ulang GLB dengan animasi dance
+        run: node scripts/rig.mjs
+      - name: Show report
+        run: cat dist/LAPORAN-UJI.txt
+      - name: Store outputs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dist
+          git commit -m "Tambahkan animasi dance ke keenam GLB" || echo "nothing to commit"
+          git push origin HEAD:dance-enam
