@@ -7,6 +7,7 @@ Raka
   tulang 20/20, mesh 15/15, vertex 73058, segitiga 134096
   tekstur 1 PNG tertanam, material 18
   wajah-alt.png 1024x512, 8 KB | 4548 piksel berbeda dari wajah normal (senyum + pipi merona) | tekstur tertanam GLB tidak diubah
+  wajah-sedih.png 1024x512, 8 KB | 10082 piksel berbeda dari wajah normal (alis turun, mata sayu, mulut melengkung ke bawah) | tekstur tertanam GLB tidak diubah
   forearm .L 145°: 9720 vertex, regangan 2.2e-16, NaN 0
   shin .L 145°: 9720 vertex, regangan 1.1e-16, NaN 0
   forearm .R 145°: 9720 vertex, regangan 2.2e-16, NaN 0
@@ -28,6 +29,7 @@ Dimas
   tulang 20/20, mesh 15/15, vertex 69839, segitiga 128864
   tekstur 1 PNG tertanam, material 12
   wajah-alt.png 1024x512, 8 KB | 4604 piksel berbeda dari wajah normal (senyum + pipi merona) | tekstur tertanam GLB tidak diubah
+  wajah-sedih.png 1024x512, 8 KB | 10106 piksel berbeda dari wajah normal (alis turun, mata sayu, mulut melengkung ke bawah) | tekstur tertanam GLB tidak diubah
   forearm .L 145°: 9720 vertex, regangan 2.2e-16, NaN 0
   shin .L 145°: 9720 vertex, regangan 1.1e-16, NaN 0
   forearm .R 145°: 9720 vertex, regangan 2.2e-16, NaN 0
@@ -49,6 +51,7 @@ Bayu
   tulang 20/20, mesh 15/15, vertex 68989, segitiga 127424
   tekstur 1 PNG tertanam, material 12
   wajah-alt.png 1024x512, 9 KB | 4710 piksel berbeda dari wajah normal (senyum + pipi merona) | tekstur tertanam GLB tidak diubah
+  wajah-sedih.png 1024x512, 8 KB | 8930 piksel berbeda dari wajah normal (alis turun, mata sayu, mulut melengkung ke bawah) | tekstur tertanam GLB tidak diubah
   forearm .L 145°: 9720 vertex, regangan 2.2e-16, NaN 0
   shin .L 145°: 9720 vertex, regangan 1.1e-16, NaN 0
   forearm .R 145°: 9720 vertex, regangan 2.2e-16, NaN 0
@@ -70,6 +73,7 @@ Nara
   tulang 20/20, mesh 15/15, vertex 30373, segitiga 52560
   tekstur 1 PNG tertanam, material 13
   wajah-alt.png 1024x512, 9 KB | 4916 piksel berbeda dari wajah normal (senyum + pipi merona) | tekstur tertanam GLB tidak diubah
+  wajah-sedih.png 1024x512, 8 KB | 10292 piksel berbeda dari wajah normal (alis turun, mata sayu, mulut melengkung ke bawah) | tekstur tertanam GLB tidak diubah
   forearm .L 145°: 9720 vertex, regangan 3.3e-16, NaN 0
   shin .L 145°: 9720 vertex, regangan 1.7e-16, NaN 0
   forearm .R 145°: 9720 vertex, regangan 3.3e-16, NaN 0
@@ -91,6 +95,7 @@ Sari
   tulang 20/20, mesh 15/15, vertex 30918, segitiga 53760
   tekstur 1 PNG tertanam, material 14
   wajah-alt.png 1024x512, 8 KB | 5313 piksel berbeda dari wajah normal (senyum + pipi merona) | tekstur tertanam GLB tidak diubah
+  wajah-sedih.png 1024x512, 8 KB | 10720 piksel berbeda dari wajah normal (alis turun, mata sayu, mulut melengkung ke bawah) | tekstur tertanam GLB tidak diubah
   forearm .L 145°: 9720 vertex, regangan 3.3e-16, NaN 0
   shin .L 145°: 9720 vertex, regangan 1.1e-16, NaN 0
   forearm .R 145°: 9720 vertex, regangan 3.3e-16, NaN 0
@@ -112,6 +117,7 @@ Mira
   tulang 20/20, mesh 15/15, vertex 30068, segitiga 52320
   tekstur 1 PNG tertanam, material 13
   wajah-alt.png 1024x512, 8 KB | 5568 piksel berbeda dari wajah normal (senyum + pipi merona) | tekstur tertanam GLB tidak diubah
+  wajah-sedih.png 1024x512, 8 KB | 11050 piksel berbeda dari wajah normal (alis turun, mata sayu, mulut melengkung ke bawah) | tekstur tertanam GLB tidak diubah
   forearm .L 145°: 9720 vertex, regangan 3.3e-16, NaN 0
   shin .L 145°: 9720 vertex, regangan 1.7e-16, NaN 0
   forearm .R 145°: 9720 vertex, regangan 3.3e-16, NaN 0
