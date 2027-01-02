@@ -1,0 +1,27 @@
+name: Poster enam karakter
+
+on: push
+
+permissions:
+  contents: write
+
+jobs:
+  poster:
+    if: github.ref_name == 'poster-enam'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: poster-enam
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/poster.mjs
+      - run: cat dist/poster-report.txt
+      - name: Store poster
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dist/assets/poster-enam-karakter.png dist/poster-report.txt
+          git commit -m "Render poster vertikal enam karakter 2000x3000" || echo "nothing"
+          git push origin HEAD:poster-enam
