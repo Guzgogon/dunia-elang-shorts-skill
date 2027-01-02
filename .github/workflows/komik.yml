@@ -1,0 +1,27 @@
+name: Komik mini empat panel
+
+on: push
+
+permissions:
+  contents: write
+
+jobs:
+  komik:
+    if: github.ref_name == 'komik-enam'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: komik-enam
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/komik.mjs
+      - run: cat dist/komik-report.txt
+      - name: Store komik
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dist/assets/*/komik.png dist/komik-report.txt
+          git commit -m "Render komik mini empat panel tiap karakter" || echo "nothing"
+          git push origin HEAD:komik-enam
