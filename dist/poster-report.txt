@@ -1,2 +1,3 @@
-poster-enam-karakter.png 2000x3000 675 KB
-karakter px: 608108, 684523, 683901, 825418, 778341, 698759
+poster-enam-karakter.png 2000x3000 579 KB
+karakter tinggi 692 spasi 282.0
+Raka x295 w409 px177168; Dimas x577 w409 px177151; Bayu x859 w409 px176990; Nara x1141 w470 px213598; Sari x1423 w452 px201311; Mira x1705 w470 px211508
